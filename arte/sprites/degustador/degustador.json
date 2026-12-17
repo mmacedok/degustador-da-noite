@@ -1,0 +1,244 @@
+{
+  "animations": {
+    "andar_mp5k": {
+      "name": "andar_mp5k",
+      "file": "andar_mp5k.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "fps": 10,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": true
+    },
+    "parado_mp5k": {
+      "name": "parado_mp5k",
+      "file": "parado_mp5k.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "fps": 1,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "atirar_mp5k": {
+      "name": "atirar_mp5k",
+      "file": "atirar_mp5k.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "fps": 18,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "clarao": {
+      "name": "clarao",
+      "file": "clarao.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "fps": 18,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "punhos": {
+      "name": "punhos",
+      "file": "punhos.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "fps": 1,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "soco": {
+      "name": "soco",
+      "file": "soco.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "fps": 12,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "andar": {
+      "name": "andar",
+      "file": "andar.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "fps": 10,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": true
+    },
+    "taco": {
+      "name": "taco",
+      "file": "taco.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "fps": 12,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "escopeta": {
+      "name": "escopeta",
+      "file": "escopeta.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "fps": 1,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "atirar_escopeta": {
+      "name": "atirar_escopeta",
+      "file": "atirar_escopeta.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "fps": 12,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "arremesso": {
+      "name": "arremesso",
+      "file": "arremesso.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "fps": 10,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "execucao": {
+      "name": "execucao",
+      "file": "execucao.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "fps": 8,
+      "origin": [
+        16,
+        16
+      ],
+      "loop": false
+    },
+    "costas": {
+      "name": "costas",
+      "file": "costas.png",
+      "frame_size": [
+        64,
+        32
+      ],
+      "frames": 1,
+      "fps": 1,
+      "origin": [
+        32,
+        16
+      ],
+      "loop": false
+    },
+    "brucos": {
+      "name": "brucos",
+      "file": "brucos.png",
+      "frame_size": [
+        64,
+        32
+      ],
+      "frames": 1,
+      "fps": 1,
+      "origin": [
+        32,
+        16
+      ],
+      "loop": false
+    },
+    "arremessado": {
+      "name": "arremessado",
+      "file": "arremessado.png",
+      "frame_size": [
+        64,
+        32
+      ],
+      "frames": 1,
+      "fps": 1,
+      "origin": [
+        32,
+        16
+      ],
+      "loop": false
+    },
+    "lado": {
+      "name": "lado",
+      "file": "lado.png",
+      "frame_size": [
+        64,
+        32
+      ],
+      "frames": 1,
+      "fps": 1,
+      "origin": [
+        32,
+        16
+      ],
+      "loop": false
+    }
+  }
+}

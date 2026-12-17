@@ -1,0 +1,1044 @@
+{
+ "degustador": {
+  "andar_mp5k": {
+   "arquivo": "degustador/andar_mp5k.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_mp5k": {
+   "arquivo": "degustador/parado_mp5k.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_mp5k": {
+   "arquivo": "degustador/tiro_mp5k.png",
+   "w": 70,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_pistola": {
+   "arquivo": "degustador/andar_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_pistola": {
+   "arquivo": "degustador/parado_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_pistola": {
+   "arquivo": "degustador/tiro_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_doze": {
+   "arquivo": "degustador/andar_doze.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_doze": {
+   "arquivo": "degustador/parado_doze.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_doze": {
+   "arquivo": "degustador/tiro_doze.png",
+   "w": 88,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_fogo": {
+   "arquivo": "degustador/andar_mp5k.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_fogo": {
+   "arquivo": "degustador/parado_mp5k.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_fogo": {
+   "arquivo": "degustador/tiro_mp5k.png",
+   "w": 70,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_sem": {
+   "arquivo": "degustador/andar_sem.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_sem": {
+   "arquivo": "degustador/parado_sem.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "soco": {
+   "arquivo": "degustador/soco.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 2,
+   "fps": 14,
+   "densidade": 2
+  },
+  "golpe_taco": {
+   "arquivo": "degustador/golpe_taco.png",
+   "w": 76,
+   "h": 72,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_taco": {
+   "arquivo": "degustador/parado_taco.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_cano": {
+   "arquivo": "degustador/golpe_cano.png",
+   "w": 72,
+   "h": 68,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_cano": {
+   "arquivo": "degustador/parado_cano.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_katana": {
+   "arquivo": "degustador/golpe_katana.png",
+   "w": 86,
+   "h": 82,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_katana": {
+   "arquivo": "degustador/parado_katana.png",
+   "w": 68,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_marreta": {
+   "arquivo": "degustador/golpe_marreta.png",
+   "w": 88,
+   "h": 84,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_marreta": {
+   "arquivo": "degustador/parado_marreta.png",
+   "w": 80,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe": {
+   "arquivo": "degustador/golpe_taco.png",
+   "w": 76,
+   "h": 72,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_corpo": {
+   "arquivo": "degustador/parado_taco.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "arremesso": {
+   "arquivo": "degustador/arremesso.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 2,
+   "fps": 12,
+   "densidade": 2
+  },
+  "execucao": {
+   "arquivo": "degustador/execucao.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 2,
+   "fps": 10,
+   "densidade": 2
+  },
+  "morto0": {
+   "arquivo": "degustador/morto0.png",
+   "w": 128,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto1": {
+   "arquivo": "degustador/morto1.png",
+   "w": 128,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto2": {
+   "arquivo": "degustador/morto2.png",
+   "w": 128,
+   "h": 68,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto3": {
+   "arquivo": "degustador/morto3.png",
+   "w": 128,
+   "h": 68,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "caido": {
+   "arquivo": "degustador/caido.png",
+   "w": 128,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  }
+ },
+ "capanga": {
+  "andar_mp5k": {
+   "arquivo": "capanga/andar_mp5k.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_mp5k": {
+   "arquivo": "capanga/parado_mp5k.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_mp5k": {
+   "arquivo": "capanga/tiro_mp5k.png",
+   "w": 70,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_pistola": {
+   "arquivo": "capanga/andar_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_pistola": {
+   "arquivo": "capanga/parado_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_pistola": {
+   "arquivo": "capanga/tiro_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_doze": {
+   "arquivo": "capanga/andar_doze.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_doze": {
+   "arquivo": "capanga/parado_doze.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_doze": {
+   "arquivo": "capanga/tiro_doze.png",
+   "w": 88,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_fogo": {
+   "arquivo": "capanga/andar_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_fogo": {
+   "arquivo": "capanga/parado_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_fogo": {
+   "arquivo": "capanga/tiro_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_sem": {
+   "arquivo": "capanga/andar_sem.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_sem": {
+   "arquivo": "capanga/parado_sem.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "soco": {
+   "arquivo": "capanga/soco.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 2,
+   "fps": 14,
+   "densidade": 2
+  },
+  "golpe_taco": {
+   "arquivo": "capanga/golpe_taco.png",
+   "w": 76,
+   "h": 72,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_taco": {
+   "arquivo": "capanga/parado_taco.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_cano": {
+   "arquivo": "capanga/golpe_cano.png",
+   "w": 72,
+   "h": 68,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_cano": {
+   "arquivo": "capanga/parado_cano.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_katana": {
+   "arquivo": "capanga/golpe_katana.png",
+   "w": 86,
+   "h": 82,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_katana": {
+   "arquivo": "capanga/parado_katana.png",
+   "w": 68,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_marreta": {
+   "arquivo": "capanga/golpe_marreta.png",
+   "w": 88,
+   "h": 84,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_marreta": {
+   "arquivo": "capanga/parado_marreta.png",
+   "w": 80,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe": {
+   "arquivo": "capanga/golpe_taco.png",
+   "w": 76,
+   "h": 72,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_corpo": {
+   "arquivo": "capanga/parado_taco.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto0": {
+   "arquivo": "capanga/morto0.png",
+   "w": 128,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto1": {
+   "arquivo": "capanga/morto1.png",
+   "w": 128,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto2": {
+   "arquivo": "capanga/morto2.png",
+   "w": 128,
+   "h": 68,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto3": {
+   "arquivo": "capanga/morto3.png",
+   "w": 128,
+   "h": 68,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "caido": {
+   "arquivo": "capanga/caido.png",
+   "w": 128,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  }
+ },
+ "gado": {
+  "andar_mp5k": {
+   "arquivo": "gado/andar_mp5k.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_mp5k": {
+   "arquivo": "gado/parado_mp5k.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_mp5k": {
+   "arquivo": "gado/tiro_mp5k.png",
+   "w": 70,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_pistola": {
+   "arquivo": "gado/andar_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_pistola": {
+   "arquivo": "gado/parado_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_pistola": {
+   "arquivo": "gado/tiro_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_doze": {
+   "arquivo": "gado/andar_doze.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_doze": {
+   "arquivo": "gado/parado_doze.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_doze": {
+   "arquivo": "gado/tiro_doze.png",
+   "w": 88,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_fogo": {
+   "arquivo": "gado/andar_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_fogo": {
+   "arquivo": "gado/parado_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_fogo": {
+   "arquivo": "gado/tiro_pistola.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_sem": {
+   "arquivo": "gado/andar_sem.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_sem": {
+   "arquivo": "gado/parado_sem.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "soco": {
+   "arquivo": "gado/soco.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 2,
+   "fps": 14,
+   "densidade": 2
+  },
+  "golpe_taco": {
+   "arquivo": "gado/golpe_taco.png",
+   "w": 76,
+   "h": 72,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_taco": {
+   "arquivo": "gado/parado_taco.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_cano": {
+   "arquivo": "gado/golpe_cano.png",
+   "w": 72,
+   "h": 68,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_cano": {
+   "arquivo": "gado/parado_cano.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_katana": {
+   "arquivo": "gado/golpe_katana.png",
+   "w": 86,
+   "h": 82,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_katana": {
+   "arquivo": "gado/parado_katana.png",
+   "w": 68,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_marreta": {
+   "arquivo": "gado/golpe_marreta.png",
+   "w": 88,
+   "h": 84,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_marreta": {
+   "arquivo": "gado/parado_marreta.png",
+   "w": 80,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe": {
+   "arquivo": "gado/golpe_taco.png",
+   "w": 76,
+   "h": 72,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_corpo": {
+   "arquivo": "gado/parado_taco.png",
+   "w": 66,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto0": {
+   "arquivo": "gado/morto0.png",
+   "w": 128,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto1": {
+   "arquivo": "gado/morto1.png",
+   "w": 128,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto2": {
+   "arquivo": "gado/morto2.png",
+   "w": 128,
+   "h": 68,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto3": {
+   "arquivo": "gado/morto3.png",
+   "w": 128,
+   "h": 68,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "caido": {
+   "arquivo": "gado/caido.png",
+   "w": 128,
+   "h": 64,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  }
+ },
+ "gigante": {
+  "andar_mp5k": {
+   "arquivo": "gigante/andar_mp5k.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_mp5k": {
+   "arquivo": "gigante/parado_mp5k.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_mp5k": {
+   "arquivo": "gigante/tiro_mp5k.png",
+   "w": 106,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_pistola": {
+   "arquivo": "gigante/andar_pistola.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_pistola": {
+   "arquivo": "gigante/parado_pistola.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_pistola": {
+   "arquivo": "gigante/tiro_pistola.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_doze": {
+   "arquivo": "gigante/andar_doze.png",
+   "w": 100,
+   "h": 96,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_doze": {
+   "arquivo": "gigante/parado_doze.png",
+   "w": 100,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_doze": {
+   "arquivo": "gigante/tiro_doze.png",
+   "w": 132,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_fogo": {
+   "arquivo": "gigante/andar_pistola.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_fogo": {
+   "arquivo": "gigante/parado_pistola.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "tiro_fogo": {
+   "arquivo": "gigante/tiro_pistola.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "andar_sem": {
+   "arquivo": "gigante/andar_sem.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 4,
+   "fps": 10,
+   "densidade": 2
+  },
+  "parado_sem": {
+   "arquivo": "gigante/parado_sem.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "soco": {
+   "arquivo": "gigante/soco.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 2,
+   "fps": 14,
+   "densidade": 2
+  },
+  "golpe_taco": {
+   "arquivo": "gigante/golpe_taco.png",
+   "w": 114,
+   "h": 108,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_taco": {
+   "arquivo": "gigante/parado_taco.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_cano": {
+   "arquivo": "gigante/golpe_cano.png",
+   "w": 108,
+   "h": 102,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_cano": {
+   "arquivo": "gigante/parado_cano.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_katana": {
+   "arquivo": "gigante/golpe_katana.png",
+   "w": 128,
+   "h": 122,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_katana": {
+   "arquivo": "gigante/parado_katana.png",
+   "w": 102,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe_marreta": {
+   "arquivo": "gigante/golpe_marreta.png",
+   "w": 132,
+   "h": 126,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_marreta": {
+   "arquivo": "gigante/parado_marreta.png",
+   "w": 120,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "golpe": {
+   "arquivo": "gigante/golpe_marreta.png",
+   "w": 132,
+   "h": 126,
+   "quadros": 3,
+   "fps": 20,
+   "densidade": 2
+  },
+  "parado_corpo": {
+   "arquivo": "gigante/parado_marreta.png",
+   "w": 120,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto0": {
+   "arquivo": "gigante/morto0.png",
+   "w": 192,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto1": {
+   "arquivo": "gigante/morto1.png",
+   "w": 192,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto2": {
+   "arquivo": "gigante/morto2.png",
+   "w": 192,
+   "h": 102,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "morto3": {
+   "arquivo": "gigante/morto3.png",
+   "w": 192,
+   "h": 100,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "caido": {
+   "arquivo": "gigante/caido.png",
+   "w": 192,
+   "h": 96,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  }
+ },
+ "armas": {
+  "pistola": {
+   "arquivo": "armas/pistola.png",
+   "w": 52,
+   "h": 26,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "mp5k": {
+   "arquivo": "armas/mp5k.png",
+   "w": 52,
+   "h": 26,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "doze": {
+   "arquivo": "armas/doze.png",
+   "w": 52,
+   "h": 26,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "taco": {
+   "arquivo": "armas/taco.png",
+   "w": 52,
+   "h": 26,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "cano": {
+   "arquivo": "armas/cano.png",
+   "w": 52,
+   "h": 26,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "katana": {
+   "arquivo": "armas/katana.png",
+   "w": 52,
+   "h": 26,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  },
+  "marreta": {
+   "arquivo": "armas/marreta.png",
+   "w": 52,
+   "h": 26,
+   "quadros": 1,
+   "fps": 1,
+   "densidade": 2
+  }
+ }
+}

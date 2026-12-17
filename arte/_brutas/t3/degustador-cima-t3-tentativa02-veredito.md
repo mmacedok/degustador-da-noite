@@ -1,0 +1,1 @@
+REJEITADA como asset final. Melhorou tamanho visual do pixel e corrigiu arremesso para arma laranja. Ainda nao cumpre blocos 8x8 e paleta: 73333 cores, fracao uniforme 0.0. Direcoes cima e baixo-esquerda da mini cena incorretas.

@@ -1,0 +1,22 @@
+Use case: stylized-concept. Generate ONE pixel-art style approval sheet for Henrique's original Enzo Games character Degustador da Noite. Use the supplied character sheet ONLY as identity reference, the comic page as enemy identity reference, cover as palette reference. Override all logos: absolutely NO bat emblem or Discord logo or any other logo. NO TEXT anywhere.
+OUTPUT EXACTLY 1536x1024 PNG landscape. This must look like an actual tiny 192x128 pixel canvas enlarged by EXACTLY 8x NEAREST NEIGHBOR. Every art pixel is a solid aligned 8x8 square. All edges align to coordinates divisible by eight. No fine pixels, no smoothing, no antialias, no gradients. Strict limited palette approximately 32 flat colors, one shadow tone per material, pure black 1-art-pixel outlines (8 output pixels), upper-left light.
+LAYOUT: six columns and four rows, cells 256x256 output =32x32 art pixels. Top two rows contain exactly twelve centered separate sprites. Cell backgrounds solid #1A1424, thin grid #2A2236 of 1 art pixel. Bottom two rows merge into ONE continuous gameplay scene 1536x512 output =192x64 art pixels, NOT separated into panels. No margins, headings, labels or palette swatches.
+CRITICAL CAMERA: TRUE DIRECTLY OVERHEAD TOP-DOWN action game camera, looking vertically down at the top of heads and shoulders. NOT side-view standing people, NOT isometric, NOT portrait faces. Everyone faces EAST/right with weapons pointing right. Shoulders about 14 art pixels across, helmet/head about 8 art pixels, total sprite fits inside 32x32 cell including weapon and cape. ALL HUMANS in sheet AND lower gameplay scene have same scale. Tiny readable silhouettes.
+HERO: stocky muscular adult homemade shabby gray vigilante suit, shadow #263238, medium-gray patches with beige tape. Dark navy cape trailing WEST behind him with ragged tips. Mustard-yellow belt. Olive-green helmet #2E7D32 with TWO pointed ears, brick-red band and round aviator goggles on helmet rim, green leaf sprout on top. Brown beard only a small hint beneath east-facing helmet brim; most visible are top green helmet, gray shoulders, dark trailing cape, orange gun. Plain chest WITHOUT EMBLEM. Signature compact submachine gun fluorescent orange #FF6D00 with black tape.
+ENEMY: purple #5B3FA8 hooded sweatshirt, black balaclava, dark pants, plain fabric NO LOGOS, overhead same size as hero.
+TOP ROW left to right:
+1 hero idle, orange submachine gun held with BOTH hands aiming east.
+2 same hero walking east, legs in distinct stride, holding gun.
+3 same hero punching EAST with his RIGHT arm fully stretched, no gun.
+4 same hero swinging a WOODEN BASEBALL BAT, simple hard pixel motion arc, no gun.
+5 same hero DEAD lying supine on back, arms spread, full body viewed from directly above, small DARK RED blood pool, helmet retained, head toward east.
+6 enemy idle aiming black pistol east.
+SECOND ROW left to right:
+7 enemy walking east with pistol.
+8 enemy unconscious lying PRONE face-down, NO blood.
+9 enemy dead with dark red blood pool and small red splashes.
+10 isolated dropped orange submachine gun oriented east, about 20x6 ART pixels.
+11 isolated dropped black pistol oriented east.
+12 isolated dropped wooden baseball bat, fits cell.
+BOTTOM HALF: ONE 192x64 art-pixel real-scale gameplay slice of Discord building lobby at night, 12x4 tiles, each tile 16x16 art pixels (128 output pixels). Dark checkerboard floor in two grayish-purple shades, a thick BLACK WALL of ONE TILE depth (16 art pixels) along the top edge with a hard purple lit border, an OPEN WOODEN DOOR breaking the wall, a purple carpet section, and a clearly readable reception DESK seen from directly overhead. Keep enough walkable floor. Hero SAME EXACT SCALE as above firing EAST toward one falling purple enemy, single yellow bullet streak plus hard-edged orange muzzle flash, dark red blood droplets on floor. Scene characters must not be enlarged. No extra enemies or characters.
+BANNED: text, lettering, numbers, UI, watermarks, logos, bat symbols, Discord symbols, 3D, renders, airbrush, soft glow, photorealism, smooth outlines, fractional pixels, variable pixel grid, enlarged scene characters, side-view character sprites. Deliver one complete clean sheet matching this exact cell order.

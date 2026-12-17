@@ -1,0 +1,9 @@
+# Godot
+.godot/
+*.tmp
+
+# Python
+__pycache__/
+
+# Prints e frames de outros jogos (só referência local, não versionar)
+arte/_referencias/

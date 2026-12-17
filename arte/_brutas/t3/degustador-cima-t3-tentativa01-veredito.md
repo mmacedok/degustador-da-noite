@@ -1,0 +1,1 @@
+REJEITADA como asset final. Dimensoes 1536x1024 corretas, mas 83466 cores e nenhum bloco 8x8 uniformemente preenchido: nao cumpre grade de pixel. Pose de arremesso usa granada em vez da arma. Mini cena nao mostra corretamente cima e baixo-esquerda. Visual do capacete, capa e arma laranja legiveis; sem texto ou emblema.

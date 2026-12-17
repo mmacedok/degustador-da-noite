@@ -1,0 +1,457 @@
+{
+  "versao": "v01",
+  "escala": "1px=1unidade; tile16; atores32; paredes8; portas32",
+  "paleta": [
+    "#080d18",
+    "#14213a",
+    "#20375d",
+    "#2c4675",
+    "#365ce0",
+    "#5378ed",
+    "#819bb2",
+    "#b9d9f4",
+    "#e2e8dc",
+    "#192b43",
+    "#496686",
+    "#648aff",
+    "#234558",
+    "#174b46",
+    "#397458",
+    "#57936f",
+    "#77c3d3",
+    "#d2b579",
+    "#76543d",
+    "#a87e59",
+    "#3b2b59",
+    "#514079",
+    "#73549b",
+    "#373d4d",
+    "#515e72",
+    "#6c7c91",
+    "#414c67",
+    "#283245",
+    "#617188",
+    "#3e8e41",
+    "#ff6d00",
+    "#c04753"
+  ],
+  "assets": [
+    {
+      "id": "carpete-azul",
+      "arquivo": "pisos/carpete-azul.png",
+      "largura": 64,
+      "altura": 64,
+      "cores": 4,
+      "prompt": "Piso original carpete-azul; 64x64; repeticao toroidal; textura de 1px; azuis saturados e escala de modulos 16px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "vinil-escritorio",
+      "arquivo": "pisos/vinil-escritorio.png",
+      "largura": 64,
+      "altura": 64,
+      "cores": 4,
+      "prompt": "Piso original vinil-escritorio; 64x64; repeticao toroidal; textura de 1px; azuis saturados e escala de modulos 16px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "carpete-roxo",
+      "arquivo": "pisos/carpete-roxo.png",
+      "largura": 64,
+      "altura": 64,
+      "cores": 4,
+      "prompt": "Piso original carpete-roxo; 64x64; repeticao toroidal; textura de 1px; azuis saturados e escala de modulos 16px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "grade-servidores",
+      "arquivo": "pisos/grade-servidores.png",
+      "largura": 64,
+      "altura": 64,
+      "cores": 5,
+      "prompt": "Piso original grade-servidores; 64x64; repeticao toroidal; textura de 1px; azuis saturados e escala de modulos 16px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "azulejo-copa",
+      "arquivo": "pisos/azulejo-copa.png",
+      "largura": 64,
+      "altura": 64,
+      "cores": 5,
+      "prompt": "Piso original azulejo-copa; 64x64; repeticao toroidal; textura de 1px; azuis saturados e escala de modulos 16px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "laje-cobertura",
+      "arquivo": "pisos/laje-cobertura.png",
+      "largura": 64,
+      "altura": 64,
+      "cores": 4,
+      "prompt": "Piso original laje-cobertura; 64x64; repeticao toroidal; textura de 1px; azuis saturados e escala de modulos 16px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "asfalto",
+      "arquivo": "pisos/asfalto.png",
+      "largura": 64,
+      "altura": 64,
+      "cores": 4,
+      "prompt": "Piso original asfalto; 64x64; repeticao toroidal; textura de 1px; azuis saturados e escala de modulos 16px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "calcada",
+      "arquivo": "pisos/calcada.png",
+      "largura": 64,
+      "altura": 64,
+      "cores": 5,
+      "prompt": "Piso original calcada; 64x64; repeticao toroidal; textura de 1px; azuis saturados e escala de modulos 16px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "parede-horizontal",
+      "arquivo": "paredes/parede-horizontal.png",
+      "largura": 32,
+      "altura": 8,
+      "cores": 7,
+      "prompt": "Parede clara de aluminio pintado; 32x8; junta cada16; faixa azul de identificacao.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "parede-vertical",
+      "arquivo": "paredes/parede-vertical.png",
+      "largura": 8,
+      "altura": 32,
+      "cores": 7,
+      "prompt": "Parede clara 8x32; topo perpendicular com juntas; mesma faixa azul.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "parede-canto",
+      "arquivo": "paredes/parede-canto.png",
+      "largura": 16,
+      "altura": 16,
+      "cores": 8,
+      "prompt": "Canto em L 16x16; bracos de8px; contorno escuro e quina clara.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "parede-junta-pilar",
+      "arquivo": "paredes/parede-junta-pilar.png",
+      "largura": 8,
+      "altura": 8,
+      "cores": 5,
+      "prompt": "Junta pilar 8x8; cabeca metalica quadrada com encaixe central.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "parede-ponta",
+      "arquivo": "paredes/parede-ponta.png",
+      "largura": 8,
+      "altura": 8,
+      "cores": 7,
+      "prompt": "Ponta 8x8; tampa metalica clara termina a parede.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "vidro-inteiro",
+      "arquivo": "paredes/vidro-inteiro.png",
+      "largura": 32,
+      "altura": 8,
+      "cores": 5,
+      "prompt": "Vidro horizontal 32x8; reflexos duros e estrutura superior de8px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "vidro-quebrado",
+      "arquivo": "paredes/vidro-quebrado.png",
+      "largura": 32,
+      "altura": 8,
+      "cores": 6,
+      "prompt": "Vidro horizontal 32x8; abertura irregular e fragmentos; alpha binario.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "porta-madeira",
+      "arquivo": "paredes/porta-madeira.png",
+      "largura": 32,
+      "altura": 8,
+      "cores": 5,
+      "prompt": "Porta de madeira 32x8; vista so da aresta superior; sem frente vertical.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "porta-vidro",
+      "arquivo": "paredes/porta-vidro.png",
+      "largura": 32,
+      "altura": 8,
+      "cores": 6,
+      "prompt": "Porta de vidro 32x8; vista so da aresta superior; sem frente vertical.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "mesa-atendente",
+      "arquivo": "objetos/mesa-atendente.png",
+      "largura": 32,
+      "altura": 32,
+      "cores": 18,
+      "prompt": "Mesa32x32; tampo azul escuro; monitor reclinado20x10 com tres rotas e rio; teclado RGB e mouse; vista90 graus.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "estacao-dupla",
+      "arquivo": "objetos/estacao-dupla.png",
+      "largura": 64,
+      "altura": 32,
+      "cores": 18,
+      "prompt": "Estacao64x32; dois postos32px lado a lado; divisor claro central e telas independentes.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "cadeira-gamer",
+      "arquivo": "objetos/cadeira-gamer.png",
+      "largura": 16,
+      "altura": 16,
+      "cores": 7,
+      "prompt": "Cadeira16x16 totalmente vista do teto; topo estreito do encosto; assento, bracos e rodas; sem face frontal.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "servidor-rack",
+      "arquivo": "objetos/servidor-rack.png",
+      "largura": 16,
+      "altura": 32,
+      "cores": 9,
+      "prompt": "Rack16x32 visto do teto; tampa com duas ventoinhas, parafusos, cabo lateral e LEDs na borda superior; nenhuma gaveta frontal.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "fileira-servidores",
+      "arquivo": "objetos/fileira-servidores.png",
+      "largura": 64,
+      "altura": 32,
+      "cores": 9,
+      "prompt": "Fileira64x32; quatro tampas de racks16x32; ventoinhas vistas verticalmente.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "planta",
+      "arquivo": "objetos/planta.png",
+      "largura": 16,
+      "altura": 16,
+      "cores": 13,
+      "prompt": "Planta16x16; extracao celula4 da linha1 do atlas v01; folhas vistas de cima; nearest e paleta32; alpha binario.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "onix-hatch-preto",
+      "arquivo": "objetos/onix-hatch-preto.png",
+      "largura": 32,
+      "altura": 64,
+      "cores": 25,
+      "prompt": "Hatch preto32x64; extracao celula4 linha4; nariz ao norte, vidro traseiro junto da tampa curta; sem logo; nearest e paleta32.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "sofa-recepcao",
+      "arquivo": "objetos/sofa-recepcao.png",
+      "largura": 48,
+      "altura": 16,
+      "cores": 9,
+      "prompt": "Sofa48x16 visto do teto; tres almofadas azuis costuradas; encosto estreito4px; bracos laterais.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "balcao-recepcao",
+      "arquivo": "objetos/balcao-recepcao.png",
+      "largura": 64,
+      "altura": 16,
+      "cores": 8,
+      "prompt": "Balcao64x16 visto perpendicularmente; topo claro, faixa azul e emblema parodia de controle sonolento no balao; campainha e telefone.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "bebedouro",
+      "arquivo": "objetos/bebedouro.png",
+      "largura": 16,
+      "altura": 16,
+      "cores": 7,
+      "prompt": "Bebedouro16x16 em vista superior; galao circular e tampa azul; corpo quadrado sem frente visivel.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "maquina-energetico",
+      "arquivo": "objetos/maquina-energetico.png",
+      "largura": 16,
+      "altura": 24,
+      "cores": 6,
+      "prompt": "Maquina de energetico16x24; somente tampa azul com grelha e acesso superior; contorno1px; sem frente vertical.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "lixeira",
+      "arquivo": "objetos/lixeira.png",
+      "largura": 12,
+      "altura": 12,
+      "cores": 6,
+      "prompt": "Lixeira12x12; boca circular vista do teto e papel amassado; aro cinza e interior escuro.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "caixa-pizza",
+      "arquivo": "objetos/caixa-pizza.png",
+      "largura": 16,
+      "altura": 16,
+      "cores": 6,
+      "prompt": "Pizza16x16; caixa aberta vista de cima, borda de papelao, pizza circular com fatias e cobertura.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "caixa-pizza-fechada",
+      "arquivo": "objetos/caixa-pizza-fechada.png",
+      "largura": 16,
+      "altura": 16,
+      "cores": 6,
+      "prompt": "Caixa de pizza16x16 fechada com logotipo parodia; complemento de variacao no chao.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "lata-energetico",
+      "arquivo": "objetos/lata-energetico.png",
+      "largura": 8,
+      "altura": 8,
+      "cores": 5,
+      "prompt": "Lata8x8 vista de cima; aro aluminio e anel de abertura; no chao.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "lata-amassada",
+      "arquivo": "objetos/lata-amassada.png",
+      "largura": 12,
+      "altura": 8,
+      "cores": 6,
+      "prompt": "Lata amassada12x8 azul; cilindro deitado em silhueta irregular; highlight duro.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "cabos-chao",
+      "arquivo": "objetos/cabos-chao.png",
+      "largura": 32,
+      "altura": 16,
+      "cores": 5,
+      "prompt": "Cabos32x16; trajetoria ortogonal com laco e plugue; preto com linha azul; decoracao plana.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "painel-tv",
+      "arquivo": "objetos/painel-tv.png",
+      "largura": 64,
+      "altura": 8,
+      "cores": 5,
+      "prompt": "Painel TV64x8 montado verticalmente; camera90 graus mostra a aresta superior fina; reflexos pontuais. Conteudo so e legivel em monitor reclinado.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "notebook",
+      "arquivo": "objetos/notebook.png",
+      "largura": 16,
+      "altura": 12,
+      "cores": 12,
+      "prompt": "Notebook16x12; tela reclinada com mapa de tres rotas e teclado; caixa fina vista do teto.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "telefone",
+      "arquivo": "objetos/telefone.png",
+      "largura": 8,
+      "altura": 8,
+      "cores": 4,
+      "prompt": "Complemento telefone 8x8; plano superior90 graus; paleta compartilhada; contorno pixel1px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "caneca",
+      "arquivo": "objetos/caneca.png",
+      "largura": 8,
+      "altura": 8,
+      "cores": 5,
+      "prompt": "Complemento caneca 8x8; plano superior90 graus; paleta compartilhada; contorno pixel1px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "papel",
+      "arquivo": "objetos/papel.png",
+      "largura": 8,
+      "altura": 8,
+      "cores": 4,
+      "prompt": "Complemento papel 8x8; plano superior90 graus; paleta compartilhada; contorno pixel1px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "tomada",
+      "arquivo": "objetos/tomada.png",
+      "largura": 8,
+      "altura": 8,
+      "cores": 2,
+      "prompt": "Complemento tomada 8x8; plano superior90 graus; paleta compartilhada; contorno pixel1px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    },
+    {
+      "id": "capacho",
+      "arquivo": "objetos/capacho.png",
+      "largura": 64,
+      "altura": 24,
+      "cores": 6,
+      "prompt": "Complemento capacho 64x24; plano superior90 graus; paleta compartilhada; contorno pixel1px.",
+      "veredito": "APTO PARA APROVACAO",
+      "motivo": "Grade nativa; camera superior; paleta fixa e alpha binario. Aceitacao artistica pendente."
+    }
+  ],
+  "personagens_na_cena": [
+    "D:\\AI Workshop\\Jogos\\Enzo Games\\Degustador Jogo\\arte\\sprites\\claude\\degustador\\parado_pistola.png",
+    "D:\\AI Workshop\\Jogos\\Enzo Games\\Degustador Jogo\\arte\\sprites\\claude\\capanga\\parado_pistola.png",
+    "D:\\AI Workshop\\Jogos\\Enzo Games\\Degustador Jogo\\arte\\sprites\\claude\\gado\\parado_sem.png"
+  ],
+  "gerador": "_fontes/produzir.py",
+  "observacao": "Sem integracao. Apto tecnicamente para revisao humana; nao aprovado pelo usuario."
+}

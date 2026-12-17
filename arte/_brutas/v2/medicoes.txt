@@ -1,0 +1,3 @@
+Tentativa 1: (1536, 1024), 147092 cores, 31 pixels magenta exato, 24576/24576 blocos 8x8 nao uniformes. REPROVADA tecnicamente: pixel e fundo inexatos.
+Tentativa 2: (1536, 1024), 103155 cores, 23 pixels magenta exato, 24576/24576 blocos 8x8 nao uniformes. REPROVADA tecnicamente: pixel e fundo inexatos.
+Tentativa 3: (1536, 1024), 100724 cores, 14 pixels magenta exato, 24576/24576 blocos 8x8 nao uniformes. REPROVADA tecnicamente: pixel e fundo inexatos.
