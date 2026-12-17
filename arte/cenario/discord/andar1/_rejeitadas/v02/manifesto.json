@@ -1,0 +1,347 @@
+{
+  "versao": "andar1-v02",
+  "escala": "1px=1 unidade; tile16; ator32; parede8; porta32",
+  "paleta": [
+    "#101827",
+    "#20375D",
+    "#486DE4",
+    "#7795EE",
+    "#748CA3",
+    "#93A8B6",
+    "#CAD2CD",
+    "#F1EEE0",
+    "#F2CB65",
+    "#B88A43",
+    "#384452",
+    "#596675",
+    "#242B35",
+    "#15191F",
+    "#50788C",
+    "#8DCCD2",
+    "#D84745",
+    "#FF7045",
+    "#23744D",
+    "#54B95C",
+    "#A4D976",
+    "#76543D",
+    "#392E30",
+    "#BAB09A"
+  ],
+  "assets": [
+    {
+      "id": "granilite",
+      "arquivo": "pisos/granilite.png",
+      "tamanho": [
+        16,
+        16
+      ],
+      "prompt": "Piso granilite 16x16 ladrilhavel, campo periodico de graos de 1px; sem borda dupla.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "calcada",
+      "arquivo": "pisos/calcada.png",
+      "tamanho": [
+        16,
+        16
+      ],
+      "prompt": "Piso calcada 16x16 ladrilhavel, campo periodico de graos de 1px; sem borda dupla.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "asfalto",
+      "arquivo": "pisos/asfalto.png",
+      "tamanho": [
+        16,
+        16
+      ],
+      "prompt": "Piso asfalto 16x16 ladrilhavel, campo periodico de graos de 1px; sem borda dupla.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "parede-h",
+      "arquivo": "paredes/parede-h.png",
+      "tamanho": [
+        32,
+        8
+      ],
+      "prompt": "Parede marinho com faixa azul forte, topo 8px.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "parede-v",
+      "arquivo": "paredes/parede-v.png",
+      "tamanho": [
+        8,
+        32
+      ],
+      "prompt": "Parede 8x32, faixa azul.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "porta-vidro",
+      "arquivo": "paredes/porta-vidro.png",
+      "tamanho": [
+        32,
+        8
+      ],
+      "prompt": "Porta 32px em vista de teto, vidro ciano e aro azul.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "balcao-modulo",
+      "arquivo": "objetos/balcao-modulo.png",
+      "tamanho": [
+        32,
+        16
+      ],
+      "prompt": "Tampo claro de atendimento 32x16; cinco modulos fazem 160x16.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "balcao-comprido",
+      "arquivo": "objetos/balcao-comprido.png",
+      "tamanho": [
+        160,
+        16
+      ],
+      "prompt": "Balcao 160x16 modular, visto diretamente do teto.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "sofa",
+      "arquivo": "objetos/sofa.png",
+      "tamanho": [
+        48,
+        16
+      ],
+      "prompt": "Sofa de espera azul 48x16, encosto e assentos vistos do teto.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "cadeira-espera",
+      "arquivo": "objetos/cadeira-espera.png",
+      "tamanho": [
+        16,
+        16
+      ],
+      "prompt": "Cadeira plastica azul, encosto estreito, assento quadrado, teto 90 graus.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "maquina-senhas",
+      "arquivo": "objetos/maquina-senhas.png",
+      "tamanho": [
+        16,
+        16
+      ],
+      "prompt": "Maquina de senhas amarela; topo com botao vermelho, papel saindo.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "fila-fita",
+      "arquivo": "objetos/fila-fita.png",
+      "tamanho": [
+        16,
+        4
+      ],
+      "prompt": "Divisor de fila 16x4; dois postes circulares vistos de cima e fita vermelha.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "painel-senha-001",
+      "arquivo": "objetos/painel-senha-001.png",
+      "tamanho": [
+        48,
+        12
+      ],
+      "prompt": "Painel horizontal deitado visivel do teto: SENHA 001, fonte pixel 3x5 ciano e vermelha.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "cartaz-hackeada",
+      "arquivo": "objetos/cartaz-hackeada.png",
+      "tamanho": [
+        64,
+        16
+      ],
+      "prompt": "Cartaz deitado 64x16; texto pixel legivel: MINHA CONTA / FOI HACKEADA.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "cartaz-suporte",
+      "arquivo": "objetos/cartaz-suporte.png",
+      "tamanho": [
+        64,
+        16
+      ],
+      "prompt": "Cartaz deitado 64x16; texto pixel legivel: SUPORTE 24H / AGUARDE.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "cartaz-reclamacao",
+      "arquivo": "objetos/cartaz-reclamacao.png",
+      "tamanho": [
+        64,
+        16
+      ],
+      "prompt": "Cartaz deitado 64x16; texto pixel legivel: HACKEARAM / MINHA CONTA.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "copo",
+      "arquivo": "objetos/copo.png",
+      "tamanho": [
+        5,
+        5
+      ],
+      "prompt": "Copo descartavel 5x5 circular visto de cima; cafe marrom.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "papel-amassado",
+      "arquivo": "objetos/papel-amassado.png",
+      "tamanho": [
+        6,
+        6
+      ],
+      "prompt": "Papel amassado 6x6 contorno irregular e dobras duras.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "senha-pisada",
+      "arquivo": "objetos/senha-pisada.png",
+      "tamanho": [
+        8,
+        5
+      ],
+      "prompt": "Senha amarela 8x5; marcas de pisada em cinza.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "celular",
+      "arquivo": "objetos/celular.png",
+      "tamanho": [
+        6,
+        10
+      ],
+      "prompt": "Celular caido 6x10, tela ciano quebrada.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "campainha",
+      "arquivo": "objetos/campainha.png",
+      "tamanho": [
+        6,
+        6
+      ],
+      "prompt": "Campainha 6x6 circular metal e pino central; vista de teto.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "planta",
+      "arquivo": "objetos/planta.png",
+      "tamanho": [
+        16,
+        16
+      ],
+      "prompt": "Planta 16x16, copa radial verde saturada, vaso visto do teto.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "bebedouro",
+      "arquivo": "objetos/bebedouro.png",
+      "tamanho": [
+        16,
+        16
+      ],
+      "prompt": "Bebedouro 16x16; topo com galao circular ciano, sem desenhar fachada.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "lixeira",
+      "arquivo": "objetos/lixeira.png",
+      "tamanho": [
+        12,
+        12
+      ],
+      "prompt": "Lixeira circular aberta vista de cima, papeis amarelos dentro.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "onix-hatch-preto",
+      "arquivo": "objetos/onix-hatch-preto.png",
+      "tamanho": [
+        48,
+        32
+      ],
+      "prompt": "Onix hatch preto original sem logotipo; vista ortogonal do teto; traseira curta a esquerda, vidro traseiro largo, capô a direita, 48x32.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "mesa-servico",
+      "arquivo": "objetos/mesa-servico.png",
+      "tamanho": [
+        48,
+        24
+      ],
+      "prompt": "Mesa de apoio 48x24; tampo cinza claro gasto, organizador amarelo e teclado pixel; vista de teto.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "pasta-documentos",
+      "arquivo": "objetos/pasta-documentos.png",
+      "tamanho": [
+        12,
+        9
+      ],
+      "prompt": "Pasta amarela 12x9 com documentos creme vistos de cima.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    },
+    {
+      "id": "risco-piso",
+      "arquivo": "objetos/risco-piso.png",
+      "tamanho": [
+        16,
+        8
+      ],
+      "prompt": "Decal transparente: arranhoes irregulares discretos de 1px.",
+      "veredito": "PARA APROVACAO",
+      "motivo": "Grade nativa, contorno de 1px, camera 90 graus; avaliacao humana pendente."
+    }
+  ],
+  "personagens_na_cena": [
+    "D:\\AI Workshop\\Jogos\\Enzo Games\\Degustador Jogo\\arte\\sprites\\claude\\degustador\\parado_pistola.png",
+    "D:\\AI Workshop\\Jogos\\Enzo Games\\Degustador Jogo\\arte\\sprites\\claude\\capanga\\parado_pistola.png",
+    "D:\\AI Workshop\\Jogos\\Enzo Games\\Degustador Jogo\\arte\\sprites\\claude\\gado\\parado_sem.png",
+    "D:\\AI Workshop\\Jogos\\Enzo Games\\Degustador Jogo\\arte\\sprites\\claude\\capanga\\parado_taco.png"
+  ],
+  "nota": "Cena de enquadramento 480x270; planta 640x416 do plano exige rolagem. Sem integracao."
+}

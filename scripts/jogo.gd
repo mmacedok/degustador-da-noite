@@ -13,9 +13,10 @@ const SHADER_FUNDO := preload("res://shaders/fundo.gdshader")
 const SHADER_TELA := preload("res://shaders/tela.gdshader")
 
 const T := 16.0
-const SOLIDO := "#vTRK"
+## "O" não aparece nos mapas: marca os ladrilhos ocupados por um objeto sólido do tema.
+const SOLIDO := "#vTRKO"
 const OPACO := "#R"
-const PISOS := ".,~:;=_\"+"
+const PISOS := ".,~:;=-_\"+"
 const VEL_JOG := 138.0
 const ACEL_JOG := 4200.0
 const FREIO_JOG := 6000.0
@@ -38,6 +39,7 @@ const PASSADA := 36.0
 
 ## Para onde cai a sombra de quem está em pé; corpos e armas no chão usam um terço.
 const SOMBRA := Vector2(2.5, 3.5)
+const ESCALA_ARMA_CHAO := 0.65
 
 
 class Ator:
@@ -60,6 +62,7 @@ class Ator:
 	var vivo := true
 	var passo := 0.0
 	var swing := 0.0
+	var arremessando := false  # o swing em curso é o arremesso da arma
 	var giro_t := 0.0
 	var procura_t := 0.0
 	var caminho := PackedVector2Array()
@@ -174,6 +177,7 @@ var chao: Sprite2D
 var manchas: Manchas
 var sombras: Sprite2D
 var paredes: Sprite2D
+var arte_vidro: Texture2D  # porta e janela do tema; null = desenhadas por código
 var acabamento: ShaderMaterial
 var na_sombra := false
 var som: Node
@@ -256,6 +260,7 @@ func _nome_astra(anim: String) -> String:
 		"parado_sem": return "punhos"
 		"andar_sem": return "andar"
 		"soco": return "soco"
+		"arremesso": return "arremesso"
 		"tiro_doze": return "atirar_escopeta"
 		"tiro_mp5k", "tiro_pistola": return "atirar_mp5k"
 	if anim.ends_with("_doze"):
@@ -295,7 +300,7 @@ func _carregar_sprites() -> void:
 
 
 ## Desenha um quadro de uma animação. prender: para no último quadro em vez de repetir.
-func _sprite(chave: String, quadro: int, pos: Vector2, ang: float, prender := false) -> void:
+func _sprite(chave: String, quadro: int, pos: Vector2, ang: float, prender := false, escala := 1.0) -> void:
 	if usar_astra and chave.begins_with("degustador/"):
 		var alt := "astra/" + chave.get_slice("/", 1)
 		if sprites.has(alt):
@@ -307,7 +312,7 @@ func _sprite(chave: String, quadro: int, pos: Vector2, ang: float, prender := fa
 	var h: float = s["h"]
 	var n := int(s["quadros"])
 	var q := clampi(quadro, 0, n - 1) if prender else posmod(quadro, n)
-	draw_set_transform(pos, ang)
+	draw_set_transform(pos, ang, Vector2.ONE * escala)
 	draw_texture_rect_region(s["tex"], Rect2(-float(s["ox"]), -float(s["oy"]), w, h), Rect2(q * w, 0, w, h),
 		Color(0, 0, 0, 0.42) if na_sombra else Color.WHITE)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
@@ -323,6 +328,7 @@ func _balancar(a: Ator, chave: String) -> void:
 	var ini := maxi(0, int(s.get("impacto", 1)) - 1)
 	a.swing_dur = maxf(0.05, (int(s["quadros"]) - ini) / float(s["fps"]))
 	a.swing = a.swing_dur
+	a.arremessando = chave.ends_with("/arremesso")
 
 
 # ---------------------------------------------------------------- mapa
@@ -400,14 +406,37 @@ func carregar_andar(i: int) -> void:
 					p.a0 = PI / 2
 				p.a = p.a0
 				portas.append(p)
+	var tema: String = def.get("tema", "")
+	var objetos: Array = []
+	arte_vidro = null
+	if tema != "":
+		objetos = Cenario.objetos(tema, def["objetos"])
+		arte_vidro = ImageTexture.create_from_image(Cenario.arte(tema, "paredes/porta-vidro"))
+		_bloquear_objetos(linhas, objetos)
 	_montar_astar()
-	var imagens := Cenario.assar(w, h, grade, piso)
+	var imagens := Cenario.assar(w, h, grade, piso, tema, objetos)
 	chao.texture = ImageTexture.create_from_image(imagens["chao"])
 	sombras.texture = ImageTexture.create_from_image(imagens["sombras"])
 	paredes.texture = ImageTexture.create_from_image(imagens["paredes"])
 	manchas.limpar(Vector2i(w, h) * int(T))
 	olhar_cam = Vector2.ZERO
 	cam.position = jog.pos
+
+
+## Marca como sólidos os ladrilhos cujo centro fica sob um móvel.
+func _bloquear_objetos(linhas: Array, objetos: Array) -> void:
+	for o in objetos:
+		if not o["solido"]:
+			continue
+		var area := Rect2(o["pos"], o["arte"].get_size())
+		for y in range(int(area.position.y / T), ceili(area.end.y / T)):
+			for x in range(int(area.position.x / T), ceili(area.end.x / T)):
+				if not area.has_point(Vector2(x, y) * T + Vector2.ONE * (T / 2)):
+					continue
+				var c := (linhas[y] as String)[x]
+				if not PISOS.contains(c):
+					push_error("%s cobre '%s' no ladrilho %d,%d" % [o["nome"], c, x, y])
+				grade[y * w + x] = "O"
 
 
 func _piso_vizinho(linhas: Array, x: int, y: int) -> String:
@@ -716,7 +745,7 @@ func _pegar_ou_jogar() -> void:
 		itens.append(it)
 		jog.arma = {}
 		jog.cd = 0.0
-		jog.swing = 0.0
+		_balancar(jog, SPRITE_DE[jog.tipo] + "/arremesso")
 		som.tocar("swing")
 
 
@@ -1669,6 +1698,9 @@ func _draw() -> void:
 		_desenhar_ator(a)
 	for pt in portas:
 		var fim := porta_fim(pt)
+		if arte_vidro != null:
+			_folha_de_vidro(pt.piv, pt.a, 0.0)
+			continue
 		draw_line(pt.piv + SOMBRA, fim + SOMBRA, Color(0, 0, 0, 0.4), 4.0)
 		draw_line(pt.piv, fim, Color.BLACK, 5.0)
 		draw_line(pt.piv, fim, Color("9a6538"), 3.0)
@@ -1696,8 +1728,24 @@ func _estrela(centro: Vector2, raio: float, cor: Color) -> void:
 	draw_colored_polygon(pontas, cor)
 
 
+## Meia porta-vidro do tema (16x8), saindo de "de" no rumo "ang"; "trecho" escolhe a metade.
+func _folha_de_vidro(de: Vector2, ang: float, trecho: float) -> void:
+	var regiao := Rect2(trecho * T, 0, T, 8)
+	draw_set_transform(de + SOMBRA, ang)
+	draw_texture_rect_region(arte_vidro, Rect2(0, -4, T, 8), regiao, Color(0, 0, 0, 0.4))
+	draw_set_transform(de, ang)
+	draw_texture_rect_region(arte_vidro, Rect2(0, -4, T, 8), regiao)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
 func _desenhar_vidro(x: int, y: int) -> void:
 	var horiz := SOLIDO.contains(tile(x - 1, y)) or SOLIDO.contains(tile(x + 1, y))
+	if arte_vidro != null:
+		if horiz:
+			_folha_de_vidro(Vector2(x * T, y * T + T / 2), 0.0, x % 2)
+		else:
+			_folha_de_vidro(Vector2(x * T + T / 2, y * T), PI / 2, y % 2)
+		return
 	var r := Rect2(x * T, y * T + 5, T, 6) if horiz else Rect2(x * T + 5, y * T, 6, T)
 	var meio := Vector2(0, 1) if horiz else Vector2(1, 0)
 	var ao_longo := Vector2(1, 0) if horiz else Vector2(0, 1)
@@ -1708,7 +1756,7 @@ func _desenhar_vidro(x: int, y: int) -> void:
 
 
 func _desenhar_arma_chao(it: Item, desvio := Vector2.ZERO) -> void:
-	_sprite("armas/" + it.arma["id"], 0, it.pos + desvio, it.giro)
+	_sprite("armas/" + it.arma["id"], 0, it.pos + desvio, it.giro, false, ESCALA_ARMA_CHAO)
 
 
 func _desenhar_ator(a: Ator, desvio := Vector2.ZERO) -> void:
@@ -1739,7 +1787,7 @@ func _desenhar_ator(a: Ator, desvio := Vector2.ZERO) -> void:
 	var quadro := 0
 	var prender := false
 	var id: String = a.arma.get("id", "")
-	var golpe := pers + ("/golpe_" + id if id != "" else "/soco")
+	var golpe := pers + ("/golpe_" + id if id != "" else ("/arremesso" if a.arremessando else "/soco"))
 	if executando:
 		chave = execucao["anim"]
 		quadro = int(execucao["t"] * execucao["fps"])
@@ -1758,7 +1806,7 @@ func _desenhar_ator(a: Ator, desvio := Vector2.ZERO) -> void:
 		prender = true
 	else:
 		chave = pers + ("/andar_" if anda else "/parado_") + (id if id != "" else "sem")
-		quadro = int(a.passo / passada * 8.0) if anda else 0
+		quadro = int(a.passo / passada * 8.0) if anda else int(tempo * _fps(chave))
 	_sprite(chave, quadro, pos, a.ang, prender)
 	if a.tipo != "jog" and not na_sombra:
 		if a.carga > 0.0:

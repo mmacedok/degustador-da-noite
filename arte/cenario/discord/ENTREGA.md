@@ -62,3 +62,6 @@ Nenhuma referencia externa foi recortada ou usada como textura. A ref-030 orient
 A cena e um estudo de sala com distribuicao deliberadamente organizada; a referencia tem mais assimetria e variedade de pecas de desgaste. O inventario ainda nao inclui banheiros completos, diferentes estantes ou variacoes de mesas gastas.
 Telas de32px permitem ler mapa/rotas, mas nao personagens individuais de LoL. O painel64x8 fica quase invisivel do teto, como exige a camera90graus.
 O hatch e a planta preservam um pouco mais de ruido de clusters da origem gerativa que os objetos desenhados na grade. Verificacao de jogabilidade/colisao nao realizada: entrega somente PNG para aprovacao.
+
+## Andar 1 — revisão V02
+Entrega independente em [andar1/ENTREGA.md](andar1/ENTREGA.md); 28 peças, prompts e vereditos individuais. [Prancha](andar1/prancha.png), [cena](andar1/cena-teste.png), [comparação](andar1/comparacao-referencias.png). V01 rejeitada preservada em andar1/_rejeitadas/v01. Sem integração.

@@ -121,6 +121,57 @@ class Peca:
         self.c[anel] = c
         return self
 
+
+# ---------------------------------------------------------------- pixel art desenhada à mão
+
+def _dobra(a: np.ndarray) -> np.ndarray:
+    """EPX/Scale2x: dobra o tamanho sem inventar cor, arredondando as diagonais."""
+    p = np.pad(a, 1, mode="edge")
+    c, cima, baixo, esq, dir_ = a, p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]
+    out = np.repeat(np.repeat(a, 2, 0), 2, 1)
+    for dy, dx, v, h, ov, oh in ((0, 0, cima, esq, baixo, dir_), (0, 1, cima, dir_, baixo, esq),
+                                 (1, 0, baixo, esq, cima, dir_), (1, 1, baixo, dir_, cima, esq)):
+        troca = (v == h) & (h != ov) & (v != oh)
+        out[dy::2, dx::2] = np.where(troca, v, c)
+    return out
+
+
+class Mapa:
+    """Desenho em texto: cada letra é uma cor da legenda, '.' é vazio. A âncora (x, y) é o ponto do
+    desenho (em pixels, contados das bordas) que vai parar na posição pedida."""
+
+    def __init__(self, linhas: list, legenda: dict, ancora: tuple | None = None):
+        w = max(len(ln) for ln in linhas)
+        self.a = np.array([[0 if ch == "." else legenda[ch] for ch in ln.ljust(w, ".")] for ln in linhas], np.int16)
+        self.h, self.w = self.a.shape
+        self.ancora = ancora if ancora is not None else (self.w / 2, self.h / 2)
+        self.oito = _dobra(_dobra(_dobra(self.a)))
+
+
+def carimbo(q: "Quadro", mapa: Mapa, pos, ang: float = 0.0, escorco: float = 1.0, espelha: bool = False) -> "Peca":
+    """Carimba um Mapa girado (rotação sem borrar, à moda RotSprite). Sem giro sai pixel a pixel.
+    escorco < 1 encurta o desenho ao longo do eixo x."""
+    ax, ay = mapa.ancora
+    if espelha:
+        ay = mapa.h - ay
+    reto = abs(ang) < 0.06 and escorco == 1.0
+    if reto:
+        ang = 0.0
+        pos = (math.floor(pos[0] - ax + 0.5) + ax, math.floor(pos[1] - ay + 0.5) + ay)
+    U, V = q.uv(pos, ang)
+    x = U / escorco + ax
+    y = V + ay
+    if espelha:
+        y = mapa.h - y
+    fonte, k = (mapa.a, 1) if reto else (mapa.oito, 8)
+    i = np.floor(x * k + 1e-6).astype(int)
+    j = np.floor(y * k + 1e-6).astype(int)
+    dentro = (i >= 0) & (j >= 0) & (i < mapa.w * k) & (j < mapa.h * k)
+    p = q.peca()
+    p.c[dentro] = fonte[j[dentro], i[dentro]]
+    p.m = p.c > 0
+    return p
+
 # ---------------------------------------------------------------- formas (coordenadas locais)
 
 def elipse(U, V, cu, cv, ru, rv):

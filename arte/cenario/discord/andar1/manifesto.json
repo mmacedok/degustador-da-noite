@@ -1,0 +1,330 @@
+[
+  {
+    "id": "onix-hatch-preto",
+    "w": 64,
+    "h": 32,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Black Brazilian Chevrolet Onix hatchback. Horizontal car nose pointing RIGHT. roof plan, glossy black with cobalt blue rim reflections and icy turquoise windshield, short rear window, red tail lights, tiny side mirrors. No doors visible from side. Chunky retro hand-pixelled sprite, designed for 64x32 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-c217b8de-ebed-4ef4-9ac4-99402fd635ac.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Reflexos e vigia curta distinguem o hatch preto."
+  },
+  {
+    "id": "cadeira-espera",
+    "w": 16,
+    "h": 16,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Blue molded padded waiting chair from the ceiling. Blue square quilted cushion between two narrow black armrests and curved padded ultramarine back rim on north edge ONLY. No legs. Chunky retro hand-pixelled sprite, designed for 16x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-f876c949-1596-43fe-9fec-b3ad0b15325f.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Almofada e braços visíveis do alto."
+  },
+  {
+    "id": "mesa-servico",
+    "w": 48,
+    "h": 24,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Wide honey walnut desk top cluttered with a cream keyboard, monitor seen ONLY as a thin black horizontal bar at north, teal blotter, yellow folder, pink sticky notes, telephone and coffee ring. no legs. Chunky retro hand-pixelled sprite, designed for 48x24 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-c9495d78-63e1-4f17-8c23-f83349e53734.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Teclado e papéis quebram a superfície de madeira."
+  },
+  {
+    "id": "granilite",
+    "w": 16,
+    "h": 16,
+    "dir": "pisos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. one square blue slate teal midtone terrazzo tile, sparse angular chips of lighter blue and dark navy, fine bevel joint on north and west only. Chunky retro hand-pixelled sprite, designed for 16x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Seamless square repeating floor texture filling image edge to edge. No padding, no objects.",
+    "file": "exec-4a3e219e-28b1-4d4f-8252-2496c1c51aa3.png",
+    "veredito": "REJEITADA",
+    "motivo": "Repetição diagonal excessiva."
+  },
+  {
+    "id": "balcao-modulo",
+    "w": 32,
+    "h": 16,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Horizontal pale mint polished stone reception counter top with blue steel trim on long edges only, scratches, two colorful loose forms on left, amber pen, free space right. no sides. Chunky retro hand-pixelled sprite, designed for 32x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-82f8adc8-e576-48e4-8b1b-a070d68b2989.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Borda azul e formulários ficam visíveis."
+  },
+  {
+    "id": "sofa",
+    "w": 48,
+    "h": 20,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Plush coral red three seat leather couch. Three worn tufted cushions between two rolled arms, narrow top rim of backrest along north edge. horizontal. No legs or vertical surfaces. Chunky retro hand-pixelled sprite, designed for 48x20 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-d2da73cc-1242-4c9e-8a58-e5ad7d1ad32c.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Três almofadas com costura e brilho contrastam com o piso."
+  },
+  {
+    "id": "planta",
+    "w": 24,
+    "h": 24,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Lush emerald tropical broadleaf plant with lime stripes bursting radially from terracotta pot. leaves overlap the pot almost completely. Chunky retro hand-pixelled sprite, designed for 24x24 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-ca359057-fd23-4ee9-b162-ef88f25e5e43.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Folhas radiais com recortes claros."
+  },
+  {
+    "id": "parede-h",
+    "w": 32,
+    "h": 8,
+    "dir": "paredes",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Very long thin horizontal straight steel blue partition wall top cross section, silver bolts, navy inset seam between two slim electric cobalt rails. width four times height. no ends. Chunky retro hand-pixelled sprite, designed for 32x8 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-f969f1c3-e5c8-455d-9777-920ffe97d3e5.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Faixa dupla azul define a espessura."
+  },
+  {
+    "id": "porta-vidro",
+    "w": 32,
+    "h": 8,
+    "dir": "paredes",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Long thin overhead architectural plan of sliding glass double doors closed, turquoise glass with diagonal glints, metal silver frame, central pair of handles, horizontal strip 4:1. Chunky retro hand-pixelled sprite, designed for 32x8 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-3dbcf1ad-5b2d-4d0f-b698-9710e4b698b1.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Reflexo ciano diferencia o vão."
+  },
+  {
+    "id": "calcada",
+    "w": 16,
+    "h": 16,
+    "dir": "pisos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. one square warm dusty mauve grey concrete sidewalk paving stone. chipped edges dark upper and left joint, stains, few small cracks. Chunky retro hand-pixelled sprite, designed for 16x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Seamless square repeating floor texture filling image edge to edge. No padding, no objects.",
+    "file": "exec-beb0fa26-40ed-4353-9ad6-2a0b8b1ad076.png",
+    "veredito": "REJEITADA",
+    "motivo": "Pontos repetidos em grade."
+  },
+  {
+    "id": "asfalto",
+    "w": 16,
+    "h": 16,
+    "dir": "pisos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. night asphalt, dark muted violet charcoal road surface, small scattered purple-grey stone flecks and subtle wear. no markings. Chunky retro hand-pixelled sprite, designed for 16x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Seamless square repeating floor texture filling image edge to edge. No padding, no objects.",
+    "file": "exec-3da57e7d-6281-42ee-ba17-5c1db2510109.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Grão escuro discreto no exterior."
+  },
+  {
+    "id": "maquina-senhas",
+    "w": 16,
+    "h": 16,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Orange yellow square queue ticket dispenser, dark blue panel on top with a round red button and one white ticket curling from a black slit. top panel only. Chunky retro hand-pixelled sprite, designed for 16x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-9a4b7bdb-e09e-4b82-b56a-77b74f33f223.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Botão vermelho e bilhete branco."
+  },
+  {
+    "id": "fila-fita",
+    "w": 32,
+    "h": 8,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Two circular chrome stanchion tops linked by one scarlet retractable queue belt between them, horizontal dumbbell silhouette. exactly 4 times wider than tall. no upright poles. Chunky retro hand-pixelled sprite, designed for 32x8 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-ff0ed986-eb3d-4dd8-a185-66467a142883.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Fita e bases cromadas legíveis."
+  },
+  {
+    "id": "bebedouro",
+    "w": 16,
+    "h": 16,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. White square water cooler lid dominated by large round translucent cyan water jug seen from above. concentric bright aqua circles, tiny red blue buttons. Chunky retro hand-pixelled sprite, designed for 16x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-b97741e9-4d62-45b4-9bdb-f287c44af1c8.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Garrafa circular vista do teto."
+  },
+  {
+    "id": "lixeira",
+    "w": 12,
+    "h": 12,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Circular black wire waste basket rim full of crumpled white and yellow forms. only round opening. Chunky retro hand-pixelled sprite, designed for 12x12 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-0a01e740-6db6-4ac5-b361-f814b7742251.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Aro e resíduos claros visíveis."
+  },
+  {
+    "id": "campainha",
+    "w": 8,
+    "h": 8,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Polished brass reception service bell, concentric gold circle black base and big white shine on gold top button. circular footprint. Chunky retro hand-pixelled sprite, designed for 8x8 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-40c62910-6e61-4811-af6a-d29aab098414.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Brilho dourado diferencia do tampo."
+  },
+  {
+    "id": "celular",
+    "w": 7,
+    "h": 12,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. dark smartphone flat, portrait orientation cracked bright cyan screen pink notification. Chunky retro hand-pixelled sprite, designed for 7x12 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-9537f261-9fb4-4ee4-bfaf-f3701aa5c828.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Tela ciano e aviso rosa."
+  },
+  {
+    "id": "copo",
+    "w": 7,
+    "h": 7,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. White coffee cup black coffee seen as concentric circles, small handle to right. Chunky retro hand-pixelled sprite, designed for 7x7 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-80817f90-e007-4c23-8ba1-20f9baefb9ff.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Alça e centro de café."
+  },
+  {
+    "id": "papel-amassado",
+    "w": 8,
+    "h": 8,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. crumpled ivory paper ball, bold angular lavender folds. Chunky retro hand-pixelled sprite, designed for 8x8 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-3754db25-5ebe-4abd-ad1a-212e44b21eda.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Dobras claras legíveis na escala."
+  },
+  {
+    "id": "senha-pisada",
+    "w": 10,
+    "h": 6,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. torn yellow ticket stub lying flat with red stripe and small barcode, dirty boot scuff. Chunky retro hand-pixelled sprite, designed for 10x6 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-8c95a9bd-6e09-4547-8d08-a1b0a639e818.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Canhoto amarelo de faixa vermelha."
+  },
+  {
+    "id": "pasta-documentos",
+    "w": 18,
+    "h": 14,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. open mustard file folder full of white forms and pink tabs, slightly askew. Chunky retro hand-pixelled sprite, designed for 18x14 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-854ed3fb-6c32-4b11-a18c-a87953636674.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Abas rosa e folhas sobrepostas."
+  },
+  {
+    "id": "painel-senha-001",
+    "w": 82,
+    "h": 22,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Horizontal LED sign lying flat, rectangular midnight navy casing with bright amber digital letters exactly 'SENHA 001' on one line. width four times height. Chunky retro hand-pixelled sprite, designed for 64x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-1397c9ab-f2bf-4128-a423-a0a1336dafdb.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Dígitos 001 legíveis após ampliar."
+  },
+  {
+    "id": "cartaz-hackeada",
+    "w": 98,
+    "h": 30,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Handmade rectangular yellow protest poster lying flat with bold black block letters in two lines exactly 'MINHA CONTA' then 'FOI HACKEADA'. tape on corners. Chunky retro hand-pixelled sprite, designed for 80x24 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-83fd079c-5977-43c3-8268-bef58c7c9c6f.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Duas linhas legíveis no amarelo."
+  },
+  {
+    "id": "cartaz-suporte",
+    "w": 82,
+    "h": 22,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. horizontal royal blue enamel sign lying flat, white bold pixel text 'SUPORTE 24H' on one line. Chunky retro hand-pixelled sprite, designed for 64x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-b251c9c0-1d10-4c85-939c-3ee4ca6c86cd.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Texto branco destacado no azul."
+  },
+  {
+    "id": "cartaz-reclamacao",
+    "w": 60,
+    "h": 20,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Hot pink paper protest placard flat with big black hand lettering 'SOCORRO!' underlined. Chunky retro hand-pixelled sprite, designed for 48x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-24c818bd-c31c-40af-bf99-bad2c0b66b31.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Rosa e sublinhado legíveis."
+  },
+  {
+    "id": "risco-piso",
+    "w": 16,
+    "h": 8,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. a single short double charcoal rubber shoe scuff skid mark, jagged diagonal streaks. Chunky retro hand-pixelled sprite, designed for 16x8 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-c72e17fd-b830-406d-a2f7-aed8d304200d.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Atrito discreto sobre o piso."
+  },
+  {
+    "id": "carpete",
+    "w": 16,
+    "h": 16,
+    "dir": "pisos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Dark rich plum burgundy carpet with very subtle woven herringbone repeating pattern, minimal contrast. Chunky retro hand-pixelled sprite, designed for 16x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Seamless square repeating floor texture filling image edge to edge. No padding, no objects.",
+    "file": "exec-2be5e197-6b74-4e88-b573-9f6c8fe5b861.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Trama vinho com contraste reduzido."
+  },
+  {
+    "id": "granilite",
+    "w": 16,
+    "h": 16,
+    "dir": "pisos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. A single seamless square of weathered denim blue gray terrazzo lobby floor. Irregular clusters of small desaturated dark stone chips and scattered soft steel flecks. Subtle tone on tone with large plain patches. NO regular pattern, NO checkerboard, no dither. Chunky retro hand-pixelled sprite, designed for 16x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Seamless square repeating floor texture filling image edge to edge. No padding, no objects.",
+    "file": "exec-2995953e-1061-42db-9c17-d90db309ecc0.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Grãos irregulares sem padrão diagonal."
+  },
+  {
+    "id": "calcada",
+    "w": 16,
+    "h": 16,
+    "dir": "pisos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Square of concrete sidewalk paving with dark expansion joint on left and upper edges, worn pale grey stone with one branching hairline crack in the corner, NO dots or regular pattern. Chunky retro hand-pixelled sprite, designed for 16x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Seamless square repeating floor texture filling image edge to edge. No padding, no objects.",
+    "file": "exec-c77f1cf8-e46e-47a5-b856-78d017a81e76.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Juntas e fissuras separam o passeio da rua."
+  },
+  {
+    "id": "faixa",
+    "w": 32,
+    "h": 16,
+    "dir": "pisos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. Rough very dark blue-black asphalt road with a single worn horizontal broken ochre yellow lane stripe through the middle, empty margins both ends. Chunky retro hand-pixelled sprite, designed for 32x16 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Seamless square repeating floor texture filling image edge to edge. No padding, no objects.",
+    "file": "exec-6b8b329a-6d6b-48fe-b1ac-2da2439284b4.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Marca amarela desgastada."
+  },
+  {
+    "id": "capacho",
+    "w": 56,
+    "h": 24,
+    "dir": "objetos",
+    "prompt": "Single 2D game pixel art asset. STRICT DIRECTLY OVERHEAD orthographic plan, camera looking vertically DOWN 90 degrees at the ground from ceiling. ZERO perspective, no 3/4, no isometric, no vertical faces. A wide horizontal indigo blue doormat, with a large single clean white Discord controller smile emblem centered, short woven ridges, cobalt trim, scuffed worn corners, no text. Chunky retro hand-pixelled sprite, designed for 56x24 logical pixels enlarged nearest-neighbor. Strong saturated colors, deep midnight ink outlines, bold highlights, 2-3 hard tones per material, no gradients, no antialiasing. Complete single isolated object centered on transparent background, no cast shadow, no floor. No labels or text unless requested.",
+    "file": "exec-26aba9c1-ea54-4df1-bed1-8ffeda9ece26.png",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Emblema central identifica a entrada."
+  },
+  {
+    "id": "parede-v",
+    "w": 8,
+    "h": 32,
+    "dir": "paredes",
+    "prompt": "Rotação de 90 graus de parede-h.",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Mesma seção da parede horizontal."
+  },
+  {
+    "id": "balcao-comprido",
+    "w": 160,
+    "h": 16,
+    "dir": "objetos",
+    "prompt": "Montagem de cinco cópias de balcao-modulo.",
+    "veredito": "PARA APROVAÇÃO",
+    "motivo": "Cinco módulos no vão de 160 px."
+  }
+]

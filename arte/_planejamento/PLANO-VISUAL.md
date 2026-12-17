@@ -1,6 +1,6 @@
 # Degustador da Noite | Plano visual
 
-Versão 02 · 17/12/2026 · Proposta para Henrique · Aguardando aprovação
+Versão 03 · 17/12/2026 · Henrique autorizou iniciar a geração. Valores de combate ainda em teste de conceito.
 
 **A senha 001 nunca anda.** No térreo parece descaso. No segundo andar a gente descobre onde está todo mundo. No terceiro vê quem manda na comunidade. No quarto descobre quanto custa ser atendido. Na cobertura até o vilão precisa pagar para terminar a própria frase.
 
@@ -14,7 +14,7 @@ Base de leitura em scripts/mapas.gd · SHA-256 59C4352215CCBD90A048C2BDD5D92374F
 
 - Câmera a 90°, quadro 480×270, ladrilho 16×16, contorno 1 px. **I** indica imagem estática pelo Codex em tamanho de jogo. **C** indica desenho e comportamento por código. Medidas propostas em px, inclusive para encaixar peças da prancha. Sem texto fixo nas texturas.
 - Separar chão, manchas decorativas, obstáculos, atores e efeitos. # parede com topo de 8 px e base visível em toda a colisão, v vidro 16×4, D porta 16×4, T mesa, R rack, K carro, @ entrada e X saída. Conservar faixa azul nas paredes. Usar no máximo três pequenos grupos de objetos por sala antes da revisão. Deixar tiros, armas, sangue e avisos livres de padrões fortes.
-- A1-J **C** Degustador 32×32, único jogável, capacete verde com folha, capa escura, arma laranja, pernas independentes da mira. A1-E1 **C** capangas 32×32 com balaclava e ombros roxos, patrulha de quatro poses, levantam pistola, doze ou MP5K ou recuam o taco. A1-E2 **C** Gado 32×32, camisa creme, coração rosa e corrida de punhos à frente. A1-E4 **C** armas 24×24, corpos comuns 48×48, clarão 8×8 por dois quadros. NPCs propostos fora do combo e da contagem de inimigos, sem arma nem alerta.
+- A1-J **C** Degustador 32×32, único jogável, capacete verde com folha, capa escura, arma laranja, pernas independentes da mira. A1-E1 **C** capangas 32×32 com balaclava e ombros roxos, patrulha de quatro poses, levantam pistola, doze ou MP5K ou recuam o taco. A1-E2 **C** Gado 32×32, camisa creme, coração rosa e corrida de punhos à frente. A1-E4 **C** armas 24×24, corpos comuns 64×64, clarão 8×8 por dois quadros. Exceto os corporativos do Nitro, NPCs propostos fora do combo e da contagem de inimigos, sem arma nem alerta.
 - A1-K **I** Onix hatch preto 48×32 com vidro traseiro largo e traseira curta. **C** porta 12×4 em três poses, reflexo, faróis e movimento. Proposta de uma fase por prédio. Entra de ré na vaga sul, freia em 0,7 s, motorista contorna o capô. X internos ligam andares. Depois da cobertura, corte à mesma vaga, vidro ainda quebrado, senha ainda em 001. Sai pela direita em 0,8 s. Pular apresentação ao reiniciar.
 
 ### A1-P · 1 · Contas hackeadas | Portaria 640×416
@@ -29,13 +29,13 @@ Base de leitura em scripts/mapas.gd · SHA-256 59C4352215CCBD90A048C2BDD5D92374F
 
 **C** Oito jogadores sentados 32×32, camisetas diferentes e arcos de headset, pulsos no teclado, um inclina a cabeça e outro bebe. Ícones de voz 8×8 acendem alternados. Capangas de doze e MP5K circulam pelos flancos. Monitores 18×8 repetem a cor da partida. No telão, campo útil 92×44 com três rotas, rio diagonal, bases azul e vermelha, torres, cinco pontos por time, moldura dourada e minimapa no canto. Letreiro LOL na entrada, queda da última torre, explosão do Nexus e DERROTA. Desenho original sem capturar a interface do jogo. Testar reconhecimento sem o letreiro.
 
-Tiro e vidro quebrado não interrompem ninguém. Só a derrota faz todos recuarem 2 px de uma vez, mãos no fone. Em 1,2 s já entraram em outra fila. Ritmo inspirado no cap. 7 p. 1 e em Ítalo 1O1 pp. 1–3, registrados na leitura da v01.
+**C** Cada jogador xinga na call. Balões serrilhados 32×12 com $%&*#, #@!% e &*#$ em letras claras de contorno preto. Alternar acima dos oito fones em ondas, com dois ou três visíveis por vez. Na derrota todos xingam juntos por meio segundo. Deslocar os balões para fora do telão e do corredor de tiro. Tiro e vidro quebrado não interrompem ninguém. Só a derrota faz todos recuarem 2 px de uma vez, mãos no fone. Em 1,2 s já entraram em outra fila. Ritmo inspirado no cap. 7 p. 1 e em Ítalo 1O1 pp. 1–3, registrados na leitura da v01.
 
 ### A1-M · 3 · Moderadores | Antiga Máquina do Ódio 704×352
 
 **I** Carpete petróleo encardido #244347, grade #25344A, parede de aço #192A3D e manchas oliva #808343. Racks 16×32 nas bordas, estação dupla 64×32, cadeira larga 24×24, caixas de pizza 16×16, embalagens 10×8 e montes 32×16. Deixar uma cadeira vazia com marca no carpete. A trilha de latas leva dela até o primeiro grandalhão. Remover fileiras internas na proposta de layout para abrir dois caminhos de 48 px conectados. Reservar frestas de 16 px apenas como detalhe inacessível ao grandalhão.
 
-**C** Moderadores sentados 32×32, barriga saindo da camiseta, barba pontilhada nas laterais do queixo, cabelo ralo, fone torto. Coçam a barriga e apertam BAN num teclado 12×6. Duas linhas de cheiro 6×12 sobem em três poses e somem. Gados correm pelas laterais. A1-E3 reaproveita a ideia do antigo Gigante Roxo como moderador pesado 48×48, ombros de 26 px, camiseta roxa esticada, fone grosso e marreta de BAN. Passos lentos com balanço de ombro, para, ergue os braços por 0,45 s, golpeia em arco e fica preso por um instante. O fedor denuncia a aproximação antes da porta.
+**C** Moderadores sentados 32×32, barriga saindo da camiseta, barba pontilhada nas laterais do queixo, cabelo ralo, fone torto. Coçam a barriga e apertam BAN num teclado 12×6. Duas linhas de cheiro 6×12 sobem em três poses e somem. Gados correm pelas laterais. A1-E3 reaproveita a ideia do antigo Gigante Roxo como **RIAN** 48×48, moderador pesado de pele mais morena (base #975B39, luz #C78756), barba irregular e cabelo escuro curto, ombros de 26 px, camiseta roxa esticada, fone grosso e marreta de BAN. Passos lentos com balanço de ombro, para, ergue os braços por 0,45 s, golpeia em arco e fica preso por um instante. O fedor denuncia a aproximação antes da porta.
 
 Proposta para preservar a letalidade do Degustador e dar resistência ao pesado. Dois impactos soltam uma placa de teclado e uma tampa de gabinete do colete. O primeiro tiro desprotegido derruba. Velocidade inicial de teste de metade da de um capanga. Alternativa a decidir com Henrique é resistência direta de três tiros.
 
@@ -43,15 +43,19 @@ Proposta para preservar a letalidade do Degustador e dar resistência ao pesado.
 
 **I** Mármore creme #D8C9AF de veios discretos, parede de nogueira #503344, carpete vinho #662A50 e acabamento dourado #D9A94A. Mesa oval 160×64 no centro com passagem de 48 px atrás das poltronas 24×24. Quadros inclinados 64×32, jarra 8×12, contratos 16×12, etiquetas 12×8 e maços de recibos 16×16. Duas rotas em torno da mesa. Na primeira metade tudo está alinhado. Na outra os recibos transbordam até a porta.
 
-**C** Seis senhores 32×32 de terno, coroas calvas, costeletas brancas e óculos. Um aponta com caneta, quatro erguem a mão em sequência e o último carimba. Seguranças roxos patrulham o perímetro. Gráfico 56×24 encolhe a fatia GRÁTIS até virar um risco. Etiquetas aparecem na água, na cadeira e no botão de saída. Na mesa, visor 112×16 alterna SUPORTE 001 — PAGO e GRÁTIS SÓ PAGAR. A placa da saída é piada visual, sem cobrança jogável.
+**C** Seis senhores 32×32 de terno, coroas calvas, costeletas brancas e óculos. Um aponta com caneta, quatro erguem a mão em sequência e o último carimba. **Corporativos vulneráveis**. O Degustador pode matar cada um com um tiro. Sem escolta. A única defesa é jogar notas 8×4 ou tentar comprar o jogador. Um abre a maleta, outro estica um maço e outro oferece cargo. Falas curtas EU TE DOU DINHEIRO / QUER SER ADM? / TE DOU DONO DO SERVIDOR. As notas giram e pousam sem dano, colisão, empurrão, recompensa ou bloqueio de visão. As ofertas nunca pausam a ação nem alteram cargos ou saldo. Ao cair, preservar terno, cabelo e óculos no corpo 64×64. Gráfico 56×24 encolhe a fatia GRÁTIS até virar um risco. Etiquetas aparecem na água, na cadeira e no botão de saída. Na mesa, visor 112×16 alterna SUPORTE 001 — PAGO e GRÁTIS SÓ PAGAR. A placa da saída é piada visual, sem cobrança jogável.
 
 ### A1-C · Cobertura | 640×368
 
 **I** Laje azul-noite #384C69, platibanda #182D4D, recorte de luar #91B5D4, cidade 480×270 só além da borda. H gasto 64×64, púlpito 32×16, antenas 16×32, maleta 16×12 e duas pilhas de decretos 16×16 junto à escada. Reservar o centro para a revelação e manter duas rotas de fuga. O chefe substitui o antigo Gigante. Proposta de retirar os capangas durante o duelo.
 
-**A1-B1 · Disfarce.** **I** Peça estática de fachada do robô. Caricatura satírica de Lula em pixel art 32×32, terno escuro, faixa verde e amarela, cabelo e barba brancos recortados ao redor da cabeça. Pose de discurso atrás do púlpito. A fala fictícia surge em tiras de até duas linhas nas pausas. JÁ BANI AS TRANSMISSÕES NO BRASIL / AGORA VOU BANIR O DISCORD / TAXA DE 999% NOS GAMES / VOU ACABAR COM OS GAMES NO BRASIL. **C** carimbos de imposto 24×24 marcam o piso antes do impacto. Cada acerto faz TIN e uma faísca 8×8. O primeiro expõe um parafuso. No segundo a barba de encaixe cai inteira e continua falando PICANHA por um alto-falante. No terceiro abre a carcaça de metal. Nenhuma lesão, sangue ou queda humana.
+**A1-B1 · Disfarce.** **I** Peça estática de fachada do robô. Caricatura satírica de Lula em pixel art 32×32, terno escuro, faixa verde e amarela, cabelo e barba brancos recortados ao redor da cabeça. Pose de discurso atrás do púlpito. A fala fictícia surge em tiras de até duas linhas nas pausas. JÁ BANI AS TRANSMISSÕES NO BRASIL / AGORA VOU BANIR O DISCORD / TAXA DE 999% NOS GAMES / VOU ACABAR COM OS GAMES NO BRASIL. **C** carimbos de imposto 24×24 marcam o piso antes do impacto. O alvo é a máquina atrás da fachada estática. Som metálico e faísca 8×8 por impacto. A máquina perde parafusos, tampa lateral, alto-falante e moldura. A barba de encaixe cai junto com o alto-falante que continua repetindo PICANHA. Sem lesão ou sangue humano.
 
-**A1-B2 · Robô.** **C** autômato original 48×48 de aço #64788A, núcleo ciano #69F4FC, ombros de impressora e mandíbula de grade. A faixa vira bobina de recibos. Um papel sai com a mensagem FALA GRÁTIS ESGOTADA. Voz em texto quebrado CY... BER... PICANHA e MEU ROBOZÃO MINHA VIDA. Trocar as marcas pontuais por dois feixes de leitura que varrem a laje com aviso tracejado e uma investida reta. Após bater na borda, o gabinete abre. Um tiro no núcleo encerra o duelo. Só o robô desmonta em molas, porcas e papel. O último recibo é a senha 002. Corte ao térreo ainda em 001.
+**A1-B2 · Revelação do robô.** A 50% a placa frontal se desprende. Sugestão visual opcional. As luzes comuns apagam por um instante e o contorno da laje acende em ciano #69F4FC e rosa #FA47AD, do púlpito até o robô. **C** Autômato original 48×48 de aço #64788A, mandíbula de grade e dois ombros de impressora. A faixa vira bobina de recibos. Trocar carimbos por feixes de leitura com aviso tracejado e investidas retas. O neon fica nas bordas para distinguir o chão seguro dos ataques. Sem estrobo.
+
+**Desmontagem nas duas fases.** Proposta inicial de 40 acertos de pistola, 20 por fase, barra contínua. A cada 10% perdidos soltar uma peça diferente de 4×4 a 16×12. No segundo estágio soltar bobina, ombreiras e grade. Aos 10% finais o núcleo exposto ainda exige quatro acertos. Ao zerar, só a máquina desmonta. Cada peça gira, quica e fica onde caiu até o fim da luta, sem colisão, abaixo dos personagens e dos avisos. Remover a mesma peça do sprite. Conferir munição e tempo com cada arma antes de fixar a vida. O último recibo é a senha 002. Corte ao térreo ainda em 001.
+
+**Falas de paródia.** Neon pesquisa os memes para MEMES-CHEFE.md. Até a revisão, referências do Henrique adaptadas para a fase 2. Ao disparar o feixe, CY... BER... PICANHA. Quando uma ombreira cai, ASSISTÊNCIA... MEU ROBOZÃO MINHA VIDA. Sugestão original para o último fio de vida, COMPANHEIRO... CONECTE O CARREGADOR. Há [menções públicas ao meme CyberLula](https://nitter.gq/tupinikeebs) e [registros de outubro](https://teapawt.org/_neggata_). Não foi possível confirmar as falas exatas dos vídeos.
 
 ## Ordem de produção após aprovação
 
@@ -59,7 +63,7 @@ Proposta para preservar a letalidade do Degustador e dar resistência ao pesado.
 2. A1-P **I** fila, balcão e papelada. **C** clientes, atendentes, senhas e chegada de carro.
 3. A1-V **I** estações e moldura. **C** testar primeiro o telão a 96×48, depois monitores, voz e reação coletiva.
 4. A1-M **I** racks e lixo. **C** testar A1-E3, passagem, armadura, golpe e leitura das linhas de cheiro antes de distribuir NPCs.
-5. A1-N **I** sala e mesa. **C** diretores, votação, gráfico e etiquetas.
+5. A1-N **I** sala e mesa. **C** diretores, votação, gráfico, etiquetas, notas arremessadas, ofertas e corpos.
 6. A1-C **I** laje e púlpito. **I** A1-B1 como fachada fixa destacável. **C** falas, ricochetes, revelação mecânica, A1-B2, ataques e retorno ao Onix.
 
 ## Critérios de revisão futura
@@ -71,7 +75,6 @@ Revisar por andar no jogo a 480×270 sem zoom e em movimento. A 118 px/s, atrave
 - Um prédio corresponde a uma fase com uma chegada e uma saída de Onix?
 - Clientes e funcionários desarmados ficam imunes, sem bloquear passagem nem contar no combo?
 - O pesado perde duas placas antes do tiro fatal ou aguenta três tiros diretamente?
-- Aprovar três ricochetes para revelar a máquina e um tiro no núcleo exposto para encerrar?
 
 ## Áreas 2 a 5 · Escolhas independentes
 

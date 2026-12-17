@@ -453,5 +453,11 @@
     "D:\\AI Workshop\\Jogos\\Enzo Games\\Degustador Jogo\\arte\\sprites\\claude\\gado\\parado_sem.png"
   ],
   "gerador": "_fontes/produzir.py",
-  "observacao": "Sem integracao. Apto tecnicamente para revisao humana; nao aprovado pelo usuario."
+  "observacao": "Sem integracao. Apto tecnicamente para revisao humana; nao aprovado pelo usuario.",
+  "andar1": {
+    "versao": "v02",
+    "manifesto": "andar1/manifesto.json",
+    "entrega": "andar1/ENTREGA.md",
+    "status": "Para aprovacao humana; sem integracao"
+  }
 }

@@ -8,8 +8,9 @@ Saída:  arte/sprites/claude/<personagem>/<animacao>.png  (tira horizontal de qu
 Escala: 1 pixel de arte = 1 pixel do jogo = 1 unidade do mundo (piso de 16). O humano vivo cabe em
 32x32 e a arma alarga o quadro para fora do corpo. As pernas são um sprite à parte (16 quadros de
 passada) que o jogo desenha por baixo, girado para onde o personagem anda; o tronco gira para a mira.
-Corpos (64x64) e execuções concentram o detalhe. Convenção: olhando para +x; u para a frente,
-v para a direita do personagem.
+Corpos (64x64) concentram o detalhe. Convenção: olhando para +x; u para a frente, v para a direita
+do personagem. Aqui ficam os inimigos; o Degustador está em claude_degustador.py e as armas em
+claude_armas.py.
 """
 from __future__ import annotations
 
@@ -23,6 +24,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+import claude_degustador
+from claude_armas import ALCANCE, APOIO, CORPO, FOGO, arma_chao, arma_mao, ponta_arma
 from pixel import (TINTA, Quadro, capsula, circulo, cor, elipse, gira, linha, mistura, ret, setor, soma,
                    superelipse)
 
@@ -37,12 +40,6 @@ def pal(**kw) -> dict:
 
 # ---------------------------------------------------------------- paletas (poucas cores por personagem)
 
-DEG = pal(roupa="8a8f9c", roupa_luz="c0c5d2", roupa_esc="575b66",
-          capa="2f3d64", capa_luz="86a4e8", capa_esc="1a2340", forro="45256e",
-          luva="3b3e48", luva_luz="6c7282", calca="3c3f4a", calca_luz="5a5f6c", bota="62401f", bota_luz="8e623a",
-          pele="d49a72", pele_esc="a26a48", barba="5c3b20", barba_luz="80583a",
-          cabeca="6f8c2c", cabeca_luz="a6c84c", cabeca_esc="44591a", orelha="d09868",
-          lente="ff4f2e", lente_luz="ffe0b0", alca="4a2a14", cinto="e8ad2c", emblema="1b1e2a", folha="7ad04a")
 CAP = pal(roupa="5c3fb6", roupa_luz="8a70e2", roupa_esc="38267c", luva="1d1d24", luva_luz="44444f",
           calca="2b3146", calca_luz="434c68", bota="d6d6e2", bota_luz="ffffff", sola="6a6a78",
           pele="c68b60", pele_esc="94603e", cabeca="22222a", cabeca_luz="45454f", cabeca_esc="131318",
@@ -57,7 +54,6 @@ GIG = pal(roupa="4c2486", roupa_luz="7442bc", roupa_esc="2e1459", listra="e4daf2
           cabeca="7b8967", cabeca_luz="a6b490", cabeca_esc="56624a", fone="17171d", fone_luz="c084ff")
 
 PERS = {
-    "degustador": {"pal": DEG, "cabeca": "capacete", "esc": 1.0, "capa": True},
     "capanga": {"pal": CAP, "cabeca": "balaclava", "esc": 1.0, "capuz": True},
     "gado": {"pal": GADO, "cabeca": "cabelo", "esc": 1.0},
     "gigante": {"pal": GIG, "cabeca": "careca", "esc": 1.5},
@@ -73,97 +69,6 @@ CLARAO = cor("ffb52a")
 CLARAO_LUZ = cor("fff6c0")
 POEIRA = cor("c9c2d8b0")
 TONTO = cor("ffd23f")
-
-METAL = cor("3a3d47")
-METAL_LUZ = cor("6c7180")
-METAL_ESC = cor("1f2127")
-PISTOLA = cor("8c92a2")
-PISTOLA_LUZ = cor("c8ccd8")
-LARANJA = cor("ff7a1a")
-LARANJA_LUZ = cor("ffb062")
-LARANJA_ESC = cor("b84c08")
-MADEIRA = cor("a8743e")
-MADEIRA_LUZ = cor("d29e62")
-MADEIRA_ESC = cor("6a4420")
-TACO = cor("d9b07a")
-TACO_LUZ = cor("f4d6a6")
-TACO_ESC = cor("a07a4a")
-FITA = cor("26222c")
-CANO = cor("8ea2b0")
-CANO_LUZ = cor("cfdde6")
-CANO_ESC = cor("5a6c78")
-LAMINA = cor("dfe3ee")
-LAMINA_LUZ = cor("ffffff")
-LAMINA_ESC = cor("8d94a6")
-TSUKA = cor("3a2252")
-TSUKA_LUZ = cor("6a4690")
-OURO = cor("e8b030")
-MARRETA = cor("4c4c5c")
-MARRETA_LUZ = cor("8a8aa0")
-MARRETA_ESC = cor("2a2a34")
-
-
-# ---------------------------------------------------------------- armas na mão (vistas de cima; origem = mão do gatilho)
-
-FOGO = ("pistola", "mp5k", "doze")
-CORPO = ("taco", "cano", "katana", "marreta")
-BOCA = {"pistola": 6.5, "mp5k": 12.5, "doze": 19.5}
-APOIO = {"pistola": (-0.6, -1.3), "mp5k": (6.0, -0.3), "doze": (10.0, 0.0)}
-COMP = {"taco": 17.0, "cano": 16.0, "katana": 21.0, "marreta": 17.0}
-
-
-def arma_mao(q: Quadro, tipo: str, o, ang: float, bomba: float = 0.0, escorco: float = 1.0):
-    """escorco < 1 encurta a arma ao longo do comprimento (apontada para cima ou para baixo)."""
-    U, V = q.uv(o, ang)
-    U = U / escorco
-    p = q.peca()
-    if tipo == "pistola":
-        p.add(ret(U, V, -0.6, 6.5, -1.0, 1.0), PISTOLA)
-        p.pinta(ret(U, V, 0.4, 6.0, -1.0, -0.2), PISTOLA_LUZ)
-    elif tipo == "mp5k":
-        p.add(ret(U, V, -3.5, 1.0, -0.8, 0.8), METAL_ESC)          # coronha recolhida
-        p.add(ret(U, V, 0.0, 8.5, -1.5, 1.5), LARANJA)              # caixa laranja
-        p.pinta(ret(U, V, 1.0, 8.0, -1.5, -0.5), LARANJA_LUZ)
-        p.pinta(ret(U, V, 3.0, 5.0, 0.5, 1.5), LARANJA_ESC)
-        p.add(ret(U, V, 8.5, 12.5, -0.6, 0.6), METAL)              # cano
-        p.add(ret(U, V, 4.5, 6.5, 1.5, 3.0), METAL_ESC)            # carregador saindo de lado
-    elif tipo == "doze":
-        p.add(capsula(U, V, (-6.5, 0.0), (0.0, 0.0), 1.6, 1.1), MADEIRA)   # coronha
-        p.pinta(ret(U, V, -6.0, 0.0, -1.6, -0.5), MADEIRA_LUZ)
-        p.add(ret(U, V, 0.0, 4.5, -1.2, 1.2), METAL)
-        p.add(ret(U, V, 4.5, 19.5, -0.7, 0.7), METAL_ESC)
-        p.pinta(ret(U, V, 4.5, 19.5, -0.7, -0.1), METAL_LUZ)
-        b0 = 7.5 + bomba
-        p.add(ret(U, V, b0, b0 + 5.0, -1.4, 1.4), MADEIRA)       # telha da bomba
-        p.pinta(ret(U, V, b0, b0 + 5.0, -1.4, -0.6), MADEIRA_LUZ)
-    elif tipo == "taco":
-        p.add(capsula(U, V, (-1.5, 0.0), (17.0, 0.0), 0.75, 1.65), TACO)
-        p.pinta(capsula(U, V, (3.0, -0.5), (16.5, -0.7), 0.45), TACO_LUZ)
-        p.pinta(ret(U, V, -2.5, 3.0, -2, 2), FITA)
-        p.add(circulo(U, V, -1.8, 0.0, 1.05), FITA)
-    elif tipo == "cano":
-        p.add(ret(U, V, -1.5, 15.0, -0.8, 0.8), CANO)
-        p.pinta(ret(U, V, -1.5, 15.0, -0.8, -0.2), CANO_LUZ)
-        p.add(ret(U, V, 14.0, 16.5, -1.5, 1.5), CANO_ESC)          # luva de conexão na ponta
-    elif tipo == "katana":
-        p.add(capsula(U, V, (-3.5, 0.0), (1.5, 0.0), 0.8), TSUKA)
-        p.pinta(ret(U, V, -3.0, 1.5, -0.3, 0.3) & ((np.floor(U) % 2) == 0), TSUKA_LUZ)
-        lam = (U >= 2.2) & (U <= 21.0) & (np.abs(V - 0.15 * ((U - 2) / 19) ** 2 * 3) <= 0.75 - 0.5 * np.clip((U - 18) / 3, 0, 1))
-        p.add(lam, LAMINA)
-        p.pinta(lam & (V < 0.15 * ((U - 2) / 19) ** 2 * 3 - 0.1), LAMINA_LUZ)
-        p.add(elipse(U, V, 1.9, 0.0, 0.7, 1.7), OURO)              # tsuba
-    elif tipo == "marreta":
-        p.add(ret(U, V, -2.0, 15.5, -0.75, 0.75), MADEIRA)
-        p.pinta(ret(U, V, -2.0, 15.5, -0.75, -0.1), MADEIRA_LUZ)
-        p.add(ret(U, V, 14.5, 19.5, -3.6, 3.6), MARRETA)
-        p.pinta(ret(U, V, 14.5, 19.5, -3.6, -2.6) | ret(U, V, 14.5, 19.5, 2.6, 3.6), MARRETA_LUZ)
-        p.pinta(ret(U, V, 18.5, 19.5, -2.6, 2.6), MARRETA_ESC)
-    return p
-
-
-def ponta_arma(tipo: str, o, ang: float):
-    return gira((BOCA[tipo], 0.0), ang, o)
-
 
 def clarao(q: Quadro, pos, ang: float, tam: float) -> None:
     U, V = q.uv(pos, ang)
@@ -186,20 +91,7 @@ def cabeca_viva(q: Quadro, d: dict, c, ang: float = 0.0) -> None:
     p = d["pal"]
     U, V = q.uv(c, ang)
     tipo = d["cabeca"]
-    if tipo == "capacete":
-        cab = q.peca()
-        for lado in (-1, 1):
-            cab.add(q.poli([(-1.4, 2.0 * lado), (1.0, 2.9 * lado), (-2.6, 5.4 * lado)], c, ang), p["cabeca"])
-            cab.pinta(q.poli([(-1.1, 3.0 * lado), (0.0, 3.2 * lado), (-2.0, 4.6 * lado)], c, ang), p["orelha"])
-        cab.add(circulo(U, V, 0.0, 0, 3.6), p["cabeca_esc"])
-        cab.add(circulo(U, V, -0.3, 0, 2.6), p["cabeca"])
-        cab.pinta(circulo(U, V, -0.9, -0.8, 1.2), p["cabeca_luz"])
-        cab.add(ret(U, V, -2.6, -1.6, 0.0, 1.0), p["folha"])
-        cab.add(ret(U, V, 2.0, 3.6, -2.6, 2.6) & circulo(U, V, 0.0, 0, 3.9), p["lente"])
-        cab.pinta(ret(U, V, 2.0, 3.6, -0.5, 0.5), p["alca"])
-        cab.pinta(ret(U, V, 2.0, 3.0, -2.0, -1.0) | ret(U, V, 2.0, 3.0, 1.0, 2.0), p["lente_luz"])
-        q.compor(cab, "fora")
-    elif tipo == "balaclava":
+    if tipo == "balaclava":
         cab = q.peca().add(circulo(U, V, 0, 0, 3.2), p["cabeca"])
         cab.pinta(circulo(U, V, -0.8, -0.8, 1.3), p["cabeca_luz"])
         cab.pinta(ret(U, V, 2.0, 4, -1.6, 1.6), p["pele"])
@@ -238,24 +130,11 @@ class Pose:
     apoio: bool = False        # mão esquerda no apoio da arma de fogo
     duas_maos: float = 0.0     # mão esquerda no cabo da arma de corpo, a esta distância atrás da direita
     giro: float = 0.0          # ombros girados (rad)
-    capa: float = 0.0          # balanço da capa (-1..1)
     clarao: float = 0.0
     bomba: float = 0.0
     rastro: tuple | None = None  # (a0, a1, r0, r1) em torno do ombro
     recuo: float = 0.0
     cabeca_u: float = 0.0
-
-
-def capa_viva(q: Quadro, p: dict, o, giro: float, balanco: float) -> None:
-    b = balanco * 1.6
-    pts = [(0.4, -6.4), (-2.2, -7.7), (-5.6, -7.6 + b * 0.3), (-8.4, -5.8 + b), (-9.6, -3.2 + b), (-8.3, -1.9 + b),
-           (-9.9, 0.2 + b), (-8.5, 2.2 + b), (-9.3, 4.6 + b), (-6.0, 7.4 + b * 0.3), (-2.2, 7.7), (0.4, 6.4)]
-    m = q.poli(pts, o, giro)
-    U, V = q.uv(o, giro)
-    c = q.peca().add(m, p["capa"])
-    c.aro(p["capa_luz"])
-    c.pinta(linha(U, V, [(-4.0, -3.4), (-7.6, -4.4 + b)], 0.5) | linha(U, V, [(-4.0, 3.2), (-7.8, 4.0 + b)], 0.5), p["capa_esc"])
-    q.compor(c)
 
 
 def braco(q: Quadro, p: dict, ombro, mao, d: dict) -> None:
@@ -294,8 +173,6 @@ def em_pe(nome: str, pose: Pose) -> Quadro:
     p = d["pal"]
     q = Quadro(112, 112, d["esc"])
     o = (-pose.recuo, 0.0)
-    if d.get("capa"):
-        capa_viva(q, p, o, pose.giro * 0.6, pose.capa)
     if pose.rastro:
         rastro(q, soma(o, (0.5, 0)), *pose.rastro)
     oe = gira((0.0, -OMBRO_V), pose.giro, o)
@@ -375,13 +252,13 @@ def balanco(k: int, n: int = 8) -> float:
 def pose_parada(arma: str | None, k: int = 0, andando: bool = False) -> Pose:
     s = balanco(k) if andando else 0.0
     if arma is None:
-        return Pose(mao_e=(4.4 + 2.4 * s, -5.6), mao_d=(4.4 - 2.4 * s, 5.6), giro=0.07 * s, capa=s)
+        return Pose(mao_e=(4.4 + 2.4 * s, -5.6), mao_d=(4.4 - 2.4 * s, 5.6), giro=0.07 * s)
     if arma in FOGO:
         o, ang = PEGADA[arma]
-        return Pose(arma=arma, arma_o=(o[0], o[1] + 0.3 * s), arma_ang=ang, apoio=True, capa=s, giro=0.03 * s)
+        return Pose(arma=arma, arma_o=(o[0], o[1] + 0.3 * s), arma_ang=ang, apoio=True, giro=0.03 * s)
     o, ang, duas = DESCANSO[arma]
     return Pose(arma=arma, arma_o=(o[0] + 0.5 * s, o[1]), arma_ang=ang + 0.06 * s, duas_maos=duas,
-                mao_e=(4.0 + 2.0 * s, -5.8), capa=s, giro=0.05 * s)
+                mao_e=(4.0 + 2.0 * s, -5.8), giro=0.05 * s)
 
 
 def poses_tiro(arma: str) -> list:
@@ -402,7 +279,7 @@ def poses_soco() -> list:
     out = []
     for i, (m, g) in enumerate(trilha):
         guarda = (5.2 - (1.6 if i in (3, 4) else 0.0), -4.6)
-        out.append(Pose(mao_d=m, mao_e=guarda, giro=g, capa=-g * 1.5))
+        out.append(Pose(mao_d=m, mao_e=guarda, giro=g))
     return out
 
 
@@ -414,9 +291,9 @@ def poses_golpe(arma: str) -> list:
         pega = gira((raio, 0.0), ar, (0.5, 0.0))
         r = None
         if i > 0 and abs(angs[i - 1] - a) > 40:
-            r0 = raio + COMP[arma] * 0.72
-            r = (angs[i - 1] * RAD, ar, r0, raio + COMP[arma] + 1.0)
-        out.append(Pose(arma=arma, arma_o=pega, arma_ang=ar, duas_maos=duas, giro=-ar * 0.22, capa=ar * 0.4,
+            r0 = raio + ALCANCE[arma] * 0.72
+            r = (angs[i - 1] * RAD, ar, r0, raio + ALCANCE[arma] + 1.0)
+        out.append(Pose(arma=arma, arma_o=pega, arma_ang=ar, duas_maos=duas, giro=-ar * 0.22,
                         mao_e=(4.0, -5.8), rastro=r))
     return out
 
@@ -586,17 +463,7 @@ def tronco_deitado(q: Quadro, d: dict, e: dict, rnd: random.Random, so: str | No
     eixo_c = mistura(e["omb_e"], e["omb_d"], 0.5)
     eixo_b = mistura(e["qua_e"], e["qua_d"], 0.5)
     t.aro(p["roupa_esc"], U > cintura_u)
-    if d["cabeca"] == "capacete":
-        t.pinta(ret(U, V, cintura_u - 1.4, cintura_u, -9, 9), p["cinto"])
-        t.pinta(ret(U, V, cintura_u - 1.6, cintura_u + 0.2, eixo_b[1] - 1.0, eixo_b[1] + 1.0), p["roupa_luz"] if costas else p["cinto"])
-        if costas:
-            c = mistura(eixo_c, eixo_b, 0.38)
-            t.pinta(q.poli([(c[0] + 1.6, c[1] - 3.2), (c[0] + 0.4, c[1] - 1.0), (c[0] + 1.4, c[1]), (c[0] + 0.4, c[1] + 1.0),
-                            (c[0] + 1.6, c[1] + 3.2), (c[0] - 1.0, c[1] + 1.6), (c[0] - 1.6, c[1]), (c[0] - 1.0, c[1] - 1.6)]),
-                    p["emblema"])
-            for lado in (-1, 1):
-                t.pinta(elipse(U, V, eixo_c[0] - 0.4, eixo_c[1] + 3.6 * lado, 1.4, 1.8), p["roupa_luz"])
-    elif d["cabeca"] == "balaclava":
+    if d["cabeca"] == "balaclava":
         if costas:
             t.pinta(ret(U, V, cintura_u + 0.4, cintura_u + 3.4, eixo_b[1] - 3.2, eixo_b[1] + 3.2), p["roupa_esc"])
             c = mistura(eixo_c, eixo_b, 0.3)
@@ -636,57 +503,12 @@ def tronco_deitado(q: Quadro, d: dict, e: dict, rnd: random.Random, so: str | No
         q.compor(t)
 
 
-def capa_chao(q: Quadro, p: dict, e: dict, rnd: random.Random, por_cima: bool) -> None:
-    U, V = q.uv()
-    ou = e["omb_e"][0]
-    if por_cima:
-        pts = [(ou + 1.2, -7.2), (ou - 4, -9.4), (-4, -10.2), (-9.5, -9.0), (-12.0, -6.4), (-10.6, -4.6), (-12.8, -2.0),
-               (-11.0, 0.0), (-13.2, 2.6), (-11.6, 5.0), (-12.4, 7.6), (-8.0, 9.8), (-3, 10.0), (ou - 4, 9.2), (ou + 1.2, 7.2)]
-    else:
-        pts = [(ou + 1.0, -7.0), (ou - 5, -12.0), (-6, -14.4), (-12.4, -12.6), (-15.2, -8.0), (-13.4, -6.2),
-               (-15.6, -2.4), (-13.8, 0.4), (-16.0, 3.6), (-14.2, 6.0), (-15.0, 9.8), (-10.6, 13.8), (-4, 14.4),
-               (ou - 5, 12.0), (ou + 1.0, 7.0)]
-    c = q.peca().add(q.poli(pts), p["capa"])
-    c.aro(p["capa_luz"])
-    for v0 in (-6.0, -2.4, 1.6, 5.4):
-        pe = (-14.5 if not por_cima else -11.4, v0 * (1.9 if not por_cima else 1.45))
-        topo = (ou - 1.0, v0 * 0.85)
-        c.pinta(linha(U, V, [topo, mistura(topo, pe, 0.5), pe], 0.45), p["capa_esc"])
-        c.pinta(linha(U, V, [soma(topo, (-1.5, 0.9)), soma(mistura(topo, pe, 0.6), (0, 0.9))], 0.4), p["capa_luz"])
-    if not por_cima:
-        c.pinta(q.poli([(ou + 0.5, -6.6), (ou - 4, -10.4), (-3, -12.0), (-2, -9.0), (ou - 2, -6.2)]), p["forro"])
-        c.pinta(q.poli([(ou + 0.5, 6.6), (ou - 4, 10.4), (-3, 12.0), (-2, 9.0), (ou - 2, 6.2)]), p["forro"])
-    q.compor(c)
-
-
 def cabeca_deitada(q: Quadro, d: dict, c, costas: bool) -> None:
     p = d["pal"]
     U, V = q.uv(c)
     tipo = d["cabeca"]
     h = q.peca()
-    if tipo == "capacete":
-        for lado in (-1, 1):
-            h.add(q.poli([(1.6, 2.6 * lado), (2.8, 3.8 * lado), (5.6, 6.0 * lado), (0.6, 4.0 * lado)], c), p["cabeca"])
-            h.pinta(q.poli([(2.0, 3.6 * lado), (4.4, 5.4 * lado), (1.6, 4.1 * lado)], c), p["orelha"])
-        if costas:
-            h.add(circulo(U, V, 0, 0, 3.6), p["pele"])
-            h.pinta(U < -0.4, p["barba"])
-            h.pinta(linha(U, V, [(-2.6, -1.4), (-1.4, 0), (-2.6, 1.4)], 0.45), p["barba_luz"])
-            h.pinta(circulo(U, V, -1.6, 0, 0.6), FURO)
-            h.pinta(circulo(U, V, -0.2, 0, 0.55), p["pele_esc"])
-            h.add(circulo(U, V, 0.6, 0, 4.1) & (U > 0.9), p["cabeca"])
-            h.pinta(circulo(U, V, 0.6, 0, 4.1) & (U > 0.9) & (U < 1.9), p["cabeca_esc"])
-            h.pinta(circulo(U, V, 3.2, -1.0, 0.9), p["cabeca_luz"])
-            for lado in (-1, 1):
-                h.add(circulo(U, V, 1.5, 1.7 * lado, 1.2), p["lente"])
-                h.pinta(circulo(U, V, 1.8, 1.7 * lado - 0.4, 0.45), p["lente_luz"])
-                h.pinta(linha(U, V, [(0.1, 1.0 * lado), (0.1, 2.2 * lado)], 0.4), TINTA)
-        else:
-            h.add(circulo(U, V, 0, 0, 4.0), p["cabeca_esc"])
-            h.add(circulo(U, V, 0.2, 0, 3.0), p["cabeca"])
-            h.pinta(circulo(U, V, 1.0, -0.9, 1.1), p["cabeca_luz"])
-            h.pinta(ret(U, V, -0.6, 0.4, -4, 4), p["alca"])
-    elif tipo == "balaclava":
+    if tipo == "balaclava":
         h.add(circulo(U, V, 0, 0, 3.5), p["cabeca"])
         if costas:
             h.pinta(ret(U, V, -0.4, 1.3, -2.5, 2.5), p["pele"])
@@ -738,9 +560,6 @@ def deitado(nome: str, variante: str, k: int) -> Quadro:
     e = esqueleto(variante, encolhe)
     costas = e["costas"]
     cima = metade_de_cima(e, min(1.0, (k + 1) / (n - 1))) if variante == "corte" else e
-    # capa por baixo
-    if d.get("capa") and costas:
-        capa_chao(q, p, cima, rnd, False)
     # pernas
     for lado in ("e", "d"):
         qua, joe, pe = e["qua_" + lado], e["joe_" + lado], e["pe_" + lado]
@@ -765,8 +584,6 @@ def deitado(nome: str, variante: str, k: int) -> Quadro:
         tronco_deitado(q, d, cima, rnd, "cima")
     else:
         tronco_deitado(q, d, e, rnd)
-    if d.get("capa") and not costas:
-        capa_chao(q, p, e, rnd, True)
     cabeca_deitada(q, d, cima["cab"], costas)
     # sangue na roupa e feridas (poças e respingos no chão são do jogo: manchas.gd)
     if variante == "tiro":
@@ -788,188 +605,6 @@ def deitado(nome: str, variante: str, k: int) -> Quadro:
         q.compor(s, None)
     if g and k < 2 and variante != "caido":
         respingos(q, random.Random(k + 11), (6.0, 0.0), 0.0, 1.0, 6, (6, 14), voando=True)
-    return q
-
-
-# ---------------------------------------------------------------- execução do Degustador (de joelhos sobre a vítima)
-
-@dataclass
-class Golpe:
-    mao_e: tuple = (4.6, -4.4)
-    mao_d: tuple = (4.6, 4.4)
-    alta_e: bool = False
-    alta_d: bool = False
-    arma_o: tuple | None = None
-    arma_ang: float = 0.0
-    escorco: float = 1.0
-    sobre: bool = False        # arma acima da cabeça (desenhada por cima)
-    duas: float = 0.0
-    impacto: bool = False
-    clarao: bool = False
-
-
-def g_soco() -> list:
-    out = []
-    ordem = ["d", "e", "d"]
-    for lado in ordem:
-        s = 1 if lado == "d" else -1
-        for fase in range(3):
-            pos = [(2.4, 4.6 * s), (6.4, 2.4 * s), (10.0, 0.8 * s)][fase]
-            guarda = (4.0, -4.0 * s)
-            gp = Golpe(impacto=fase == 2)
-            if lado == "d":
-                gp.mao_d, gp.mao_e, gp.alta_d = pos, guarda, fase == 0
-            else:
-                gp.mao_e, gp.mao_d, gp.alta_e = pos, guarda, fase == 0
-            out.append(gp)
-    out.append(Golpe(mao_e=(5.0, -4.0), mao_d=(5.0, 4.0)))
-    return out
-
-
-def g_arma(quadros: list, duas: float) -> list:
-    return [Golpe(arma_o=o, arma_ang=a, escorco=esc, sobre=sob, duas=duas, impacto=imp) for o, a, esc, sob, imp in quadros]
-
-
-EXECUCAO = {  # quadros, quadros de batida, fps
-    "sem": (g_soco, [2, 5, 8], 16),
-    "taco": (lambda: g_arma([((5, 3), 0.5, 1, False, False), ((3.5, 2.5), 1.6, 0.8, False, False),
-                             ((1.5, 1.5), 2.8, 0.55, True, False), ((1.0, 1.0), 3.0, 0.45, True, False),
-                             ((3.0, 0.8), 0.2, 0.3, True, False), ((6.5, 0.5), 0.05, 0.72, False, True),
-                             ((6.0, 0.5), 0.1, 0.8, False, False), ((5.0, 1.5), 0.3, 0.9, False, False),
-                             ((5, 3), 0.5, 1, False, False)], 2.0), [5], 20),
-    "katana": (lambda: g_arma([((5, 3), 0.5, 1, False, False), ((3.0, 1.5), 0.2, 0.5, True, False),
-                               ((2.0, 0.5), 0.0, 0.22, True, False), ((2.0, 0.3), 0.0, 0.18, True, False),
-                               ((4.0, 0.3), 0.0, 0.25, True, False), ((7.0, 0.0), 0.0, 0.38, False, True),
-                               ((7.0, 0.0), 0.0, 0.38, False, False), ((6.0, 0.5), 0.0, 0.55, False, False),
-                               ((5, 3), 0.5, 1, False, False)], 2.4), [5], 20),
-    "marreta": (lambda: g_arma([((2.5, 4.5), -0.6, 1, False, False), ((2.0, 3.0), 0.8, 0.9, False, False),
-                                ((1.0, 2.0), 2.2, 0.7, False, False), ((0.0, 1.0), 3.0, 0.55, True, False),
-                                ((-0.5, 0.5), 3.1, 0.5, True, False), ((-0.5, 0.5), 3.1, 0.5, True, False),
-                                ((1.0, 0.3), 3.1, 0.3, True, False), ((4.0, 0.0), 0.0, 0.35, True, False),
-                                ((6.0, 0.0), 0.0, 0.62, False, True), ((6.0, 0.0), 0.0, 0.62, False, False),
-                                ((5.0, 0.5), 0.0, 0.5, False, False), ((2.5, 4.5), -0.6, 1, False, False)], 6.0), [8], 18),
-    "fogo": (lambda: [Golpe(arma_o=(7.0, 1.0), escorco=0.62), Golpe(arma_o=(7.0, 1.0), escorco=0.62),
-                      Golpe(arma_o=(7.0, 1.0), escorco=0.62, impacto=True, clarao=True),
-                      Golpe(arma_o=(6.0, 1.0), arma_ang=-0.1, escorco=0.62)], [2], 12),
-}
-EXECUCAO["cano"] = EXECUCAO["taco"]
-
-
-def execucao(arma: str | None, gp: Golpe, k: int) -> Quadro:
-    d = PERS["degustador"]
-    p = d["pal"]
-    q = Quadro(112, 112)
-    U, V = q.uv()
-    for lado in (-1, 1):
-        membro(q, (-0.5, 3.0 * lado), (2.6, 7.4 * lado), (-5.6, 9.0 * lado), 2.0, 1.8, 1.5, p["calca"], p["calca"], p["calca_luz"])
-        b = q.peca().add(capsula(U, V, (-5.6, 9.0 * lado), (-8.4, 9.6 * lado), 1.6, 1.8), p["bota"])
-        b.pinta(circulo(U, V, -8.4, 9.6 * lado, 0.9), p["bota_luz"])
-        q.compor(b)
-    s = math.sin(k * 0.9) * 0.4
-    pts = [(2.0, -6.4), (-1.4, -7.4), (-5.0, -7.4 + s), (-7.8, -5.8 + s), (-8.8, -3.4 + s), (-7.8, -2.0 + s),
-           (-9.4, 0.4 + s), (-8.0, 2.4 + s), (-8.6, 4.6 + s), (-6.0, 7.2 + s), (-1.4, 7.4), (2.0, 6.4)]
-    capa = q.peca().add(q.poli(pts), p["capa"])
-    capa.aro(p["capa_luz"])
-    capa.pinta(linha(U, V, [(-2.4, -4.0), (-8.8, -5.2)], 0.45) | linha(U, V, [(-2.4, 3.6), (-9.0, 4.8)], 0.45)
-               | linha(U, V, [(-3.4, 0.0), (-9.8, 0.8)], 0.45), p["capa_esc"])
-    q.compor(capa)
-    ombro_e, ombro_d = (1.6, -5.4), (1.6, 5.4)
-    mao_e, mao_d = gp.mao_e, gp.mao_d
-    tipo = arma if arma in CORPO else (arma if arma in FOGO else None)
-    if gp.arma_o is not None and tipo:
-        mao_d = gp.arma_o
-        if tipo in FOGO:
-            mao_e = gira((APOIO[tipo][0] * gp.escorco, APOIO[tipo][1]), gp.arma_ang, gp.arma_o)
-        elif gp.duas:
-            mao_e = gira((-gp.duas * gp.escorco, 0.0), gp.arma_ang, gp.arma_o)
-    braco(q, p, ombro_e, mao_e, d)
-    braco(q, p, ombro_d, mao_d, d)
-    corpo(q, d, (1.6, 0.0), 0.0)
-
-    def desenha_arma():
-        if gp.arma_o is not None and tipo:
-            q.compor(arma_mao(q, tipo, gp.arma_o, gp.arma_ang, 0.0, gp.escorco))
-            for m_ in (mao_e, mao_d):
-                mao(q, p, m_)
-
-    if gp.sobre:
-        cabeca_viva(q, d, (3.4, 0.0))
-        desenha_arma()
-    else:
-        desenha_arma()
-        cabeca_viva(q, d, (3.4, 0.0))
-    if gp.arma_o is None or not tipo:
-        for m_, alta in ((mao_e, gp.alta_e), (mao_d, gp.alta_d)):
-            mm = q.peca().add(circulo(U, V, m_[0], m_[1], 2.0 if alta else 1.6), p["luva"])
-            mm.pinta(circulo(U, V, m_[0] - 0.5, m_[1] - 0.5, 0.8), p["luva_luz"])
-            q.compor(mm)
-    if gp.clarao and tipo in FOGO:
-        clarao(q, ponta_arma(tipo, gp.arma_o, gp.arma_ang) if gp.escorco == 1 else
-               gira((BOCA[tipo] * gp.escorco, 0.0), gp.arma_ang, gp.arma_o), gp.arma_ang, 0.8)
-    if gp.impacto:
-        alvo = (11.0, 0.0)
-        respingos(q, random.Random(k * 31 + 1), alvo, 0.0, math.pi, 9, (1.5, 6.0), voando=True)
-        if tipo not in ("katana",) and tipo not in FOGO:
-            est = q.peca()
-            for a in (-1.2, -0.4, 0.4, 1.2):
-                est.add(linha(U, V, [soma(alvo, (math.cos(a), math.sin(a)), 4.0), soma(alvo, (math.cos(a), math.sin(a)), 6.0)], 0.45),
-                        CLARAO_LUZ)
-            q.compor(est, None)
-    return q
-
-
-# ---------------------------------------------------------------- armas no chão (de perfil, pequenas)
-
-def arma_chao(tipo: str) -> Quadro:
-    q = Quadro(40, 20)
-    U, V = q.uv()
-    p = q.peca()
-    if tipo == "pistola":
-        p.add(ret(U, V, -5, 5, -2, 0), PISTOLA)
-        p.pinta(ret(U, V, -4, 5, -2, -1), PISTOLA_LUZ)
-        p.add(q.poli([(-4.5, 0), (-1.5, 0), (-2.2, 4), (-5.2, 4)]), METAL_ESC)
-        p.add(linha(U, V, [(-1.5, 0.5), (0.2, 1.6), (0.6, 0.3)], 0.45), METAL_ESC)
-    elif tipo == "mp5k":
-        p.add(ret(U, V, -8, -6.5, -1.6, 0.6), METAL_ESC)
-        p.add(ret(U, V, -6.5, 6, -2.2, 1.0), LARANJA)
-        p.pinta(ret(U, V, -6.5, 6, -2.2, -1.2), LARANJA_LUZ)
-        p.add(ret(U, V, 6, 10, -1.4, -0.2), METAL)
-        p.add(q.poli([(0.0, 1.0), (2.6, 1.0), (3.8, 5.6), (1.4, 5.8)]), METAL_ESC)
-        p.add(q.poli([(-4.6, 1.0), (-2.4, 1.0), (-3.0, 4.4), (-5.0, 4.4)]), METAL_ESC)
-        p.add(ret(U, V, 4.4, 5.6, 1.0, 3.4), LARANJA_ESC)
-    elif tipo == "doze":
-        p.add(q.poli([(-14, -1.2), (-8, -1.8), (-8, 1.2), (-14, 2.6)]), MADEIRA)
-        p.pinta(ret(U, V, -14, -8, -1.8, -0.8), MADEIRA_LUZ)
-        p.add(ret(U, V, -8, -3, -1.8, 1.0), METAL)
-        p.add(ret(U, V, -3, 14, -1.4, -0.2), METAL_ESC)
-        p.pinta(ret(U, V, -3, 14, -1.4, -0.8), METAL_LUZ)
-        p.add(ret(U, V, 1, 6.5, -0.2, 1.8), MADEIRA)
-        p.add(q.poli([(-7.5, 1.0), (-5.5, 1.0), (-6.4, 3.4), (-8.0, 3.2)]), MADEIRA_ESC)
-    elif tipo == "taco":
-        p.add(capsula(U, V, (-10, 0), (10, 0), 0.8, 1.9), TACO)
-        p.pinta(capsula(U, V, (-6, -0.5), (9.5, -0.9), 0.45), TACO_LUZ)
-        p.pinta(ret(U, V, -11, -5, -3, 3), FITA)
-        p.add(elipse(U, V, -10.4, 0, 0.6, 1.3), FITA)
-    elif tipo == "cano":
-        p.add(ret(U, V, -10, 8.5, -1, 1), CANO)
-        p.pinta(ret(U, V, -10, 8.5, -1, -0.2), CANO_LUZ)
-        p.add(ret(U, V, 8, 10.5, -1.8, 1.8), CANO_ESC)
-        p.pinta(ret(U, V, -10, -9, -1, 1), CANO_ESC)
-    elif tipo == "katana":
-        p.add(ret(U, V, -13, -6.5, -1, 1), TSUKA)
-        p.pinta(ret(U, V, -13, -6.5, -0.4, 0.4) & ((np.floor(U) % 2) == 0), TSUKA_LUZ)
-        curva = 0.012 * (U + 6) ** 2
-        lam = (U >= -6) & (U <= 13.5) & (V >= -1.0 - curva + 0.4 * np.clip(U - 11, 0, 3)) & (V <= 0.2 - curva)
-        p.add(lam, LAMINA)
-        p.pinta(lam & (V < -0.4 - curva), LAMINA_LUZ)
-        p.add(elipse(U, V, -6.3, -0.2, 0.7, 2.2), OURO)
-    elif tipo == "marreta":
-        p.add(ret(U, V, -11, 7, -0.8, 0.8), MADEIRA)
-        p.pinta(ret(U, V, -11, 7, -0.8, -0.1), MADEIRA_LUZ)
-        p.add(ret(U, V, 6, 11, -3.8, 3.8), MARRETA)
-        p.pinta(ret(U, V, 6, 11, -3.8, -2.8), MARRETA_LUZ)
-        p.pinta(ret(U, V, 6, 7, -2.8, 3.8), MARRETA_ESC)
-    q.compor(p)
     return q
 
 
@@ -995,20 +630,14 @@ def previa() -> None:
 def main() -> None:
     if SAIDA.exists():
         shutil.rmtree(SAIDA)
-    vivo("degustador", FOGO + CORPO)
+    claude_degustador.gerar(tira)
     vivo("capanga", FOGO + CORPO)
     vivo("gado", ())
     vivo("gigante", ("marreta",), punhos=False)
     for nome in PERS:
         for causa in ("tiro", "escopeta", "corte", "pancada"):
             tira(nome, f"morte_{causa}", [deitado(nome, causa, k) for k in range(len(MORTES[causa]))], 12, (64, 64))
-        if nome != "degustador":
-            tira(nome, "caido", [deitado(nome, "caido", k) for k in range(len(MORTES["caido"]))], 12, (64, 64))
-    for arma in (None,) + FOGO + CORPO:
-        chave = "fogo" if arma in FOGO else (arma or "sem")
-        poses, batidas, fps = EXECUCAO[chave]
-        tira("degustador", f"execucao_{arma or 'sem'}", [execucao(arma, gp, k) for k, gp in enumerate(poses())], fps,
-             batidas=batidas)
+        tira(nome, "caido", [deitado(nome, "caido", k) for k in range(len(MORTES["caido"]))], 12, (64, 64))
     for arma in FOGO + CORPO:
         tira("armas", arma, [arma_chao(arma)], minimo=(1, 1))
     (SAIDA / "sprites.json").write_text(json.dumps(TABELA, indent=1, ensure_ascii=False), encoding="utf-8")
