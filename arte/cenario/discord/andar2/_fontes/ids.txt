@@ -1,0 +1,12 @@
+mesa generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-ac8e523a-81be-41f0-8af4-e6df6e39b86f.png
+parede-h generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-7cf84151-ee3a-4072-9d33-d15c18b55fef.png
+xingamento generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-c9a0a3fe-b9f7-4e47-bd48-3c6d89d0bb1e.png
+cadeira generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-4fff8e55-a89d-447d-bb90-48b50b8c166f.png
+cabos generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-5f73c4de-c544-447d-8e02-c382a8a8c6b1.png
+vidro generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-7a0f090c-428c-482a-a88c-2006399becbb.png
+indigo generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-ca1c3acb-3dc6-4e90-ba75-47fa769f31bf.png
+lol generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-9eb097e0-7a84-4b98-9d57-92038c4e93b6.png
+jogador generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-5da667b6-a94b-4f14-9152-5c95bad9a274.png
+derrota generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-65e13387-ae17-4f28-aaa2-68a16bbfd0cd.png
+telao generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-7bdc94b0-dabb-4e65-ad32-e71912c1621c.png
+voz generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-b6bcd90b-ff6f-4174-aa00-6393c8139357.png

@@ -1,0 +1,14 @@
+marmore generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-6b8594ad-7847-4a8d-943c-ebd9d377e5f8.png
+poltrona generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-cbb21f6e-ae06-46d1-990a-8b1e2fe8dfb4.png
+mesa generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-225be0e2-4162-4780-a83e-5b77a294f254.png
+suborno generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-10efd78f-5ca8-4e10-a1c7-965b198c1565.png
+diretor generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-955360b9-467f-4146-8628-5fcd0fbc52b3.png
+jarra generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-2af251d4-09a4-47c3-a94c-7b54197f7c91.png
+maleta generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-c4fe8c44-43bc-4708-a3bf-8507a3523a76.png
+grafico generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-d01ed8a6-e26a-4a91-af1c-debfc4da4171.png
+recibos generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-e7500c86-f8d9-4bcb-bc2f-af85a6802b5d.png
+nota generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-7e8c3ce2-4089-4bf6-9085-1e777c1c2acc.png
+
+oferta generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-34247629-8e6c-4967-ac02-04c8877dd8b4.png
+
+contrato generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-30b22771-6b00-4ffc-bd37-a30325e064b6.png

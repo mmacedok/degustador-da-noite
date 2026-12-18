@@ -1,0 +1,38 @@
+[
+  {
+    "id": "degustador-fechada",
+    "arquivo": "degustador-fechada.png",
+    "w": 160,
+    "h": 160,
+    "tamanho": [
+      160,
+      160
+    ],
+    "escala": 1,
+    "dir": ".",
+    "solido": false,
+    "k": "d",
+    "uso": "Boca fechada. Silhueta integral no centro.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Convert this exact iconic face to bold 160x160 native retro pixel art, closed mouth, furious determined. Preserve silhouette, olive helmet with both cat ears, green leaf, two maroon goggles, black glasses, eyebrows, dark hood and brown beard. Head only. Entire leaf to chin visible.",
+    "veredito": "Para aprovação",
+    "motivo": "Boca fechada. Silhueta integral no centro."
+  },
+  {
+    "id": "degustador-aberta",
+    "arquivo": "degustador-aberta.png",
+    "w": 160,
+    "h": 160,
+    "tamanho": [
+      160,
+      160
+    ],
+    "escala": 1,
+    "dir": ".",
+    "solido": false,
+    "k": "d",
+    "uso": "Boca aberta. Restante da cabeça registrado sobre a pose fechada.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Identical pixel placement and colors. Change ONLY mouth between beard and mustache into an angry OPEN talking mouth showing ivory upper teeth and red tongue. Keep rest exactly fixed.",
+    "veredito": "Para aprovação",
+    "motivo": "Boca aberta. Restante da cabeça registrado sobre a pose fechada."
+  }
+]

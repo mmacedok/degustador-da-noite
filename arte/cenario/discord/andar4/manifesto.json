@@ -1,0 +1,380 @@
+[
+  {
+    "id": "marmore",
+    "w": 16,
+    "h": 16,
+    "k": "p",
+    "uso": "Mármore do conselho",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Warm cream marble subtle beige veins. Professional chunky hand pixelled 16x16 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Seamless square repeating texture edge to edge, subtle low contrast. No border or padding.",
+    "arquivo": "pisos/marmore.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "pisos",
+    "tamanho": [
+      16,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Textura de chão repetível em células de 16."
+  },
+  {
+    "id": "vinho",
+    "w": 16,
+    "h": 16,
+    "k": "p",
+    "uso": "Carpete da diretoria",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Burgundy plush carpet with tiny woven damask details. Professional chunky hand pixelled 16x16 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Seamless square repeating texture edge to edge, subtle low contrast. No border or padding.",
+    "arquivo": "pisos/vinho.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "pisos",
+    "tamanho": [
+      16,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Textura de chão repetível em células de 16."
+  },
+  {
+    "id": "parede-h",
+    "w": 32,
+    "h": 16,
+    "k": "w",
+    "uso": "Divisória de nogueira",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Thick walnut wall horizontal cross section with polished brass rails along both edges, carved dark wood. Professional chunky hand pixelled 32x16 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "paredes/parede-h.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "paredes",
+    "tamanho": [
+      32,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Ocupa a largura de colisão de 16."
+  },
+  {
+    "id": "parede-h-v",
+    "w": 16,
+    "h": 32,
+    "k": "w",
+    "uso": "Divisória de nogueira",
+    "prompt": "Rotação ortogonal de parede-h",
+    "arquivo": "paredes/parede-h-v.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "paredes",
+    "tamanho": [
+      16,
+      32
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Ocupa a largura de colisão de 16."
+  },
+  {
+    "id": "mesa",
+    "w": 160,
+    "h": 64,
+    "k": "s",
+    "uso": "Mesa da diretoria",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Long horizontal oval executive boardroom table polished honey walnut ornate brass border and dark wine leather center inlay. No chairs or objects. Professional chunky hand pixelled 160x64 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/mesa.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      160,
+      64
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "poltrona",
+    "w": 24,
+    "h": 24,
+    "k": "s",
+    "uso": "Cadeira executiva",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Overhead tufted dark oxblood leather chair cushion, curved north rim, two gold armrests. no legs. Professional chunky hand pixelled 24x24 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/poltrona.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      24,
+      24
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "diretor",
+    "w": 32,
+    "h": 32,
+    "k": "a",
+    "uso": "Diretor de terno virado ao sul",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Elderly businessman from ceiling, bald round pink crown rimmed with white hair, tiny glasses along south edge, broad charcoal suit shoulders, hands reaching south. no face or legs, top of head dominant. Professional chunky hand pixelled 20x21 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/diretor.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      32,
+      32
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Pose base independente para integração."
+  },
+  {
+    "id": "suborno",
+    "w": 32,
+    "h": 32,
+    "k": "a",
+    "uso": "Diretor oferecendo dinheiro",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Elderly businessman from ceiling facing south, grey comb over crown, navy suit shoulders, hands holding green banknotes forward south. No face or legs. Professional chunky hand pixelled 22x22 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/suborno.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      32,
+      32
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Pose base independente para integração."
+  },
+  {
+    "id": "maleta",
+    "w": 28,
+    "h": 18,
+    "k": "d",
+    "uso": "Maleta de suborno",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Open black briefcase seen from above stuffed with green cash bundles. Professional chunky hand pixelled 28x18 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/maleta.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      28,
+      18
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "nota",
+    "w": 10,
+    "h": 5,
+    "k": "d",
+    "uso": "Dinheiro sem efeito",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Flat green banknote horizontal with round center. Professional chunky hand pixelled 10x5 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/nota.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      10,
+      5
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "oferta",
+    "w": 84,
+    "h": 22,
+    "k": "d",
+    "uso": "Oferta inútil",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. White speech bubble pointing down bold black pixel letters exactly \"QUER SER ADM?\". Professional chunky hand pixelled 84x22 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/oferta.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      84,
+      22
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "pagar",
+    "w": 122,
+    "h": 24,
+    "k": "d",
+    "uso": "Decisão do conselho",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Horizontal black enamel board with huge single line gold letters exactly \"GRÁTIS SÓ PAGAR\". Professional chunky hand pixelled 122x24 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/pagar.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      122,
+      24
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "grafico",
+    "w": 42,
+    "h": 28,
+    "k": "d",
+    "uso": "Fatia grátis quase zero",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Flat cream financial report featuring a red pie chart with tiny thin green slice and upward red arrow. Professional chunky hand pixelled 42x28 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/grafico.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      42,
+      28
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "etiqueta",
+    "w": 14,
+    "h": 8,
+    "k": "d",
+    "uso": "Etiqueta de preço",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Hot pink price tag with bold black dollar sign. Professional chunky hand pixelled 14x8 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/etiqueta.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      14,
+      8
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "recibos",
+    "w": 26,
+    "h": 20,
+    "k": "d",
+    "uso": "Pilha de recibos",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Disorderly stack of curled cream receipts black ink lines and red seals. Professional chunky hand pixelled 26x20 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/recibos.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      26,
+      20
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "contrato",
+    "w": 18,
+    "h": 14,
+    "k": "d",
+    "uso": "Contrato carimbado",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Ivory signed contract lying flat with bold red ink stamp and gold pen. Professional chunky hand pixelled 18x14 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/contrato.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      18,
+      14
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "jarra",
+    "w": 12,
+    "h": 12,
+    "k": "d",
+    "uso": "Água cobrada",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Round glass pitcher of ice water from ceiling, bright turquoise water handle at right. Professional chunky hand pixelled 12x12 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/jarra.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      12,
+      12
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "nitro",
+    "w": 72,
+    "h": 24,
+    "k": "d",
+    "uso": "Identificação do andar",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Horizontal hot pink winged enamel plaque with bold huge white text exactly \"NITRO\". Professional chunky hand pixelled 72x24 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/nitro.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      72,
+      24
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "planta",
+    "w": 24,
+    "h": 24,
+    "k": "s",
+    "uso": "Vaso de canto",
+    "prompt": "Reuso de ../andar1/objetos/planta.png",
+    "arquivo": "objetos/planta.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      24,
+      24
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "copo",
+    "w": 7,
+    "h": 7,
+    "k": "d",
+    "uso": "Café",
+    "prompt": "Reuso de ../andar1/objetos/copo.png",
+    "arquivo": "objetos/copo.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      7,
+      7
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "papel-amassado",
+    "w": 8,
+    "h": 8,
+    "k": "d",
+    "uso": "Papel descartado",
+    "prompt": "Reuso de ../andar1/objetos/papel-amassado.png",
+    "arquivo": "objetos/papel-amassado.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      8,
+      8
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  }
+]

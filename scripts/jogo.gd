@@ -97,7 +97,7 @@ class Porta:
 	var a0 := 0.0
 	var a := 0.0
 	var w := 0.0
-	var tam := 16.0
+	var tam := 32.0
 
 
 class Bala:
@@ -177,7 +177,7 @@ var chao: Sprite2D
 var manchas: Manchas
 var sombras: Sprite2D
 var paredes: Sprite2D
-var arte_vidro: Texture2D  # porta e janela do tema; null = desenhadas por código
+var arte_vidro: Texture2D  # janela do tema; null = desenhadas por código
 var acabamento: ShaderMaterial
 var na_sombra := false
 var som: Node
@@ -396,12 +396,14 @@ func carregar_andar(i: int) -> void:
 			piso[y * w + x] = c if PISOS.contains(c) else _piso_vizinho(linhas, x, y)
 	for y in h:
 		for x in w:
-			if grade[y * w + x] == "D":
+			if grade[y * w + x] == "D" and tile(x - 1, y) != "D" and tile(x, y - 1) != "D":
 				var p := Porta.new()
-				if SOLIDO.contains(tile(x - 1, y)) and SOLIDO.contains(tile(x + 1, y)):
+				if tile(x + 1, y) == "D":
 					p.piv = Vector2(x * T, y * T + T / 2)
 					p.a0 = 0.0
 				else:
+					if tile(x, y + 1) != "D":
+						push_error("Andar %d: porta de um ladrilho só em %d,%d" % [i + 1, x, y])
 					p.piv = Vector2(x * T + T / 2, y * T)
 					p.a0 = PI / 2
 				p.a = p.a0
@@ -1397,7 +1399,7 @@ func _portas(dt: float) -> void:
 			pt.w = -pt.w * 0.3
 			som.tocar("porta", -10.0)
 		pt.w *= exp(-dt * 4.5)
-		if absf(pt.w) > 5.0:
+		if absf(pt.w) * pt.tam > 80.0:  # velocidade da ponta da folha
 			var fim := porta_fim(pt)
 			for ini in inimigos:
 				if ini.morto or ini.caido > 0.0 or ini.tipo == "gigante":
@@ -1667,6 +1669,8 @@ func _atualizar_camera(dt: float) -> void:
 
 
 func _draw() -> void:
+	for pt in portas:
+		_desenhar_batente(pt)
 	for y in h:
 		for x in w:
 			if grade[y * w + x] == "v":
@@ -1697,16 +1701,7 @@ func _draw() -> void:
 	for a in deitados + em_pe:
 		_desenhar_ator(a)
 	for pt in portas:
-		var fim := porta_fim(pt)
-		if arte_vidro != null:
-			_folha_de_vidro(pt.piv, pt.a, 0.0)
-			continue
-		draw_line(pt.piv + SOMBRA, fim + SOMBRA, Color(0, 0, 0, 0.4), 4.0)
-		draw_line(pt.piv, fim, Color.BLACK, 5.0)
-		draw_line(pt.piv, fim, Color("9a6538"), 3.0)
-		draw_line(pt.piv, fim, Color("d69a5c"), 1.0)
-		draw_rect(Rect2(pt.piv - Vector2.ONE * 2.0, Vector2.ONE * 4.0), Color.BLACK)
-		draw_rect(Rect2(pt.piv - Vector2.ONE, Vector2.ONE * 2.0), Color("e8d9a0"))
+		_desenhar_folha(pt)
 	for b in balas:
 		var rumo: Vector2 = b.vel.normalized()
 		draw_line(b.ant - rumo * 8.0, b.pos, Color(1.0, 0.5, 0.1, 0.4), 2.5)
@@ -1726,6 +1721,39 @@ func _estrela(centro: Vector2, raio: float, cor: Color) -> void:
 		var r := raio * (1.0 if k % 2 == 0 else 0.35) * (1.6 if k == 0 else 1.0)
 		pontas.append(centro + Vector2.from_angle(jog.ang + k * TAU / 12.0) * r)
 	draw_colored_polygon(pontas, cor)
+
+
+## Soleira e os dois batentes; ficam parados enquanto a folha gira.
+func _desenhar_batente(pt: Porta) -> void:
+	draw_set_transform(pt.piv, pt.a0)
+	draw_rect(Rect2(0, -8, pt.tam, 16), Color("2a1a14"))
+	draw_rect(Rect2(0, -7, pt.tam, 14), Color("4a2f20"))
+	for y in [-3, 2]:
+		draw_rect(Rect2(0, y, pt.tam, 1), Color("2a1a14"))
+	for x in [-4.0, pt.tam - 1.0]:
+		draw_rect(Rect2(x, -10, 5, 20), Color.BLACK)
+		draw_rect(Rect2(x + 1, -9, 3, 18), Color("e9dcc0"))
+		draw_rect(Rect2(x + 3, -9, 1, 18), Color("a8916c"))
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## Folha de madeira vista de cima, com almofadas, dobradiça e maçaneta dos dois lados.
+func _desenhar_folha(pt: Porta) -> void:
+	var l := pt.tam - 1.0
+	draw_set_transform(pt.piv + SOMBRA, pt.a)
+	draw_rect(Rect2(0, -3, l, 6), Color(0, 0, 0, 0.4))
+	draw_set_transform(pt.piv, pt.a)
+	draw_rect(Rect2(l - 7, -6, 4, 12), Color.BLACK)
+	draw_rect(Rect2(l - 6, -5, 2, 10), Color("ffd23f"))
+	draw_rect(Rect2(0, -3.5, l, 7), Color.BLACK)
+	draw_rect(Rect2(1, -2.5, l - 2, 5), Color("b5622a"))
+	draw_rect(Rect2(1, -2.5, l - 2, 1), Color("f0a458"))
+	draw_rect(Rect2(1, 1.5, l - 2, 1), Color("7a3a1a"))
+	for x in [4.0, 14.0]:
+		draw_rect(Rect2(x, -0.5, 8, 1), Color("7a3a1a"))
+	draw_rect(Rect2(-2, -3, 5, 6), Color.BLACK)
+	draw_rect(Rect2(-1, -2, 3, 4), Color("c9ced8"))
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 ## Meia porta-vidro do tema (16x8), saindo de "de" no rumo "ang"; "trecho" escolhe a metade.

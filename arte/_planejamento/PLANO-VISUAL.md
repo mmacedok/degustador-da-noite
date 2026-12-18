@@ -1,8 +1,8 @@
 # Degustador da Noite | Plano visual
 
-Versão 03 · 17/12/2026 · Henrique autorizou iniciar a geração. Valores de combate ainda em teste de conceito.
+Versão 04 · 18/12/2026 · Henrique autorizou iniciar a geração. Valores de combate ainda em teste de conceito.
 
-**A senha 001 nunca anda.** No térreo parece descaso. No segundo andar a gente descobre onde está todo mundo. No terceiro vê quem manda na comunidade. No quarto descobre quanto custa ser atendido. Na cobertura até o vilão precisa pagar para terminar a própria frase.
+**A senha 001 nunca anda.** No térreo parece descaso. No segundo andar a gente descobre onde está todo mundo. No terceiro vê quem manda na comunidade. No quarto descobre quanto custa ser atendido. Na cobertura o candidato do povo perde o disfarce e revela oito braços.
 
 ## A1 · Prédio do Discord
 
@@ -49,13 +49,13 @@ Proposta para preservar a letalidade do Degustador e dar resistência ao pesado.
 
 **I** Laje azul-noite #384C69, platibanda #182D4D, recorte de luar #91B5D4, cidade 480×270 só além da borda. H gasto 64×64, púlpito 32×16, antenas 16×32, maleta 16×12 e duas pilhas de decretos 16×16 junto à escada. Reservar o centro para a revelação e manter duas rotas de fuga. O chefe substitui o antigo Gigante. Proposta de retirar os capangas durante o duelo.
 
-**A1-B1 · Disfarce.** **I** Peça estática de fachada do robô. Caricatura satírica de Lula em pixel art 32×32, terno escuro, faixa verde e amarela, cabelo e barba brancos recortados ao redor da cabeça. Pose de discurso atrás do púlpito. A fala fictícia surge em tiras de até duas linhas nas pausas. JÁ BANI AS TRANSMISSÕES NO BRASIL / AGORA VOU BANIR O DISCORD / TAXA DE 999% NOS GAMES / VOU ACABAR COM OS GAMES NO BRASIL. **C** carimbos de imposto 24×24 marcam o piso antes do impacto. O alvo é a máquina atrás da fachada estática. Som metálico e faísca 8×8 por impacto. A máquina perde parafusos, tampa lateral, alto-falante e moldura. A barba de encaixe cai junto com o alto-falante que continua repetindo PICANHA. Sem lesão ou sangue humano.
+**A1-B1 · POLVO, o candidato do povo.** A fachada de campanha aparece no retrato estático sem parafusos. Nas falas animáveis, a máscara de papel do polvo deixa ver os olhos amarelos. A intenção do Henrique para o estado inteiro é conservar o rosto aprovado. A variante animável atual antecipa a revelação e fica sujeita a aprovação. Balão de abertura sugerido EU SOU O CANDIDATO DO POVO! Continuam os avisos de imposto e o discurso fictício contra os games. O primeiro rasgo abre as mangas e solta dois tentáculos. Depois, parte do terno cai e o manto roxo aparece. Gravata, sapato, microfone, tira de faixa e retalho ficam no chão sem colisão.
 
-**A1-B2 · Revelação do robô.** A 50% a placa frontal se desprende. Sugestão visual opcional. As luzes comuns apagam por um instante e o contorno da laje acende em ciano #69F4FC e rosa #FA47AD, do púlpito até o robô. **C** Autômato original 48×48 de aço #64788A, mandíbula de grade e dois ombros de impressora. A faixa vira bobina de recibos. Trocar carimbos por feixes de leitura com aviso tracejado e investidas retas. O neon fica nas bordas para distinguir o chão seguro dos ataques. Sem estrobo.
+**A1-B2 · Era um polvo gigante.** Quatro telas base 96×96, centro (48,48). Ao completar a transformação, montar os oito braços atrás do corpo. O manifesto indica os oito pontos de encaixe, ângulos em graus horários e os pivôs de base, meio e ponta. A curva de demonstração acrescenta 18° e 25° nas juntas. Usar a silhueta montada para conferir o alcance. Preservar a crista branca, a barba, a gravata e a faixa no corpo final. Quando um braço se soltar, mostrar só tinta preta e roxa. Nunca sangue.
 
-**Desmontagem nas duas fases.** Proposta inicial de 40 acertos de pistola, 20 por fase, barra contínua. A cada 10% perdidos soltar uma peça diferente de 4×4 a 16×12. No segundo estágio soltar bobina, ombreiras e grade. Aos 10% finais o núcleo exposto ainda exige quatro acertos. Ao zerar, só a máquina desmonta. Cada peça gira, quica e fica onde caiu até o fim da luta, sem colisão, abaixo dos personagens e dos avisos. Remover a mesma peça do sprite. Conferir munição e tempo com cada arma antes de fixar a vida. O último recibo é a senha 002. Corte ao térreo ainda em 001.
+**Ataques e leitura.** Na segunda fase alternar chicote de tentáculo e projétil de tinta. Duas poças no piso e quatro respingos independentes na tela. Misturar o respingo opaco com a sua cópia a 34% antes de sumir. Deixar o HUD acima da tinta. A duração e o dano ficam para o teste jogável. A senha 002 fecha a luta. O painel do térreo ainda mostra 001.
 
-**Falas de paródia.** Neon pesquisa os memes para MEMES-CHEFE.md. Até a revisão, referências do Henrique adaptadas para a fase 2. Ao disparar o feixe, CY... BER... PICANHA. Quando uma ombreira cai, ASSISTÊNCIA... MEU ROBOZÃO MINHA VIDA. Sugestão original para o último fio de vida, COMPANHEIRO... CONECTE O CARREGADOR. Há [menções públicas ao meme CyberLula](https://nitter.gq/tupinikeebs) e [registros de outubro](https://teapawt.org/_neggata_). Não foi possível confirmar as falas exatas dos vídeos.
+**Arquivo.** O robô e as peças mecânicas ficam em andar5/_rejeitadas/antes-polvo. CYBER PICANHA em reserva, fora da cena. MEMES-CHEFE.md permanece como histórico da direção anterior.
 
 ## Ordem de produção após aprovação
 
@@ -64,7 +64,7 @@ Proposta para preservar a letalidade do Degustador e dar resistência ao pesado.
 3. A1-V **I** estações e moldura. **C** testar primeiro o telão a 96×48, depois monitores, voz e reação coletiva.
 4. A1-M **I** racks e lixo. **C** testar A1-E3, passagem, armadura, golpe e leitura das linhas de cheiro antes de distribuir NPCs.
 5. A1-N **I** sala e mesa. **C** diretores, votação, gráfico, etiquetas, notas arremessadas, ofertas e corpos.
-6. A1-C **I** laje e púlpito. **I** A1-B1 como fachada fixa destacável. **C** falas, ricochetes, revelação mecânica, A1-B2, ataques e retorno ao Onix.
+6. A1-C · Púlpito, disfarce, oito braços, tinta e retorno ao Onix.
 
 ## Critérios de revisão futura
 

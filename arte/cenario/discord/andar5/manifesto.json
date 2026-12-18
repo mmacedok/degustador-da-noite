@@ -1,0 +1,715 @@
+[
+  {
+    "id": "laje",
+    "w": 16,
+    "h": 16,
+    "k": "p",
+    "uso": "Concreto da cobertura",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Blue grey weathered concrete rooftop with cracks and grain. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 16x16 logical pixels enlarged nearest. No shadows or labels. Square tile texture edge to edge seamless.",
+    "arquivo": "pisos/laje.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "pisos",
+    "tamanho": [
+      16,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Textura de chão repetível em células de 16."
+  },
+  {
+    "id": "parede-h",
+    "w": 32,
+    "h": 16,
+    "k": "w",
+    "uso": "Platibanda",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Horizontal dark blue rooftop parapet top with silver moonlit steel lip, strong cobalt edge and two red safety lamps. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 32x16 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "paredes/parede-h.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "paredes",
+    "tamanho": [
+      32,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Ocupa a largura de colisão de 16."
+  },
+  {
+    "id": "parede-h-v",
+    "w": 16,
+    "h": 32,
+    "k": "w",
+    "uso": "Platibanda",
+    "prompt": "Rotação ortogonal de parede-h",
+    "arquivo": "paredes/parede-h-v.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "paredes",
+    "tamanho": [
+      16,
+      32
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Ocupa a largura de colisão de 16."
+  },
+  {
+    "id": "heliponto",
+    "w": 80,
+    "h": 80,
+    "k": "d",
+    "uso": "Marca de pouso",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Distressed faded bluish silver paint white capital letter H enclosed in one circular painted ring on transparent background. No pavement. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 80x80 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/heliponto.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      80,
+      80
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "pulpito",
+    "w": 36,
+    "h": 18,
+    "k": "s",
+    "uso": "Púlpito do discurso",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Horizontal walnut lectern top with two black gooseneck microphones curving over a paper, small green gold trim. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 36x18 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/pulpito.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      36,
+      18
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "antena",
+    "w": 24,
+    "h": 28,
+    "k": "s",
+    "uso": "Antena de transmissão",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Circular dish antenna viewed vertically down onto its concave silver top, teal edge, central receiver. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 24x28 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/antena.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      24,
+      28
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "decretos",
+    "w": 18,
+    "h": 14,
+    "k": "d",
+    "uso": "Decretos de taxação",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Messy stack of white decree papers with bright red stamps and green ribbon. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 18x14 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/decretos.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      18,
+      14
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "imposto",
+    "w": 24,
+    "h": 24,
+    "k": "d",
+    "uso": "Aviso de impacto",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Red circular distressed rubber stamp imprint containing exactly \"999%\" on transparent background. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 24x24 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/imposto.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      24,
+      24
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "senha-002",
+    "w": 42,
+    "h": 18,
+    "k": "d",
+    "uso": "Recibo final",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Yellow paper queue ticket torn edges with bold black number \"002\". Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 42x18 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/senha-002.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      42,
+      18
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "maleta",
+    "w": 28,
+    "h": 18,
+    "k": "d",
+    "uso": "Maleta junto ao palanque",
+    "prompt": "Reuso de ../andar4/objetos/maleta.png",
+    "arquivo": "objetos/maleta.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      28,
+      18
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "braco-base",
+    "arquivo": "objetos/braco-base.png",
+    "w": 27,
+    "h": 20,
+    "tamanho": [
+      27,
+      20
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Segmento 0 de um braço. Origem no canto superior esquerdo.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One single elongated octopus tentacle isolated horizontally. thick rounded root on LEFT, gently tapering straight horizontal violet arm with one row of peach suction cups, glossy purple highlights, ending in a fine upward curl at RIGHT. 4:1 wide silhouette. No other parts.",
+    "veredito": "Para aprovação",
+    "motivo": "Segmento 0 de um braço. Origem no canto superior esquerdo.",
+    "entrada": [
+      4,
+      12
+    ],
+    "saida": [
+      23,
+      14
+    ]
+  },
+  {
+    "id": "braco-meio",
+    "arquivo": "objetos/braco-meio.png",
+    "w": 30,
+    "h": 20,
+    "tamanho": [
+      30,
+      20
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Segmento 1 de um braço. Origem no canto superior esquerdo.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One single elongated octopus tentacle isolated horizontally. thick rounded root on LEFT, gently tapering straight horizontal violet arm with one row of peach suction cups, glossy purple highlights, ending in a fine upward curl at RIGHT. 4:1 wide silhouette. No other parts.",
+    "veredito": "Para aprovação",
+    "motivo": "Segmento 1 de um braço. Origem no canto superior esquerdo.",
+    "entrada": [
+      4,
+      14
+    ],
+    "saida": [
+      26,
+      15
+    ]
+  },
+  {
+    "id": "braco-ponta",
+    "arquivo": "objetos/braco-ponta.png",
+    "w": 32,
+    "h": 20,
+    "tamanho": [
+      32,
+      20
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Segmento 2 de um braço. Origem no canto superior esquerdo.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One single elongated octopus tentacle isolated horizontally. thick rounded root on LEFT, gently tapering straight horizontal violet arm with one row of peach suction cups, glossy purple highlights, ending in a fine upward curl at RIGHT. 4:1 wide silhouette. No other parts.",
+    "veredito": "Para aprovação",
+    "motivo": "Segmento 2 de um braço. Origem no canto superior esquerdo.",
+    "entrada": [
+      4,
+      15
+    ],
+    "saida": [
+      28,
+      7
+    ]
+  },
+  {
+    "id": "polvo-inteiro",
+    "arquivo": "objetos/polvo-inteiro.png",
+    "w": 96,
+    "h": 96,
+    "tamanho": [
+      96,
+      96
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "a",
+    "uso": "Vista zenital, eixo sul, centro 48×48.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. STRICT vertical overhead bird view 90 degrees. Game character facing bottom. See only big crown of swept white hair with curls, two protruding PURPLE ears with peach suction cups, huge bushy white beard crescent poking out south, broad blue suit shoulders, red tie and yellow green ceremonial sash running diagonally ACROSS BACK, two purple gloved hands forward. No eyes, legs or visible face. Original octopus monster wearing a politician costume. 80x80 sprite.",
+    "veredito": "Para aprovação",
+    "motivo": "Vista zenital, eixo sul, centro 48×48.",
+    "pivo": [
+      48,
+      48
+    ],
+    "bracos": []
+  },
+  {
+    "id": "polvo-rasgado",
+    "arquivo": "objetos/polvo-rasgado.png",
+    "w": 96,
+    "h": 96,
+    "tamanho": [
+      96,
+      96
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "a",
+    "uso": "Vista zenital, eixo sul, centro 48×48.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Keep identical TOP DOWN pose and scale and silhouette. Tear two sleeve seams, replace each hand by one short purple curling tentacle with peach suction cups emerging from the sleeve. Torn fabric, no gore.",
+    "veredito": "Para aprovação",
+    "motivo": "Vista zenital, eixo sul, centro 48×48.",
+    "pivo": [
+      48,
+      48
+    ],
+    "bracos": []
+  },
+  {
+    "id": "polvo-meio",
+    "arquivo": "objetos/polvo-meio.png",
+    "w": 96,
+    "h": 96,
+    "tamanho": [
+      96,
+      96
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "a",
+    "uso": "Vista zenital, eixo sul, centro 48×48.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Identical top down pose and scale. Almost all suit has split away, reveal purple rounded octopus mantle instead of shoulders. Four curling short purple tentacles with peach suction cups instead of arms. Sash half torn. Keep white hair and beard.",
+    "veredito": "Para aprovação",
+    "motivo": "Vista zenital, eixo sul, centro 48×48.",
+    "pivo": [
+      48,
+      48
+    ],
+    "bracos": []
+  },
+  {
+    "id": "polvo-corpo",
+    "arquivo": "objetos/polvo-corpo.png",
+    "w": 96,
+    "h": 96,
+    "tamanho": [
+      96,
+      96
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "a",
+    "uso": "Vista zenital, eixo sul, centro 48×48.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Strict overhead. Remove all sleeves, hands, arms, suit. Show ONLY smooth round purple octopus mantle, with same white crest of hair and beard and red tie and green gold sash. NO arms or tentacles. Round body alone facing south.",
+    "veredito": "Para aprovação",
+    "motivo": "Vista zenital, eixo sul, centro 48×48.",
+    "pivo": [
+      48,
+      48
+    ],
+    "bracos": [
+      {
+        "origem": [
+          71,
+          58
+        ],
+        "graus": 22.5
+      },
+      {
+        "origem": [
+          58,
+          71
+        ],
+        "graus": 67.5
+      },
+      {
+        "origem": [
+          38,
+          71
+        ],
+        "graus": 112.5
+      },
+      {
+        "origem": [
+          25,
+          58
+        ],
+        "graus": 157.5
+      },
+      {
+        "origem": [
+          25,
+          38
+        ],
+        "graus": 202.5
+      },
+      {
+        "origem": [
+          38,
+          25
+        ],
+        "graus": 247.5
+      },
+      {
+        "origem": [
+          58,
+          25
+        ],
+        "graus": 292.5
+      },
+      {
+        "origem": [
+          71,
+          38
+        ],
+        "graus": 337.5
+      }
+    ]
+  },
+  {
+    "id": "terno",
+    "arquivo": "objetos/terno.png",
+    "w": 20,
+    "h": 16,
+    "tamanho": [
+      20,
+      16
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Fragmento independente sem colisão",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Single torn jagged scrap of cobalt blue blazer fabric, torn gold buttonhole, lying flat overhead.",
+    "veredito": "Para aprovação",
+    "motivo": "Fragmento independente sem colisão"
+  },
+  {
+    "id": "gravata",
+    "arquivo": "objetos/gravata.png",
+    "w": 16,
+    "h": 16,
+    "tamanho": [
+      16,
+      16
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Fragmento independente sem colisão",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. A single red silk necktie loose with knot, lying flat, diagonal, small.",
+    "veredito": "Para aprovação",
+    "motivo": "Fragmento independente sem colisão"
+  },
+  {
+    "id": "faixa",
+    "arquivo": "objetos/faixa.png",
+    "w": 28,
+    "h": 16,
+    "tamanho": [
+      28,
+      16
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Fragmento independente sem colisão",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Torn green gold green ceremonial sash strip curled on floor diagonal.",
+    "veredito": "Para aprovação",
+    "motivo": "Fragmento independente sem colisão"
+  },
+  {
+    "id": "sapato",
+    "arquivo": "objetos/sapato.png",
+    "w": 18,
+    "h": 9,
+    "tamanho": [
+      18,
+      9
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Fragmento independente sem colisão",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Single shiny black formal loafer lying on the floor, top down.",
+    "veredito": "Para aprovação",
+    "motivo": "Fragmento independente sem colisão"
+  },
+  {
+    "id": "microfone",
+    "arquivo": "objetos/microfone.png",
+    "w": 24,
+    "h": 12,
+    "tamanho": [
+      24,
+      12
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Fragmento independente sem colisão",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One dropped black microphone chrome grille lying diagonal flat.",
+    "veredito": "Para aprovação",
+    "motivo": "Fragmento independente sem colisão"
+  },
+  {
+    "id": "coto",
+    "arquivo": "objetos/coto.png",
+    "w": 28,
+    "h": 20,
+    "tamanho": [
+      28,
+      20
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Fragmento independente sem colisão",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One severed curled violet octopus tentacle tip with peach suction cups leaking ONLY black purple ink from end. No blood.",
+    "veredito": "Para aprovação",
+    "motivo": "Fragmento independente sem colisão"
+  },
+  {
+    "id": "projetil",
+    "arquivo": "objetos/projetil.png",
+    "w": 20,
+    "h": 10,
+    "tamanho": [
+      20,
+      10
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Tinta orientada à direita",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. A black purple ink drop projectile, round glossy blob on right with tapered streaking tail on left.",
+    "veredito": "Para aprovação",
+    "motivo": "Tinta orientada à direita"
+  },
+  {
+    "id": "poca-a",
+    "arquivo": "objetos/poca-a.png",
+    "w": 48,
+    "h": 23,
+    "tamanho": [
+      48,
+      23
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Tinta no chão sem colisão",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Overhead view flat irregular puddle of black ink with magenta and purple highlights, scattered drops, wide kidney shape.",
+    "veredito": "Para aprovação",
+    "motivo": "Tinta no chão sem colisão"
+  },
+  {
+    "id": "poca-b",
+    "arquivo": "objetos/poca-b.png",
+    "w": 41,
+    "h": 29,
+    "tamanho": [
+      41,
+      29
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Tinta no chão sem colisão",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. Top down star shaped spill of dark violet black octopus ink and satellite drops.",
+    "veredito": "Para aprovação",
+    "motivo": "Tinta no chão sem colisão"
+  },
+  {
+    "id": "tinta-1",
+    "arquivo": "objetos/tinta-1.png",
+    "w": 224,
+    "h": 160,
+    "tamanho": [
+      224,
+      160
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Respingo de tela em primeiro plano.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One screen obstruction ink splat. broad diagonal splash from upper left with many long drips. Thick almost solid BLACK liquid center, a few purple glossy violet rim streaks. No background.",
+    "veredito": "Para aprovação",
+    "motivo": "Respingo de tela em primeiro plano."
+  },
+  {
+    "id": "tinta-1-rala",
+    "arquivo": "objetos/tinta-1-rala.png",
+    "w": 224,
+    "h": 160,
+    "tamanho": [
+      224,
+      160
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Mesmo respingo com 34% de opacidade.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One screen obstruction ink splat. broad diagonal splash from upper left with many long drips. Thick almost solid BLACK liquid center, a few purple glossy violet rim streaks. No background.",
+    "veredito": "Para aprovação",
+    "motivo": "Mesmo respingo com 34% de opacidade."
+  },
+  {
+    "id": "tinta-2",
+    "arquivo": "objetos/tinta-2.png",
+    "w": 224,
+    "h": 170,
+    "tamanho": [
+      224,
+      170
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Respingo de tela em primeiro plano.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One screen obstruction ink splat. round central burst and starry droplets. Thick almost solid BLACK liquid center, a few purple glossy violet rim streaks. No background.",
+    "veredito": "Para aprovação",
+    "motivo": "Respingo de tela em primeiro plano."
+  },
+  {
+    "id": "tinta-2-rala",
+    "arquivo": "objetos/tinta-2-rala.png",
+    "w": 224,
+    "h": 170,
+    "tamanho": [
+      224,
+      170
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Mesmo respingo com 34% de opacidade.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One screen obstruction ink splat. round central burst and starry droplets. Thick almost solid BLACK liquid center, a few purple glossy violet rim streaks. No background.",
+    "veredito": "Para aprovação",
+    "motivo": "Mesmo respingo com 34% de opacidade."
+  },
+  {
+    "id": "tinta-3",
+    "arquivo": "objetos/tinta-3.png",
+    "w": 224,
+    "h": 202,
+    "tamanho": [
+      224,
+      202
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Respingo de tela em primeiro plano.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One screen obstruction ink splat. two merged blobs leaning to right edge, streaks down. Thick almost solid BLACK liquid center, a few purple glossy violet rim streaks. No background.",
+    "veredito": "Para aprovação",
+    "motivo": "Respingo de tela em primeiro plano."
+  },
+  {
+    "id": "tinta-3-rala",
+    "arquivo": "objetos/tinta-3-rala.png",
+    "w": 224,
+    "h": 202,
+    "tamanho": [
+      224,
+      202
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Mesmo respingo com 34% de opacidade.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One screen obstruction ink splat. two merged blobs leaning to right edge, streaks down. Thick almost solid BLACK liquid center, a few purple glossy violet rim streaks. No background.",
+    "veredito": "Para aprovação",
+    "motivo": "Mesmo respingo com 34% de opacidade."
+  },
+  {
+    "id": "tinta-4",
+    "arquivo": "objetos/tinta-4.png",
+    "w": 224,
+    "h": 160,
+    "tamanho": [
+      224,
+      160
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Respingo de tela em primeiro plano.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One screen obstruction ink splat. wide asymmetric wave, scattered droplets and four heavy hanging drips. Thick almost solid BLACK liquid center, a few purple glossy violet rim streaks. No background.",
+    "veredito": "Para aprovação",
+    "motivo": "Respingo de tela em primeiro plano."
+  },
+  {
+    "id": "tinta-4-rala",
+    "arquivo": "objetos/tinta-4-rala.png",
+    "w": 224,
+    "h": 160,
+    "tamanho": [
+      224,
+      160
+    ],
+    "escala": 1,
+    "dir": "objetos",
+    "solido": false,
+    "k": "d",
+    "uso": "Mesmo respingo com 34% de opacidade.",
+    "prompt": "Edit supplied reference art into ONE isolated game sprite, clear transparent background, chunky hand-pixelled arcade art with bold black stepped outlines, saturated colors, 3 flat tones per material, no gradients or labels. One screen obstruction ink splat. wide asymmetric wave, scattered droplets and four heavy hanging drips. Thick almost solid BLACK liquid center, a few purple glossy violet rim streaks. No background.",
+    "veredito": "Para aprovação",
+    "motivo": "Mesmo respingo com 34% de opacidade."
+  }
+]

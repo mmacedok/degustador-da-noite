@@ -1,0 +1,380 @@
+[
+  {
+    "id": "carpete",
+    "w": 16,
+    "h": 16,
+    "k": "p",
+    "uso": "Carpete encardido",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Petrol teal blue grimy threadbare carpet, subtle olive stains. Professional chunky hand pixelled 16x16 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Seamless square repeating texture edge to edge, subtle low contrast. No border or padding.",
+    "arquivo": "pisos/carpete.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "pisos",
+    "tamanho": [
+      16,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Textura de chão repetível em células de 16."
+  },
+  {
+    "id": "grade",
+    "w": 16,
+    "h": 16,
+    "k": "p",
+    "uso": "Piso da sala técnica",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Dark steel industrial perforated floor plate. Professional chunky hand pixelled 16x16 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Seamless square repeating texture edge to edge, subtle low contrast. No border or padding.",
+    "arquivo": "pisos/grade.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "pisos",
+    "tamanho": [
+      16,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Textura de chão repetível em células de 16."
+  },
+  {
+    "id": "parede-h",
+    "w": 32,
+    "h": 16,
+    "k": "w",
+    "uso": "Parede de aço",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Horizontal thick wall cross-section dark green steel with two blue rails, rust and screws. Professional chunky hand pixelled 32x16 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "paredes/parede-h.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "paredes",
+    "tamanho": [
+      32,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Ocupa a largura de colisão de 16."
+  },
+  {
+    "id": "parede-h-v",
+    "w": 16,
+    "h": 32,
+    "k": "w",
+    "uso": "Parede de aço",
+    "prompt": "Rotação ortogonal de parede-h",
+    "arquivo": "paredes/parede-h-v.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "paredes",
+    "tamanho": [
+      16,
+      32
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Ocupa a largura de colisão de 16."
+  },
+  {
+    "id": "rack",
+    "w": 16,
+    "h": 32,
+    "k": "s",
+    "uso": "Servidor",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Narrow long rectangular black server top panel two large circular fan grills and tiny teal leds. Completely flat top only. Professional chunky hand pixelled 16x32 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/rack.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      16,
+      32
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "mesa-dupla",
+    "w": 64,
+    "h": 32,
+    "k": "s",
+    "uso": "Central de moderação",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Wide battered purple twin gaming desk from ceiling with two slim monitors as thin bars, dirty keyboards and yellow snack bags, stains. Professional chunky hand pixelled 64x32 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/mesa-dupla.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      64,
+      32
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "poltrona",
+    "w": 24,
+    "h": 24,
+    "k": "s",
+    "uso": "Poltrona do moderador",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Fat beat up dirty purple padded seat, split cushion leaking yellow foam, two armrests. no legs. Professional chunky hand pixelled 24x24 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/poltrona.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      24,
+      24
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "rian",
+    "w": 48,
+    "h": 48,
+    "k": "a",
+    "uso": "RIAN pesado olhando ao sul",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Heavyset big male gamer, medium dark brown skin #975B39, patchy beard at lower jaw edge, crown of very short dark hair under bulky black headphones, huge purple t-shirt shoulders, two thick empty arms pointing south. From ceiling directly above head, only hair crown and shoulders, no face, no legs. Professional chunky hand pixelled 34x36 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/rian.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      48,
+      48
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Pose base independente para integração."
+  },
+  {
+    "id": "marreta",
+    "w": 40,
+    "h": 18,
+    "k": "d",
+    "uso": "Arma do RIAN",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Sideways black iron sledgehammer lying flat, brown handle extending to left, wide rectangular metal head on right with yellow hazard stripe. Professional chunky hand pixelled 40x18 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/marreta.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      40,
+      18
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "ban",
+    "w": 32,
+    "h": 16,
+    "k": "d",
+    "uso": "Tecla de banimento",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Flat scarlet rectangular keycap white huge letters \"BAN\". Professional chunky hand pixelled 32x16 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/ban.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      32,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "fedor",
+    "w": 12,
+    "h": 20,
+    "k": "d",
+    "uso": "Fedor do RIAN",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Two curling sickly chartreuse green stink lines. Professional chunky hand pixelled 12x20 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/fedor.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      12,
+      20
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "lixo",
+    "w": 36,
+    "h": 20,
+    "k": "d",
+    "uso": "Lixo junto às mesas",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Small mound of junk crumpled yellow chips bags crushed energy cans and burger wrappers. Professional chunky hand pixelled 36x20 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/lixo.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      36,
+      20
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "mancha",
+    "w": 26,
+    "h": 16,
+    "k": "d",
+    "uso": "Marca da poltrona",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Irregular flat dirty olive brown stain with partial coffee rings splashes. Professional chunky hand pixelled 26x16 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/mancha.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      26,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "colete",
+    "w": 20,
+    "h": 12,
+    "k": "d",
+    "uso": "Placa de armadura",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Rusty metal computer case panel scratched silver edges two yellow screws and vent slots. Professional chunky hand pixelled 20x12 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/colete.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      20,
+      12
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "teclado",
+    "w": 20,
+    "h": 10,
+    "k": "d",
+    "uso": "Blindagem improvisada",
+    "prompt": "Single orthographic top-down game pixel art asset. Ceiling plan looking DIRECTLY DOWN 90 degrees. NO perspective, no isometric, no 3/4, no visible vertical faces. Dirty ivory keyboard missing several keys and wrapped in black duct tape. Professional chunky hand pixelled 20x10 logical pixels enlarged. Crisp stepped dark midnight outlines, bold saturated 16 bit palette, 3 flat tones per material. No gradients or blur. Isolated and centered, transparent background, no cast shadow, no floor, no text unless specified, no extra objects. Fill frame with full silhouette.",
+    "arquivo": "objetos/teclado.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      20,
+      10
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "lata",
+    "w": 6,
+    "h": 8,
+    "k": "d",
+    "uso": "lata",
+    "prompt": "Reuso de ../andar2/objetos/lata.png",
+    "arquivo": "objetos/lata.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      6,
+      8
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "cabos",
+    "w": 32,
+    "h": 16,
+    "k": "d",
+    "uso": "cabos",
+    "prompt": "Reuso de ../andar2/objetos/cabos.png",
+    "arquivo": "objetos/cabos.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      32,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "pizza",
+    "w": 20,
+    "h": 20,
+    "k": "d",
+    "uso": "pizza",
+    "prompt": "Reuso de ../andar2/objetos/pizza.png",
+    "arquivo": "objetos/pizza.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      20,
+      20
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "papel-amassado",
+    "w": 8,
+    "h": 8,
+    "k": "d",
+    "uso": "papel-amassado",
+    "prompt": "Reuso de ../andar1/objetos/papel-amassado.png",
+    "arquivo": "objetos/papel-amassado.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      8,
+      8
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "copo",
+    "w": 7,
+    "h": 7,
+    "k": "d",
+    "uso": "copo",
+    "prompt": "Reuso de ../andar1/objetos/copo.png",
+    "arquivo": "objetos/copo.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      7,
+      7
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "lixeira",
+    "w": 12,
+    "h": 12,
+    "k": "d",
+    "uso": "lixeira",
+    "prompt": "Reuso de ../andar1/objetos/lixeira.png",
+    "arquivo": "objetos/lixeira.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      12,
+      12
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  }
+]

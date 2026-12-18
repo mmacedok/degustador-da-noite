@@ -1,0 +1,13 @@
+poltrona generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-0b2ce982-5044-43a7-b62b-dcb8b6d64f8b.png
+grade generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-cccb595c-1632-407e-978b-f888c32c6a40.png
+ban generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-8254224d-436a-47ff-9d47-508ca040b949.png
+mesa-dupla generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-d1f7472f-bc15-45ee-a4b1-f345ada9682a.png
+fedor generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-874c180f-d4a1-464c-b326-da04bb1c1bb3.png
+
+marreta generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-df1ed626-7f25-4607-b05c-7e9a267ac376.png
+teclado generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-512084e2-3d6d-4302-9b68-5edc2ef90c15.png
+parede-h generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-97aaf5dc-3b43-4464-b3e9-af2123d412b6.png
+carpete generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-d0a8d2a1-b0c6-4068-93e3-24bf924a310f.png
+rian generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-650f7675-5870-44d4-bc6c-7d388ecf7b8c.png
+lixo generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-17722fb4-3e7b-4ead-a314-96b12b30e7aa.png
+colete generated_images\01a28244-8a36-73a1-9cb5-3cc9f582070f\exec-7753c1ce-1a1b-4afa-a488-2a4bd44d9867.png

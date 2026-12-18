@@ -1,0 +1,434 @@
+[
+  {
+    "id": "laje",
+    "w": 16,
+    "h": 16,
+    "k": "p",
+    "uso": "Concreto da cobertura",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Blue grey weathered concrete rooftop with cracks and grain. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 16x16 logical pixels enlarged nearest. No shadows or labels. Square tile texture edge to edge seamless.",
+    "arquivo": "pisos/laje.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "pisos",
+    "tamanho": [
+      16,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Textura de chão repetível em células de 16."
+  },
+  {
+    "id": "parede-h",
+    "w": 32,
+    "h": 16,
+    "k": "w",
+    "uso": "Platibanda",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Horizontal dark blue rooftop parapet top with silver moonlit steel lip, strong cobalt edge and two red safety lamps. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 32x16 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "paredes/parede-h.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "paredes",
+    "tamanho": [
+      32,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Ocupa a largura de colisão de 16."
+  },
+  {
+    "id": "parede-h-v",
+    "w": 16,
+    "h": 32,
+    "k": "w",
+    "uso": "Platibanda",
+    "prompt": "Rotação ortogonal de parede-h",
+    "arquivo": "paredes/parede-h-v.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "paredes",
+    "tamanho": [
+      16,
+      32
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Ocupa a largura de colisão de 16."
+  },
+  {
+    "id": "heliponto",
+    "w": 80,
+    "h": 80,
+    "k": "d",
+    "uso": "Marca de pouso",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Distressed faded bluish silver paint white capital letter H enclosed in one circular painted ring on transparent background. No pavement. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 80x80 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/heliponto.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      80,
+      80
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "pulpito",
+    "w": 36,
+    "h": 18,
+    "k": "s",
+    "uso": "Púlpito do discurso",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Horizontal walnut lectern top with two black gooseneck microphones curving over a paper, small green gold trim. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 36x18 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/pulpito.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      36,
+      18
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "antena",
+    "w": 24,
+    "h": 28,
+    "k": "s",
+    "uso": "Antena de transmissão",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Circular dish antenna viewed vertically down onto its concave silver top, teal edge, central receiver. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 24x28 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/antena.png",
+    "escala": 1,
+    "solido": true,
+    "dir": "objetos",
+    "tamanho": [
+      24,
+      28
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Silhueta separada do piso e dos atores."
+  },
+  {
+    "id": "decretos",
+    "w": 18,
+    "h": 14,
+    "k": "d",
+    "uso": "Decretos de taxação",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Messy stack of white decree papers with bright red stamps and green ribbon. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 18x14 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/decretos.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      18,
+      14
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "fachada",
+    "w": 32,
+    "h": 32,
+    "k": "d",
+    "uso": "Placa estática do disfarce",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. A flat die-cut satirical Brazilian president Lula carnival mask placard lying on ground, static caricature smiling white hair and white beard with navy suit collar green yellow sash, obvious steel mounting screws, no human body. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 32x32 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/fachada.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      32,
+      32
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "robo",
+    "w": 48,
+    "h": 48,
+    "k": "a",
+    "uso": "Autômato original fase 2",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Original squat mechanical combat robot strictly seen from directly overhead, facing south. Broad steel blue shoulder armor, twin cyan glowing ethanol tanks, silver jaw grille along lower edge, bright red circular glowing central reactor seen from ceiling, black jointed fists on each side. no human features, no legs visible. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 48x48 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/robo.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      48,
+      48
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Pose base independente para integração."
+  },
+  {
+    "id": "imposto",
+    "w": 24,
+    "h": 24,
+    "k": "d",
+    "uso": "Aviso de impacto",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Red circular distressed rubber stamp imprint containing exactly \"999%\" on transparent background. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 24x24 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/imposto.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      24,
+      24
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "parafuso",
+    "w": 6,
+    "h": 6,
+    "k": "d",
+    "uso": "Peça 90%",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Silver hex bolt head. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 6x6 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/parafuso.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      6,
+      6
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "tampa",
+    "w": 14,
+    "h": 12,
+    "k": "d",
+    "uso": "Peça 80%",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Blue steel square circuit hatch cover with vents. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 14x12 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/tampa.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      14,
+      12
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "falante",
+    "w": 12,
+    "h": 12,
+    "k": "d",
+    "uso": "Peça 70%",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Round black speaker cone with silver rim. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 12x12 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/falante.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      12,
+      12
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "barba",
+    "w": 16,
+    "h": 10,
+    "k": "d",
+    "uso": "Peça 60%",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Detached mechanical fake white beard shaped like a crescent with metal clips. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 16x10 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/barba.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      16,
+      10
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "moldura",
+    "w": 20,
+    "h": 16,
+    "k": "d",
+    "uso": "Peça 50%",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Broken empty metal rectangular bezel frame with two wires. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 20x16 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/moldura.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      20,
+      16
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "bobina",
+    "w": 12,
+    "h": 12,
+    "k": "d",
+    "uso": "Peça 40%",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Small rolled paper receipt thermal spool. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 12x12 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/bobina.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      12,
+      12
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "ombreira",
+    "w": 16,
+    "h": 12,
+    "k": "d",
+    "uso": "Peça 30%",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Angular blue titanium shoulder armor plate with cyan stripe. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 16x12 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/ombreira.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      16,
+      12
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "grelha",
+    "w": 14,
+    "h": 8,
+    "k": "d",
+    "uso": "Peça 20%",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Horizontal silver robot mouth vent grille. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 14x8 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/grelha.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      14,
+      8
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "nucleo",
+    "w": 14,
+    "h": 14,
+    "k": "d",
+    "uso": "Reator exposto 10%",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Round red hot energy core silver ring and bright orange center. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 14x14 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/nucleo.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      14,
+      14
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "senha-002",
+    "w": 42,
+    "h": 18,
+    "k": "d",
+    "uso": "Recibo final",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Yellow paper queue ticket torn edges with bold black number \"002\". Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 42x18 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/senha-002.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      42,
+      18
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "neon",
+    "w": 32,
+    "h": 8,
+    "k": "d",
+    "uso": "Luz perimetral fase 2",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. A narrow horizontal cyan neon light bar with magenta metal end caps. Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 32x8 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/neon.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      32,
+      8
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "picanha",
+    "w": 48,
+    "h": 24,
+    "k": "d",
+    "uso": "Prato da fala cibernética, recorte esquerdo",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Jagged black speech balloon with electric cyan letters exactly \"CYBER PICANHA\". Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 100x22 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/picanha.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      48,
+      24
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "cyber",
+    "w": 76,
+    "h": 44,
+    "k": "d",
+    "uso": "Fala do robô",
+    "prompt": "Single original 2D pixel art sprite. Strict orthographic 90 degrees from DIRECTLY ABOVE, top surfaces only. No perspective or 3/4. Jagged black speech balloon with electric cyan letters exactly \"CYBER PICANHA\". Chunky crisp dark outlines, high contrast 3 tones per material, saturated midnight blue retro game style designed for 100x22 logical pixels enlarged nearest. No shadows or labels. Isolated transparent background centered.",
+    "arquivo": "objetos/cyber.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      76,
+      44
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  },
+  {
+    "id": "maleta",
+    "w": 28,
+    "h": 18,
+    "k": "d",
+    "uso": "Maleta junto ao palanque",
+    "prompt": "Reuso de ../andar4/objetos/maleta.png",
+    "arquivo": "objetos/maleta.png",
+    "escala": 1,
+    "solido": false,
+    "dir": "objetos",
+    "tamanho": [
+      28,
+      18
+    ],
+    "veredito": "Para aprovação",
+    "motivo": "Sobreposição independente sem bloquear o caminho."
+  }
+]
