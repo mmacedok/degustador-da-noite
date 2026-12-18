@@ -94,3 +94,6 @@ Passos, em ordem:
 - P1 e P2 escolhem entre os personagens já liberados, iguais ou diferentes.
 - Assumido: morte dos dois ou ataque cardíaco reinicia a subfase; arma do chão é de quem pegar primeiro; pontos e combo são da dupla; inimigos e boss iguais aos do solo.
 - Bateria completa de testes e versão Windows: quando o Henrique estiver em casa.
+
+## Desempenho (obrigatório)
+- O jogo final roda a 60 FPS, sem perder qualidade. A cada grande atualização, otimizar mais.
