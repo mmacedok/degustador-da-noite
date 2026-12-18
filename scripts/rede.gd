@@ -213,22 +213,22 @@ func mandar_aviso(a: Dictionary) -> void:
 	_aviso.rpc(a)
 
 
-@rpc("authority", "call_remote", "unreliable_ordered", 1)
+@rpc("authority", "call_remote", "unreliable_ordered")
 func _retrato(r: Dictionary) -> void:
 	jogo.coop.aplicar_retrato(r)
 
 
-@rpc("authority", "call_remote", "reliable", 2)
+@rpc("authority", "call_remote", "reliable")
 func _efeitos(pacote: Array) -> void:
 	jogo.coop.receber_efeitos(pacote)
 
 
-@rpc("any_peer", "call_remote", "unreliable_ordered", 3)
+@rpc("any_peer", "call_remote", "unreliable_ordered")
 func _entrada(e: Dictionary) -> void:
 	jogo.coop.receber_entrada(e)
 
 
 ## Escolha de personagem e início da partida, na sala.
-@rpc("any_peer", "call_remote", "reliable", 4)
+@rpc("any_peer", "call_remote", "reliable")
 func _aviso(a: Dictionary) -> void:
 	jogo.menu_coop.aviso(a)

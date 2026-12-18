@@ -20,22 +20,23 @@ var _copiado_t := 0.0
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fonte.load_dynamic_font("res://arte/fontes/Jersey10-Regular.ttf")
 	fonte.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 	fonte.hinting = TextServer.HINTING_NONE
 	theme = _tema()
-	_botao_coop = _botao("COOP ONLINE  [C]", abrir)
-	_botao_coop.position = Vector2(372, 250)
-	_botao_coop.size = Vector2(102, 16)
+	_botao_coop = _botao("COOP ONLINE [C]", abrir)
 	add_child(_botao_coop)
+	_botao_coop.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 6)
+	_botao_coop.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_botao_coop.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_montar_inicio()
 	_montar_criar()
 	_montar_entrar()
 	_montar_sala()
 	var mira := Control.new()
-	mira.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mira.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mira.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mira.draw.connect(func() -> void: jogo.hud.desenhar_mira(mira))
 	add_child(mira)
@@ -85,11 +86,11 @@ func _tema() -> Theme:
 func _pagina(nome: String, titulo: String) -> VBoxContainer:
 	var fundo := ColorRect.new()
 	fundo.color = Color(Hud.NOITE, 0.92)
-	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fundo.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(fundo)
 	var caixa := VBoxContainer.new()
-	caixa.set_anchors_preset(Control.PRESET_FULL_RECT)
+	caixa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	caixa.alignment = BoxContainer.ALIGNMENT_CENTER
 	caixa.add_theme_constant_override("separation", 5)
 	fundo.add_child(caixa)

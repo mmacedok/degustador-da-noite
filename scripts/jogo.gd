@@ -769,8 +769,12 @@ func _process(dt: float) -> void:
 				elif (ent["reinicia"] or coop.pediu_reinicio) and not (rede_papel != "" and pausado):
 					coop.pediu_reinicio = false
 					_reiniciar()
-				elif not pausado or rede_papel != "":
+				elif not pausado:
 					passo(dt, ent, outras)
+				elif rede_papel != "":
+					# no coop a pausa só cobre a tela: o jogo segue e o meu personagem fica parado
+					passo(dt, {"mov": Vector2.ZERO, "mira": ent["mira"], "atira": false, "atira_ap": false,
+						"pegar": false, "executa": false}, outras)
 			"resultado":
 				morto_t += dt
 				if morto_t > 0.3 and ent["qualquer"]:
@@ -2238,18 +2242,23 @@ func visao(a: Vector2, b: Vector2) -> bool:
 func _atualizar_camera(dt: float) -> void:
 	if jog == null:
 		return
+	var foco := jog
+	if not jog.vivo:  # coop: caído, acompanho o parceiro
+		for j: Ator in jogadores:
+			if j.vivo:
+				foco = j
 	var mira := get_global_mouse_position()
 	var olhar: bool = ent.get("olhar", false)
 	var fator := 0.42 if olhar else 0.12
-	var desvio := ((mira - jog.pos) * fator).limit_length(160.0 if olhar else 56.0)
+	var desvio := ((mira - foco.pos) * fator).limit_length(160.0 if olhar else 56.0)
 	olhar_cam = olhar_cam.lerp(desvio, 1.0 - exp(-dt * 18.0))
-	cam.position = jog.pos + olhar_cam
-	var lateral := jog.vel.x / VEL_JOG
+	cam.position = foco.pos + olhar_cam
+	var lateral := foco.vel.x / VEL_JOG
 	cam.rotation = lerpf(cam.rotation, sin(tempo * 0.55) * 0.025 + lateral * 0.012, 1.0 - exp(-dt * 3.0))
 	cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * tremor
 	tremor *= exp(-dt * 18.0)
 	flash = maxf(0.0, flash - dt)
-	var na_tela := get_viewport().get_canvas_transform() * jog.pos
+	var na_tela := get_viewport().get_canvas_transform() * foco.pos
 	acabamento.set_shader_parameter("luz", na_tela / get_viewport_rect().size)
 	acabamento.set_shader_parameter("veias", veias)
 

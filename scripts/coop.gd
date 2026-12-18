@@ -78,7 +78,7 @@ func entradas_remotas() -> Array:
 	var r := _remota
 	if int(r["n_reinicia"]) != _usadas["reinicia"]:
 		_usadas["reinicia"] = int(r["n_reinicia"])
-		pediu_reinicio = true
+		pediu_reinicio = jogo.tela in ["jogo", "morto"]
 	var e := {"mov": r["mov"], "mira": r["mira"], "atira": r["atira"], "pos": r["pos"], "vel": r["vel"],
 		"olhar": false}
 	var usa: bool = jogo.tela in ["jogo", "morto"] and jogo.congela <= 0.0
