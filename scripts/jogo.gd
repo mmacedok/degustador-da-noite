@@ -50,7 +50,6 @@ class Ator:
 	var tipo := "capanga"   # jog, capanga, gado, gigante
 	var arma := {}
 	var estado := "parado"  # parado, patrulha, investigar, procura, alerta
-	var base := "parado"
 	var reacao := 0.0
 	var perdeu := 99.0
 	var cd := 0.0
@@ -81,6 +80,12 @@ class Ator:
 	var ataque_dur := 0.17
 	var t_chao := 0.0       # tempo desde que caiu ou morreu (anima a queda)
 	var morte := "tiro"     # tiro, escopeta, corte, pancada: escolhida pela arma que matou
+	var _draw_chave := ""
+	var _draw_q := 0
+	var _draw_prender := false
+	var _draw_ang := 0.0
+	var _draw_anda := false
+	var _draw_em_pe := false
 
 
 class Item:
@@ -94,6 +99,7 @@ class Item:
 
 class Porta:
 	var piv := Vector2.ZERO
+	var fim := Vector2.ZERO
 	var a0 := 0.0
 	var a := 0.0
 	var w := 0.0
@@ -142,7 +148,6 @@ var tempo_andar := 0.0
 var pontos_andar := 0
 var pontos_total := 0
 var mortes_total := 0
-var abates_andar := 0
 var combo := 0
 var combo_t := 0.0
 var combo_max := 0
@@ -155,6 +160,16 @@ var w := 0
 var h := 0
 var grade: Array[String] = []
 var piso: Array[String] = []
+var _solido_grid := PackedByteArray()
+var _opaco_grid := PackedByteArray()
+var _vidros: Array[Vector2i] = []
+var _vidros_quebrados: Array[Vector2i] = []
+var _cache_andares := {}
+var _andar_astar := -1
+var _vivos_sep: Array = []
+var _deitados: Array = []
+var _em_pe: Array = []
+var _pontas_estrela := PackedVector2Array()
 var saida := Vector2.ZERO
 var jog: Ator
 var inimigos: Array = []
@@ -244,8 +259,10 @@ func _tela_cheia_de(ordem: int, shader: Shader) -> ShaderMaterial:
 ## desenhadas na resolução da janela (em 1080p, 4 pixels de tela por pixel de arte).
 const PASTA_SPRITES := "res://arte/sprites/claude/"
 const SPRITE_DE := {"jog": "degustador", "capanga": "capanga", "gado": "gado", "gigante": "gigante"}
-var sprites := {}  # "personagem/anim" -> {tex, w, h, quadros, fps, ox, oy, impacto?, batidas?}
+var sprites := {}  # "personagem/anim" -> {tex, w, h, quadros, fps, dest, impacto?, batidas?}
 var usar_astra := false  # F2 alterna o Degustador entre a versão do Claude e a do Astra
+var _astra_carregado := false
+var _anims_degustador: Array[String] = []
 const ASTRA_MORTE := {"morte_tiro": "costas", "morte_escopeta": "arremessado", "morte_corte": "lado",
 	"morte_pancada": "brucos"}
 
@@ -277,75 +294,241 @@ func _carregar_sprites() -> void:
 		push_error("sprites.json não encontrado em " + base)
 		return
 	var dados: Dictionary = JSON.parse_string(texto)
+	_anims_degustador.clear()
 	for pers in dados:
 		for anim in dados[pers]:
 			var info: Dictionary = dados[pers][anim]
 			var img := Image.load_from_file(base + info["arquivo"])
-			var s := info.duplicate()
-			s["tex"] = ImageTexture.create_from_image(img)
+			var sw := float(info["w"])
+			var sh := float(info["h"])
+			var ox := float(info["ox"])
+			var oy := float(info["oy"])
+			var s := {
+				"tex": ImageTexture.create_from_image(img),
+				"w": sw,
+				"h": sh,
+				"quadros": int(info["quadros"]),
+				"fps": float(info["fps"]),
+				"dest": Rect2(-ox, -oy, sw, sh),
+				"impacto": int(info.get("impacto", 1)),
+			}
+			if info.has("batidas"):
+				s["batidas"] = info["batidas"]
 			sprites[pers + "/" + anim] = s
+			if pers == "degustador" and not anim.begins_with("pernas"):
+				_anims_degustador.append(anim)
+	_astra_carregado = false
+
+
+func _carregar_astra() -> void:
+	if _astra_carregado:
+		return
+	_astra_carregado = true
 	var astra_base := ProjectSettings.globalize_path("res://arte/sprites/degustador/")
 	var astra_txt := FileAccess.get_file_as_string(astra_base + "degustador.json")
-	if astra_txt != "":
-		var anims: Dictionary = JSON.parse_string(astra_txt)["animations"]
-		for nosso in dados.get("degustador", {}):
-			var info: Dictionary = anims.get(_nome_astra(nosso), {})
-			if info.is_empty() or nosso.begins_with("pernas"):
-				continue
-			var img := Image.load_from_file(astra_base + info["file"])
-			var w: float = info["frame_size"][0]
-			var h: float = info["frame_size"][1]
-			sprites["astra/" + nosso] = {"tex": ImageTexture.create_from_image(img), "w": w, "h": h,
-				"quadros": info["frames"], "fps": 8.0, "ox": w / 2.0, "oy": h / 2.0}
+	if astra_txt == "":
+		return
+	var anims: Dictionary = JSON.parse_string(astra_txt)["animations"]
+	var tex_cache := {}
+	for nosso in _anims_degustador:
+		var info: Dictionary = anims.get(_nome_astra(nosso), {})
+		if info.is_empty():
+			continue
+		var arq: String = info["file"]
+		var tex: ImageTexture = tex_cache.get(arq)
+		if tex == null:
+			tex = ImageTexture.create_from_image(Image.load_from_file(astra_base + arq))
+			tex_cache[arq] = tex
+		var sw := float(info["frame_size"][0])
+		var sh := float(info["frame_size"][1])
+		sprites["astra/" + nosso] = {
+			"tex": tex,
+			"w": sw,
+			"h": sh,
+			"quadros": int(info["frames"]),
+			"fps": 8.0,
+			"dest": Rect2(-sw * 0.5, -sh * 0.5, sw, sh),
+			"impacto": 1,
+		}
 
 
 ## Desenha um quadro de uma animação. prender: para no último quadro em vez de repetir.
+## Não restaura a matriz para identidade — quem chama um bloco de sprites restaura no fim.
 func _sprite(chave: String, quadro: int, pos: Vector2, ang: float, prender := false, escala := 1.0) -> void:
 	if usar_astra and chave.begins_with("degustador/"):
+		if not _astra_carregado:
+			_carregar_astra()
 		var alt := "astra/" + chave.get_slice("/", 1)
 		if sprites.has(alt):
 			chave = alt
-	if not sprites.has(chave):
+	var s = sprites.get(chave)
+	if s == null:
 		return
-	var s: Dictionary = sprites[chave]
-	var w: float = s["w"]
-	var h: float = s["h"]
-	var n := int(s["quadros"])
+	var sw: float = s["w"]
+	var sh: float = s["h"]
+	var n: int = s["quadros"]
 	var q := clampi(quadro, 0, n - 1) if prender else posmod(quadro, n)
-	draw_set_transform(pos, ang, Vector2.ONE * escala)
-	draw_texture_rect_region(s["tex"], Rect2(-float(s["ox"]), -float(s["oy"]), w, h), Rect2(q * w, 0, w, h),
+	draw_set_transform(pos, ang, Vector2(escala, escala))
+	draw_texture_rect_region(s["tex"], s["dest"], Rect2(q * sw, 0.0, sw, sh),
 		Color(0, 0, 0, 0.42) if na_sombra else Color.WHITE)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _fps(chave: String) -> float:
-	return float(sprites.get(chave, {}).get("fps", 10.0))
+	var s = sprites.get(chave)
+	return float(s["fps"]) if s != null else 10.0
 
 
 ## Começa a animação de ataque/tiro: o swing dura o resto da animação a partir do impacto.
 func _balancar(a: Ator, chave: String) -> void:
-	var s: Dictionary = sprites.get(chave, {"quadros": 2, "fps": 14.0})
-	var ini := maxi(0, int(s.get("impacto", 1)) - 1)
-	a.swing_dur = maxf(0.05, (int(s["quadros"]) - ini) / float(s["fps"]))
+	var s = sprites.get(chave)
+	if s == null:
+		a.swing_dur = maxf(0.05, 2.0 / 14.0)
+	else:
+		var ini := maxi(0, int(s["impacto"]) - 1)
+		a.swing_dur = maxf(0.05, (int(s["quadros"]) - ini) / float(s["fps"]))
 	a.swing = a.swing_dur
 	a.arremessando = chave.ends_with("/arremesso")
 
 
 # ---------------------------------------------------------------- mapa
 
-func carregar_andar(i: int) -> void:
-	andar = i
+func _preparar_andar(i: int) -> Dictionary:
 	var def: Dictionary = Mapas.ANDARES[i]
 	var linhas: Array = def["linhas"]
-	h = linhas.size()
-	w = (linhas[0] as String).length()
-	for y in h:
-		if (linhas[y] as String).length() != w:
-			push_error("Andar %d linha %d tem %d colunas (esperado %d)" % [i + 1, y, (linhas[y] as String).length(), w])
-	grade.clear()
-	piso.clear()
-	grade.resize(w * h)
-	piso.resize(w * h)
+	var ah := linhas.size()
+	var aw := (linhas[0] as String).length()
+	for y in ah:
+		if (linhas[y] as String).length() != aw:
+			push_error("Andar %d linha %d tem %d colunas (esperado %d)" % [i + 1, y, (linhas[y] as String).length(), aw])
+	var grade_b: Array[String] = []
+	var piso_b: Array[String] = []
+	grade_b.resize(aw * ah)
+	piso_b.resize(aw * ah)
+	var jog_pos := Vector2.ZERO
+	var saida_pos := Vector2.ZERO
+	var spawns: Array = []  # [eh_inimigo: bool, id_ou_char: String, centro: Vector2] na ordem (y, x)
+	var vidros_b: Array[Vector2i] = []
+	for y in ah:
+		var linha: String = linhas[y]
+		var llen := linha.length()
+		var row := y * aw
+		for x in aw:
+			var c := linha[x] if x < llen else "#"
+			var centro := Vector2(x * T + T / 2, y * T + T / 2)
+			var k := row + x
+			if PISOS.contains(c) or SOLIDO.contains(c) or c == "D":
+				grade_b[k] = c
+				if c == "v":
+					vidros_b.append(Vector2i(x, y))
+			else:
+				grade_b[k] = "."
+			if c == "@":
+				jog_pos = centro
+			elif c == "X":
+				saida_pos = centro
+			elif "pPsSuUmMgGB".contains(c):
+				spawns.append([true, c, centro])
+			elif Armas.DO_MAPA.has(c):
+				spawns.append([false, Armas.DO_MAPA[c], centro])
+	for y in ah:
+		var linha: String = linhas[y]
+		var llen := linha.length()
+		var row := y * aw
+		for x in aw:
+			var c := linha[x] if x < llen else "#"
+			piso_b[row + x] = c if PISOS.contains(c) else _piso_vizinho(linhas, x, y)
+	var portas_b: Array = []
+	for y in ah:
+		var row := y * aw
+		for x in aw:
+			if grade_b[row + x] == "D":
+				var esq := grade_b[row + x - 1] if x > 0 else "#"
+				var dir := grade_b[row + x + 1] if x + 1 < aw else "#"
+				if SOLIDO.contains(esq) and SOLIDO.contains(dir):
+					portas_b.append([Vector2(x * T, y * T + T / 2), 0.0])
+				else:
+					portas_b.append([Vector2(x * T + T / 2, y * T), PI / 2])
+	var tema: String = def.get("tema", "")
+	var objetos: Array = []
+	var vidro_tex: Texture2D = null
+	w = aw
+	h = ah
+	grade = grade_b
+	if tema != "":
+		objetos = Cenario.objetos(tema, def["objetos"])
+		vidro_tex = ImageTexture.create_from_image(Cenario.arte(tema, "paredes/porta-vidro"))
+		_bloquear_objetos(linhas, objetos)
+	var sol_b := PackedByteArray()
+	var opa_b := PackedByteArray()
+	sol_b.resize(aw * ah)
+	opa_b.resize(aw * ah)
+	for k in aw * ah:
+		var c := grade_b[k]
+		if SOLIDO.contains(c):
+			sol_b[k] = 1
+		if OPACO.contains(c):
+			opa_b[k] = 1
+	var grid_astar := AStarGrid2D.new()
+	grid_astar.region = Rect2i(0, 0, aw, ah)
+	grid_astar.cell_size = Vector2(T, T)
+	grid_astar.offset = Vector2(T / 2, T / 2)
+	grid_astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid_astar.update()
+	for y in ah:
+		var row := y * aw
+		for x in aw:
+			if sol_b[row + x] == 1:
+				grid_astar.set_point_solid(Vector2i(x, y), true)
+	var imagens := Cenario.assar(aw, ah, grade_b, piso_b, tema, objetos)
+	var cache := {
+		"w": aw,
+		"h": ah,
+		"grade": grade_b,
+		"piso": piso_b,
+		"solido": sol_b,
+		"opaco": opa_b,
+		"vidros": vidros_b,
+		"portas": portas_b,
+		"saida": saida_pos,
+		"jog_pos": jog_pos,
+		"spawns": spawns,
+		"astar": grid_astar,
+		"arte_vidro": vidro_tex,
+		"chao_tex": ImageTexture.create_from_image(imagens["chao"]),
+		"sombras_tex": ImageTexture.create_from_image(imagens["sombras"]),
+		"paredes_tex": ImageTexture.create_from_image(imagens["paredes"]),
+	}
+	_cache_andares[i] = cache
+	return cache
+
+
+func carregar_andar(i: int) -> void:
+	# Restaura vidros quebrados no AStar do andar anterior antes de trocar/reiniciar
+	if not _vidros_quebrados.is_empty():
+		for v in _vidros_quebrados:
+			astar.set_point_solid(v, true)
+			var idx := v.y * w + v.x
+			grade[idx] = "v"
+			_solido_grid[idx] = 1
+		_vidros_quebrados.clear()
+	var mesmo_andar := _andar_astar == i and _cache_andares.has(i)
+	var cache: Dictionary = _cache_andares[i] if _cache_andares.has(i) else _preparar_andar(i)
+	andar = i
+	w = cache["w"]
+	h = cache["h"]
+	if not mesmo_andar:
+		grade = (cache["grade"] as Array[String]).duplicate()
+		piso = cache["piso"]
+		_solido_grid = (cache["solido"] as PackedByteArray).duplicate()
+		_opaco_grid = cache["opaco"]
+		astar = cache["astar"]
+		arte_vidro = cache["arte_vidro"]
+		chao.texture = cache["chao_tex"]
+		sombras.texture = cache["sombras_tex"]
+		paredes.texture = cache["paredes_tex"]
+		_andar_astar = i
+	_vidros = (cache["vidros"] as Array[Vector2i]).duplicate()
+	saida = cache["saida"]
 	inimigos.clear()
 	itens.clear()
 	portas.clear()
@@ -357,67 +540,34 @@ func carregar_andar(i: int) -> void:
 	limpo_t = 0.0
 	tempo_andar = 0.0
 	pontos_andar = 0
-	abates_andar = 0
 	combo = 0
 	combo_t = 0.0
 	congela = 0.0
 	lento = 0.0
 	tremor = 0.0
+	flash = 0.0
 	morto_t = 0.0
 	gatilho = 0.0
 	jog = Ator.new()
 	jog.tipo = "jog"
 	jog.estado = "jog"
-	for y in h:
-		var linha: String = linhas[y]
-		for x in w:
-			var c := linha[x] if x < linha.length() else "#"
-			var centro := Vector2(x * T + T / 2, y * T + T / 2)
-			var k := y * w + x
-			if PISOS.contains(c) or SOLIDO.contains(c) or c == "D":
-				grade[k] = c
-			else:
-				grade[k] = "."
-			if c == "@":
-				jog.pos = centro
-			elif c == "X":
-				saida = centro
-			elif "pPsSuUmMgGB".contains(c):
-				_criar_inimigo(c, centro)
-			elif Armas.DO_MAPA.has(c):
-				var it := Item.new()
-				it.pos = centro
-				it.arma = Armas.nova(Armas.DO_MAPA[c])
-				it.giro = randf() * TAU
-				itens.append(it)
-	for y in h:
-		for x in w:
-			var c := (linhas[y] as String)[x]
-			piso[y * w + x] = c if PISOS.contains(c) else _piso_vizinho(linhas, x, y)
-	for y in h:
-		for x in w:
-			if grade[y * w + x] == "D":
-				var p := Porta.new()
-				if SOLIDO.contains(tile(x - 1, y)) and SOLIDO.contains(tile(x + 1, y)):
-					p.piv = Vector2(x * T, y * T + T / 2)
-					p.a0 = 0.0
-				else:
-					p.piv = Vector2(x * T + T / 2, y * T)
-					p.a0 = PI / 2
-				p.a = p.a0
-				portas.append(p)
-	var tema: String = def.get("tema", "")
-	var objetos: Array = []
-	arte_vidro = null
-	if tema != "":
-		objetos = Cenario.objetos(tema, def["objetos"])
-		arte_vidro = ImageTexture.create_from_image(Cenario.arte(tema, "paredes/porta-vidro"))
-		_bloquear_objetos(linhas, objetos)
-	_montar_astar()
-	var imagens := Cenario.assar(w, h, grade, piso, tema, objetos)
-	chao.texture = ImageTexture.create_from_image(imagens["chao"])
-	sombras.texture = ImageTexture.create_from_image(imagens["sombras"])
-	paredes.texture = ImageTexture.create_from_image(imagens["paredes"])
+	jog.pos = cache["jog_pos"]
+	for sp in cache["spawns"]:
+		if sp[0]:
+			_criar_inimigo(sp[1], sp[2])
+		else:
+			var it := Item.new()
+			it.pos = sp[2]
+			it.arma = Armas.nova(sp[1])
+			it.giro = randf() * TAU
+			itens.append(it)
+	for pd in cache["portas"]:
+		var p := Porta.new()
+		p.piv = pd[0]
+		p.a0 = pd[1]
+		p.a = p.a0
+		p.fim = p.piv + Vector2.from_angle(p.a) * p.tam
+		portas.append(p)
 	manchas.limpar(Vector2i(w, h) * int(T))
 	olhar_cam = Vector2.ZERO
 	cam.position = jog.pos
@@ -429,14 +579,20 @@ func _bloquear_objetos(linhas: Array, objetos: Array) -> void:
 		if not o["solido"]:
 			continue
 		var area := Rect2(o["pos"], o["arte"].get_size())
-		for y in range(int(area.position.y / T), ceili(area.end.y / T)):
-			for x in range(int(area.position.x / T), ceili(area.end.x / T)):
-				if not area.has_point(Vector2(x, y) * T + Vector2.ONE * (T / 2)):
+		var y0 := maxi(0, floori(area.position.y / T))
+		var y1 := mini(h, ceili(area.end.y / T))
+		var x0 := maxi(0, floori(area.position.x / T))
+		var x1 := mini(w, ceili(area.end.x / T))
+		for y in range(y0, y1):
+			var linha: String = linhas[y]
+			var row := y * w
+			for x in range(x0, x1):
+				if not area.has_point(Vector2(x * T + T * 0.5, y * T + T * 0.5)):
 					continue
-				var c := (linhas[y] as String)[x]
+				var c := linha[x] if x < linha.length() else "#"
 				if not PISOS.contains(c):
 					push_error("%s cobre '%s' no ladrilho %d,%d" % [o["nome"], c, x, y])
-				grade[y * w + x] = "O"
+				grade[row + x] = "O"
 
 
 func _piso_vizinho(linhas: Array, x: int, y: int) -> String:
@@ -457,8 +613,7 @@ func _criar_inimigo(c: String, centro: Vector2) -> void:
 	e.ang = snappedf(randf_range(-PI, PI), PI / 2)
 	e.ang_pernas = e.ang
 	var minus := c.to_lower()
-	e.base = "patrulha" if c != minus and c != "B" else "parado"
-	e.estado = e.base
+	e.estado = "patrulha" if c != minus and c != "B" else "parado"
 	match minus:
 		"p": e.arma = Armas.nova("pistola")
 		"s": e.arma = Armas.nova("doze")
@@ -482,7 +637,17 @@ func tile(x: int, y: int) -> String:
 
 
 func tile_em(p: Vector2) -> String:
-	return tile(int(floor(p.x / T)), int(floor(p.y / T)))
+	return tile(floori(p.x / T), floori(p.y / T))
+
+
+func _eh_solido(x: int, y: int) -> bool:
+	return x < 0 or y < 0 or x >= w or y >= h or _solido_grid[y * w + x] == 1
+
+
+func _eh_solido_em(p: Vector2) -> bool:
+	var x := floori(p.x / T)
+	var y := floori(p.y / T)
+	return x < 0 or y < 0 or x >= w or y >= h or _solido_grid[y * w + x] == 1
 
 
 func _montar_astar() -> void:
@@ -493,8 +658,9 @@ func _montar_astar() -> void:
 	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	astar.update()
 	for y in h:
+		var row := y * w
 		for x in w:
-			if SOLIDO.contains(tile(x, y)):
+			if _solido_grid[row + x] == 1:
 				astar.set_point_solid(Vector2i(x, y), true)
 
 
@@ -506,6 +672,8 @@ func _process(dt: float) -> void:
 	_ler_entrada()
 	if ent["troca_sprite"]:
 		usar_astra = not usar_astra
+		if usar_astra and not _astra_carregado:
+			_carregar_astra()
 	match tela:
 		"titulo":
 			if ent["atira_ap"] or ent["confirma"]:
@@ -520,7 +688,7 @@ func _process(dt: float) -> void:
 			if intro_t <= 0.0 or (intro_t < INTRO_DUR - 0.1 and ent["qualquer"]):
 				tela = "jogo"
 		"jogo", "morto":
-			if ent["pausa"]:
+			if tela == "jogo" and ent["pausa"]:
 				pausado = not pausado
 			if ent["reinicia"]:
 				_reiniciar()
@@ -640,18 +808,30 @@ func passo(dt: float, e: Dictionary) -> void:
 		else:
 			_ia(ini, dt)
 	_separar()
-	for a in [jog] + inimigos:
+	var lerp_p := minf(1.0, dt * 16.0)
+	jog.t_chao += dt
+	if jog.vel.length_squared() > 100.0:
+		jog.ang_pernas = lerp_angle(jog.ang_pernas, jog.vel.angle(), lerp_p)
+	for a: Ator in inimigos:
 		a.t_chao += dt
-		if a.vel.length() > 10.0:
-			a.ang_pernas = lerp_angle(a.ang_pernas, a.vel.angle(), minf(1.0, dt * 16.0))
+		if a.vel.length_squared() > 100.0:
+			a.ang_pernas = lerp_angle(a.ang_pernas, a.vel.angle(), lerp_p)
 	_portas(dt)
 	_itens(dt)
 	_balas(dt)
 	_particulas(dt)
-	for t in textos:
-		t.vida -= dt
-		t.pos.y -= 10.0 * dt
-	textos = textos.filter(func(t): return t.vida > 0.0)
+	if not textos.is_empty():
+		var w_txt := 0
+		var dy_txt := 10.0 * dt
+		for i in textos.size():
+			var t: Texto = textos[i]
+			t.vida -= dt
+			t.pos.y -= dy_txt
+			if t.vida > 0.0:
+				textos[w_txt] = t
+				w_txt += 1
+		if w_txt < textos.size():
+			textos.resize(w_txt)
 	_checar_limpo(dt)
 	if not jog.vivo:
 		morto_t += dt
@@ -711,15 +891,7 @@ func _jogador(dt: float, e: Dictionary) -> void:
 
 
 func _pegar_ou_jogar() -> void:
-	var perto = null
-	var melhor := 16.0
-	for it in itens:
-		if it.voando:
-			continue
-		var d: float = it.pos.distance_to(jog.pos)
-		if d < melhor:
-			melhor = d
-			perto = it
+	var perto = _item_perto(jog.pos, 16.0)
 	if perto != null:
 		if not jog.arma.is_empty():
 			var solta := Item.new()
@@ -785,6 +957,9 @@ func _tentar_execucao() -> void:
 
 func _execucao(dt: float) -> void:
 	var ini: Ator = execucao["alvo"]
+	if ini.morto:
+		execucao = {}
+		return
 	execucao["t"] += dt
 	var t: float = execucao["t"]
 	jog.pos = jog.pos.lerp(ini.pos - Vector2.from_angle(jog.ang) * 4.0, minf(1.0, dt * 20.0))
@@ -799,7 +974,7 @@ func _execucao(dt: float) -> void:
 		congela = maxf(congela, HITSTOP["batida_final" if ultima else "batida"])
 		var tipo: String = execucao["tipo"]
 		if tipo == "tiro":
-			jog.arma["mun"] -= 1
+			jog.arma["mun"] = maxi(0, jog.arma["mun"] - 1)
 			som.tocar(Armas.info(jog.arma["id"])["som"])
 			_ruido(jog.pos, 280.0)
 		elif tipo == "final":
@@ -827,7 +1002,7 @@ func _atirar(a: Ator) -> void:
 		_ruido(a.pos, inf["ruido"])
 		flash = 0.05
 	var boca := a.pos + Vector2.from_angle(a.ang) * 9.0
-	if SOLIDO.contains(tile_em(boca)):
+	if _eh_solido_em(boca):
 		boca = a.pos
 	var disp: float = inf["disp"] + (0.0 if eh_jog else 0.05)
 	var n_balas: int = inf["balas"]
@@ -924,7 +1099,6 @@ func _matar(ini: Ator, dir: Vector2, causa: String, arma: String) -> void:
 	_soltar_arma(ini, dir)
 	_sangue(ini.pos, dir, 22 if causa != "bala" else 16)
 	som.tocar("splat", -2.0)
-	abates_andar += 1
 	var base := 300
 	var rot := ""
 	match causa:
@@ -1030,10 +1204,11 @@ func _pontuar(base: int, onde: Vector2, abate: bool, rotulo := "") -> void:
 
 
 func _ruido(onde: Vector2, raio: float) -> void:
-	for ini in inimigos:
+	var r2 := raio * raio
+	for ini: Ator in inimigos:
 		if ini.morto or ini.caido > 0.0 or ini.estado == "alerta":
 			continue
-		if ini.pos.distance_to(onde) < raio:
+		if ini.pos.distance_squared_to(onde) < r2:
 			ini.estado = "investigar"
 			ini.ultimo = onde
 			ini.caminho_t = 0.0
@@ -1045,10 +1220,10 @@ func _pode_ver(ini: Ator) -> bool:
 	if not jog.vivo:
 		return false
 	var d := jog.pos - ini.pos
-	var dist := d.length()
-	if dist > ALC_VISAO:
+	var d2 := d.length_squared()
+	if d2 > ALC_VISAO * ALC_VISAO:
 		return false
-	if ini.estado != "alerta" and dist > 28.0 and absf(angle_difference(ini.ang, d.angle())) > 1.2:
+	if ini.estado != "alerta" and d2 > 784.0 and absf(angle_difference(ini.ang, d.angle())) > 1.2:
 		return false
 	return visao(ini.pos, jog.pos)
 
@@ -1091,7 +1266,7 @@ func _ia(ini: Ator, dt: float) -> void:
 			ini.vel = Vector2.ZERO
 		"patrulha":
 			var frente := ini.pos + Vector2.from_angle(ini.ang) * 12.0
-			if SOLIDO.contains(tile_em(frente)) or tile_em(frente) == "D":
+			if _eh_solido_em(frente) or tile_em(frente) == "D":
 				ini.ang = snappedf(ini.ang + [PI / 2, -PI / 2, PI].pick_random(), PI / 2)
 			ini.vel = Vector2.from_angle(ini.ang) * 38.0
 		"investigar":
@@ -1245,11 +1420,15 @@ func _ia_gigante(g: Ator, dt: float) -> void:
 
 
 func _deslizar_corpo(ini: Ator, dt: float) -> void:
+	if ini.assado and ini.vel.length_squared() < 0.01:
+		ini.vel = Vector2.ZERO
+		return
 	ini.vel *= exp(-dt * 6.0)
 	ini.pos = _mover(ini.pos, ini.vel * dt, 4.0)
-	if ini.vel.length() > 30.0:
+	var v2 := ini.vel.length_squared()
+	if v2 > 900.0:
 		manchas.borrao(ini.pos + Vector2(randf_range(-2, 2), randf_range(-2, 2)), randf_range(1.5, 3.0))
-	elif ini.vel.length() < 5.0 and not ini.assado:
+	elif v2 < 25.0 and not ini.assado:
 		ini.assado = true
 		var rumo := Vector2.from_angle(ini.ang)
 		manchas.poca(ini.pos + rumo * randf_range(9.0, 13.0), randf_range(14.0, 19.0) + ini.r - 5.5)
@@ -1263,7 +1442,7 @@ func _virar(a: Ator, alvo: float, vel: float, dt: float) -> void:
 
 
 func _andar_ate(a: Ator, alvo: Vector2, vel: float, dt: float) -> bool:
-	if a.pos.distance_to(alvo) < 6.0:
+	if a.pos.distance_squared_to(alvo) < 36.0:
 		a.vel = Vector2.ZERO
 		return true
 	var prox := alvo
@@ -1271,13 +1450,13 @@ func _andar_ate(a: Ator, alvo: Vector2, vel: float, dt: float) -> bool:
 		a.caminho_t -= dt
 		if a.caminho_t <= 0.0 or a.caminho.is_empty():
 			a.caminho_t = 0.3
-			var de := Vector2i(int(a.pos.x / T), int(a.pos.y / T))
-			var ate := Vector2i(int(alvo.x / T), int(alvo.y / T))
+			var de := Vector2i(floori(a.pos.x / T), floori(a.pos.y / T))
+			var ate := Vector2i(floori(alvo.x / T), floori(alvo.y / T))
 			if astar.is_in_boundsv(de) and astar.is_in_boundsv(ate) and not astar.is_point_solid(ate):
 				a.caminho = astar.get_point_path(de, ate, true)
 			else:
 				a.caminho = PackedVector2Array()
-		while a.caminho.size() > 1 and a.pos.distance_to(a.caminho[0]) < 7.0:
+		while a.caminho.size() > 1 and a.pos.distance_squared_to(a.caminho[0]) < 49.0:
 			a.caminho.remove_at(0)
 		if a.caminho.size() > 0:
 			prox = a.caminho[0]
@@ -1288,37 +1467,68 @@ func _andar_ate(a: Ator, alvo: Vector2, vel: float, dt: float) -> bool:
 
 
 func _caminho_livre(a: Vector2, b: Vector2, r: float) -> bool:
-	var d := b - a
-	var n := int(d.length() / 6.0) + 1
-	var lado := d.orthogonal().normalized() * r
-	for i in range(1, n + 1):
-		var p := a + d * (float(i) / n)
-		if SOLIDO.contains(tile_em(p + lado)) or SOLIDO.contains(tile_em(p - lado)):
+	var dx := b.x - a.x
+	var dy := b.y - a.y
+	var dist := sqrt(dx * dx + dy * dy)
+	var n := int(dist / 6.0) + 1
+	var inv_n := 1.0 / n
+	var sx := dx * inv_n
+	var sy := dy * inv_n
+	var lx := 0.0
+	var ly := 0.0
+	if dist > 0.0:
+		var k := r / dist
+		lx = -dy * k
+		ly = dx * k
+	var px := a.x
+	var py := a.y
+	var inv_t := 1.0 / T
+	var gw := w
+	var gh := h
+	var sol := _solido_grid
+	for i in n:
+		px += sx
+		py += sy
+		var x1 := floori((px + lx) * inv_t)
+		var y1 := floori((py + ly) * inv_t)
+		if x1 < 0 or y1 < 0 or x1 >= gw or y1 >= gh or sol[y1 * gw + x1] == 1:
+			return false
+		var x2 := floori((px - lx) * inv_t)
+		var y2 := floori((py - ly) * inv_t)
+		if x2 < 0 or y2 < 0 or x2 >= gw or y2 >= gh or sol[y2 * gw + x2] == 1:
 			return false
 	return true
 
 
 func _item_perto(onde: Vector2, raio: float):
 	var melhor = null
-	var md := raio
-	for it in itens:
-		var d: float = it.pos.distance_to(onde)
-		if d < md and not it.voando:
-			md = d
+	var md2 := raio * raio
+	for it: Item in itens:
+		if it.voando:
+			continue
+		var d2 := it.pos.distance_squared_to(onde)
+		if d2 < md2:
+			md2 = d2
 			melhor = it
 	return melhor
 
 
 func _separar() -> void:
-	var vivos: Array = inimigos.filter(func(i): return not i.morto and i.caido <= 0.0)
-	for i in vivos.size():
-		for j in range(i + 1, vivos.size()):
-			var a: Ator = vivos[i]
-			var b: Ator = vivos[j]
+	_vivos_sep.clear()
+	for ini: Ator in inimigos:
+		if not ini.morto and ini.caido <= 0.0:
+			_vivos_sep.append(ini)
+	var nv := _vivos_sep.size()
+	for i in nv:
+		var a: Ator = _vivos_sep[i]
+		for j in range(i + 1, nv):
+			var b: Ator = _vivos_sep[j]
 			var d := b.pos - a.pos
 			var lim := a.r + b.r
-			if d.length() < lim and d.length() > 0.01:
-				var emp := d.normalized() * (lim - d.length()) * 0.5
+			var d2 := d.length_squared()
+			if d2 < lim * lim and d2 > 0.0001:
+				var dl := sqrt(d2)
+				var emp := d * ((lim - dl) * 0.5 / dl)
 				a.pos = _mover(a.pos, -emp, a.r)
 				b.pos = _mover(b.pos, emp, b.r)
 
@@ -1326,47 +1536,75 @@ func _separar() -> void:
 # ---------------------------------------------------------------- física simples
 
 func _mover(p: Vector2, delta: Vector2, r: float) -> Vector2:
-	var n := int(delta.length() / 4.0) + 1
+	var d2 := delta.length_squared()
+	if d2 <= 16.0:
+		return _sair_das_paredes(p + delta, r)
+	var n := int(sqrt(d2) / 4.0) + 1
+	var passo_d := delta / n
 	for i in n:
-		p += delta / n
-		p = _sair_das_paredes(p, r)
+		p = _sair_das_paredes(p + passo_d, r)
 	return p
 
 
 func _sair_das_paredes(p: Vector2, r: float) -> Vector2:
+	var r2 := r * r
+	var inv_t := 1.0 / T
+	var gw := w
+	var gh := h
+	var sol := _solido_grid
 	for _volta in 2:
-		var x0 := int(floor((p.x - r) / T))
-		var x1 := int(floor((p.x + r) / T))
-		var y0 := int(floor((p.y - r) / T))
-		var y1 := int(floor((p.y + r) / T))
+		var x0 := floori((p.x - r) * inv_t)
+		var x1 := floori((p.x + r) * inv_t)
+		var y0 := floori((p.y - r) * inv_t)
+		var y1 := floori((p.y + r) * inv_t)
+		var moveu := false
 		for cy in range(y0, y1 + 1):
+			var fora_y := cy < 0 or cy >= gh
+			var row := cy * gw
+			var ty0 := cy * T
+			var ty1 := ty0 + T
 			for cx in range(x0, x1 + 1):
-				if not SOLIDO.contains(tile(cx, cy)):
+				if not (fora_y or cx < 0 or cx >= gw or sol[row + cx] == 1):
 					continue
-				var q := Vector2(clampf(p.x, cx * T, cx * T + T), clampf(p.y, cy * T, cy * T + T))
-				var d := p - q
-				var dl := d.length()
-				if dl < r:
-					if dl < 0.001:
+				var tx0 := cx * T
+				var qx := clampf(p.x, tx0, tx0 + T)
+				var qy := clampf(p.y, ty0, ty1)
+				var dx := p.x - qx
+				var dy := p.y - qy
+				var d2 := dx * dx + dy * dy
+				if d2 < r2:
+					moveu = true
+					if d2 < 0.000001:
 						p.y -= r
 					else:
-						p += d / dl * (r - dl)
+						var dl := sqrt(d2)
+						var k := (r - dl) / dl
+						p.x += dx * k
+						p.y += dy * k
+		if not moveu:
+			break
 	return p
 
 
 func porta_fim(pt: Porta) -> Vector2:
-	return pt.piv + Vector2.from_angle(pt.a) * pt.tam
+	return pt.fim
 
 
 func _empurrar_portas(a: Ator, dt: float) -> void:
-	for pt in portas:
-		var e := porta_fim(pt)
+	var lim := a.r + 1.5
+	var lim2 := lim * lim
+	var alcance_piv := 16.0 + lim + 1.0
+	var alcance_piv2 := alcance_piv * alcance_piv
+	for pt: Porta in portas:
+		if a.pos.distance_squared_to(pt.piv) > alcance_piv2:
+			continue
+		var e := pt.fim
 		var q := Geometry2D.get_closest_point_to_segment(a.pos, pt.piv, e)
 		var d := a.pos - q
-		var dl := d.length()
-		var lim := a.r + 1.5
-		if dl >= lim:
+		var d2 := d.length_squared()
+		if d2 >= lim2:
 			continue
+		var dl := sqrt(d2)
 		var lado := signf((e - pt.piv).cross(a.pos - pt.piv))
 		if lado == 0.0:
 			lado = 1.0
@@ -1375,7 +1613,8 @@ func _empurrar_portas(a: Ator, dt: float) -> void:
 		var novo: float = clampf(pt.a + quer, pt.a0 - PORTA_LIM, pt.a0 + PORTA_LIM)
 		var feito: float = novo - pt.a
 		pt.a = novo
-		if dt > 0.0 and a.vel.length() > 20.0:
+		pt.fim = pt.piv + Vector2.from_angle(pt.a) * pt.tam
+		if dt > 0.0 and a.vel.length_squared() > 400.0:
 			var w_novo: float = feito / dt
 			if absf(w_novo) > absf(pt.w):
 				pt.w = w_novo
@@ -1386,24 +1625,27 @@ func _empurrar_portas(a: Ator, dt: float) -> void:
 
 
 func _portas(dt: float) -> void:
-	for pt in portas:
+	var dec := exp(-dt * 4.5)
+	for pt: Porta in portas:
 		if absf(pt.w) < 0.05:
 			pt.w = 0.0
 			continue
-		var ant_fim := porta_fim(pt)
+		var ant_fim := pt.fim
 		pt.a += pt.w * dt
 		if pt.a > pt.a0 + PORTA_LIM or pt.a < pt.a0 - PORTA_LIM:
 			pt.a = clampf(pt.a, pt.a0 - PORTA_LIM, pt.a0 + PORTA_LIM)
 			pt.w = -pt.w * 0.3
 			som.tocar("porta", -10.0)
-		pt.w *= exp(-dt * 4.5)
+		pt.fim = pt.piv + Vector2.from_angle(pt.a) * pt.tam
+		pt.w *= dec
 		if absf(pt.w) > 5.0:
-			var fim := porta_fim(pt)
-			for ini in inimigos:
+			var fim := pt.fim
+			for ini: Ator in inimigos:
 				if ini.morto or ini.caido > 0.0 or ini.tipo == "gigante":
 					continue
 				var q := Geometry2D.get_closest_point_to_segment(ini.pos, pt.piv, fim)
-				if ini.pos.distance_to(q) < ini.r + 2.0:
+				var lim_i := ini.r + 2.0
+				if ini.pos.distance_squared_to(q) < lim_i * lim_i:
 					_derrubar(ini, (fim - ant_fim).normalized(), 200.0)
 					som.tocar("porta")
 					som.tocar("soco")
@@ -1417,16 +1659,19 @@ func _portas(dt: float) -> void:
 # ---------------------------------------------------------------- itens, balas, partículas
 
 func _itens(dt: float) -> void:
-	for it in itens:
-		if it.vel.length() < 1.0:
+	var dec_voo := exp(-dt * 1.5)
+	var dec_chao := exp(-dt * 6.0)
+	for it: Item in itens:
+		var v2 := it.vel.length_squared()
+		if v2 < 1.0:
 			it.vel = Vector2.ZERO
 			it.voando = false
 			continue
 		var ant: Vector2 = it.pos
 		it.pos += it.vel * dt
-		if SOLIDO.contains(tile_em(it.pos)):
+		if _eh_solido_em(it.pos):
 			it.pos = ant
-			if SOLIDO.contains(tile_em(Vector2(ant.x + it.vel.x * dt, ant.y))):
+			if _eh_solido_em(Vector2(ant.x + it.vel.x * dt, ant.y)):
 				it.vel.x = -it.vel.x
 			else:
 				it.vel.y = -it.vel.y
@@ -1434,15 +1679,17 @@ func _itens(dt: float) -> void:
 			if it.voando:
 				som.tocar("impacto_parede", -6.0)
 			it.voando = false
-		it.giro += it.vel.length() * dt * 0.12
+		v2 = it.vel.length_squared()
+		it.giro += sqrt(v2) * dt * 0.12
 		if it.voando:
-			if it.vel.length() < 150.0:
+			if v2 < 22500.0:
 				it.voando = false
 			else:
-				for ini in inimigos:
+				for ini: Ator in inimigos:
 					if ini.morto or ini == it.dono:
 						continue
-					if ini.pos.distance_to(it.pos) < ini.r + 3.0:
+					var lim := ini.r + 3.0
+					if ini.pos.distance_squared_to(it.pos) < lim * lim:
 						var dir: Vector2 = it.vel.normalized()
 						if ini.tipo == "gigante":
 							_ferir_gigante(ini, 2, dir)
@@ -1456,29 +1703,44 @@ func _itens(dt: float) -> void:
 						it.vel *= -0.25
 						it.voando = false
 						break
-		it.vel *= exp(-dt * (1.5 if it.voando else 6.0))
+		it.vel *= dec_voo if it.voando else dec_chao
 
 
 func _balas(dt: float) -> void:
-	for b in balas:
+	if balas.is_empty():
+		return
+	var inv_t := 1.0 / T
+	var gw := w
+	var gh := h
+	var opa := _opaco_grid
+	var jog_r2 := jog.r * jog.r
+	var w_b := 0
+	for bi in balas.size():
+		var b: Bala = balas[bi]
 		b.vida -= dt
 		b.ant = b.pos
 		var passo_b: Vector2 = b.vel * dt
 		var n := int(passo_b.length() / 4.0) + 1
+		var inc := passo_b / n
 		for i in n:
 			var ant: Vector2 = b.pos
-			b.pos += passo_b / n
-			var c := tile_em(b.pos)
-			if OPACO.contains(c):
+			b.pos += inc
+			var cx := floori(b.pos.x * inv_t)
+			var cy := floori(b.pos.y * inv_t)
+			if cx < 0 or cy < 0 or cx >= gw or cy >= gh or opa[cy * gw + cx] == 1:
 				_faiscas(ant, 4)
 				som.tocar("impacto_parede", -14.0)
 				b.morta = true
 				break
-			if c == "v":
+			if grade[cy * gw + cx] == "v":
 				_quebrar_vidro(b.pos)
 			var bateu_porta := false
-			for pt in portas:
-				if Geometry2D.segment_intersects_segment(ant, b.pos, pt.piv, porta_fim(pt)) != null:
+			for pt: Porta in portas:
+				var dpx := b.pos.x - pt.piv.x
+				var dpy := b.pos.y - pt.piv.y
+				if dpx * dpx + dpy * dpy > 484.0:
+					continue
+				if Geometry2D.segment_intersects_segment(ant, b.pos, pt.piv, pt.fim) != null:
 					bateu_porta = true
 					break
 			if bateu_porta:
@@ -1487,10 +1749,11 @@ func _balas(dt: float) -> void:
 				break
 			if b.dono == "j":
 				var acertou := false
-				for ini in inimigos:
+				for ini: Ator in inimigos:
 					if ini.morto or (ini.derrotado and not b.letal):
 						continue
-					if ini.pos.distance_to(b.pos) < ini.r + 1.0:
+					var lim := ini.r + 1.0
+					if ini.pos.distance_squared_to(b.pos) < lim * lim:
 						if ini.tipo != "gigante":
 							_matar(ini, b.vel.normalized(), "bala", b.arma)
 						elif b.letal:
@@ -1502,13 +1765,17 @@ func _balas(dt: float) -> void:
 				if acertou:
 					b.morta = true
 					break
-			elif jog.vivo and jog.pos.distance_to(b.pos) < jog.r:
+			elif jog.vivo and jog.pos.distance_squared_to(b.pos) < jog_r2:
 				_matar_jogador(b.vel.normalized(), "bala", b.arma)
 				b.morta = true
 				break
 		if b.vida <= 0.0:
 			b.morta = true
-	balas = balas.filter(func(b): return not b.morta)
+		if not b.morta:
+			balas[w_b] = b
+			w_b += 1
+	if w_b < balas.size():
+		balas.resize(w_b)
 
 
 func _abater_chefe(chefe: Ator, b: Bala) -> void:
@@ -1521,12 +1788,17 @@ func _abater_chefe(chefe: Ator, b: Bala) -> void:
 
 
 func _quebrar_vidro(p: Vector2) -> void:
-	var cx := int(p.x / T)
-	var cy := int(p.y / T)
+	var cx := floori(p.x / T)
+	var cy := floori(p.y / T)
 	if tile(cx, cy) != "v":
 		return
-	grade[cy * w + cx] = "."
-	astar.set_point_solid(Vector2i(cx, cy), false)
+	var idx := cy * w + cx
+	grade[idx] = "."
+	_solido_grid[idx] = 0
+	var coord := Vector2i(cx, cy)
+	astar.set_point_solid(coord, false)
+	_vidros.erase(coord)
+	_vidros_quebrados.append(coord)
 	som.tocar("vidro", -4.0)
 	_ruido(p, 200.0)
 	for i in 14:
@@ -1564,16 +1836,25 @@ func _faiscas(p: Vector2, n: int) -> void:
 
 
 func _particulas(dt: float) -> void:
-	for pa in parts:
-		pa.vida -= dt
-		pa.pos += pa.vel * dt
-		pa.vel *= exp(-dt * 8.0)
-		if pa.vida <= 0.0 and pa.gruda and not SOLIDO.contains(tile_em(pa.pos)):
-			manchas.ponto(pa.pos, pa.cor)
-			if pa.tam > 1.4:
-				manchas.ponto(pa.pos + Vector2.RIGHT, pa.cor)
-				manchas.ponto(pa.pos + Vector2.DOWN, pa.cor)
-	parts = parts.filter(func(pa): return pa.vida > 0.0)
+	if not parts.is_empty():
+		var dec := exp(-dt * 8.0)
+		var w_p := 0
+		for i in parts.size():
+			var pa: Part = parts[i]
+			pa.vida -= dt
+			pa.pos += pa.vel * dt
+			pa.vel *= dec
+			if pa.vida <= 0.0:
+				if pa.gruda and not _eh_solido_em(pa.pos):
+					manchas.ponto(pa.pos, pa.cor)
+					if pa.tam > 1.4:
+						manchas.ponto(pa.pos + Vector2.RIGHT, pa.cor)
+						manchas.ponto(pa.pos + Vector2.DOWN, pa.cor)
+			else:
+				parts[w_p] = pa
+				w_p += 1
+		if w_p < parts.size():
+			parts.resize(w_p)
 	manchas.avancar(dt)
 
 
@@ -1636,13 +1917,34 @@ func nota() -> String:
 # ---------------------------------------------------------------- visão
 
 func visao(a: Vector2, b: Vector2) -> bool:
-	var d := b - a
-	var n := int(d.length() / 4.0) + 1
+	var dx := b.x - a.x
+	var dy := b.y - a.y
+	var n := int(sqrt(dx * dx + dy * dy) / 4.0) + 1
+	var inv_n := 1.0 / n
+	var sx := dx * inv_n
+	var sy := dy * inv_n
+	var px := a.x
+	var py := a.y
+	var inv_t := 1.0 / T
+	var gw := w
+	var gh := h
+	var opa := _opaco_grid
 	for i in range(1, n):
-		if OPACO.contains(tile_em(a + d * (float(i) / n))):
+		px += sx
+		py += sy
+		var cx := floori(px * inv_t)
+		var cy := floori(py * inv_t)
+		if cx < 0 or cy < 0 or cx >= gw or cy >= gh or opa[cy * gw + cx] == 1:
 			return false
-	for pt in portas:
-		if Geometry2D.segment_intersects_segment(a, b, pt.piv, porta_fim(pt)) != null:
+	var min_x := minf(a.x, b.x) - 16.0
+	var max_x := maxf(a.x, b.x) + 16.0
+	var min_y := minf(a.y, b.y) - 16.0
+	var max_y := maxf(a.y, b.y) + 16.0
+	for pt: Porta in portas:
+		var piv := pt.piv
+		if piv.x < min_x or piv.x > max_x or piv.y < min_y or piv.y > max_y:
+			continue
+		if Geometry2D.segment_intersects_segment(a, b, piv, pt.fim) != null:
 			return false
 	return true
 
@@ -1653,8 +1955,9 @@ func _atualizar_camera(dt: float) -> void:
 	if jog == null:
 		return
 	var mira := get_global_mouse_position()
-	var fator := 0.42 if ent.get("olhar", false) else 0.12
-	var desvio := ((mira - jog.pos) * fator).limit_length(160.0 if ent.get("olhar", false) else 56.0)
+	var olhar: bool = ent.get("olhar", false)
+	var fator := 0.42 if olhar else 0.12
+	var desvio := ((mira - jog.pos) * fator).limit_length(160.0 if olhar else 56.0)
 	olhar_cam = olhar_cam.lerp(desvio, 1.0 - exp(-dt * 18.0))
 	cam.position = jog.pos + olhar_cam
 	var lateral := jog.vel.x / VEL_JOG
@@ -1667,52 +1970,91 @@ func _atualizar_camera(dt: float) -> void:
 
 
 func _draw() -> void:
-	for y in h:
-		for x in w:
-			if grade[y * w + x] == "v":
-				_desenhar_vidro(x, y)
-	if limpo:
+	var cx := cam.position.x
+	var cy := cam.position.y
+	const MARGEM_X := 340.0
+	const MARGEM_Y := 240.0
+	var desenhou_vidro_tema := false
+	for v: Vector2i in _vidros:
+		if absf(v.x * T - cx) > MARGEM_X or absf(v.y * T - cy) > MARGEM_Y:
+			continue
+		_desenhar_vidro(v.x, v.y)
+		if arte_vidro != null:
+			desenhou_vidro_tema = true
+	if desenhou_vidro_tema:
+		draw_set_transform_matrix(Transform2D.IDENTITY)
+	if limpo and absf(saida.x - cx) <= MARGEM_X and absf(saida.y - cy) <= MARGEM_Y:
 		var pulso := 0.5 + 0.5 * sin(tempo * 6.0)
 		for k in 2:
 			var lado := 8.0 + pulso * 3.0 + k * 4.0
 			draw_set_transform(saida, tempo * (1.5 - k * 2.6))
 			draw_rect(Rect2(-lado, -lado, lado * 2.0, lado * 2.0), Color(1.0, 0.82, 0.25, 0.75 - k * 0.35), false, 1.5)
-		draw_set_transform_matrix(Transform2D.IDENTITY)
-	var deitados: Array = inimigos.filter(func(i): return i.morto or i.caido > 0.0 or i.derrotado)
-	var em_pe: Array = inimigos.filter(func(i): return not (i.morto or i.caido > 0.0 or i.derrotado))
-	if jog.vivo:
-		em_pe.append(jog)
-	else:
-		deitados.append(jog)
-	na_sombra = true
-	for it in itens:
-		_desenhar_arma_chao(it, SOMBRA / 3.0)
-	for a in deitados:
-		_desenhar_ator(a, SOMBRA / 3.0)
-	for a in em_pe:
-		_desenhar_ator(a, SOMBRA)
-	na_sombra = false
-	for it in itens:
-		_desenhar_arma_chao(it)
-	for a in deitados + em_pe:
-		_desenhar_ator(a)
-	for pt in portas:
-		var fim := porta_fim(pt)
-		if arte_vidro != null:
-			_folha_de_vidro(pt.piv, pt.a, 0.0)
+	_deitados.clear()
+	_em_pe.clear()
+	for ini: Ator in inimigos:
+		if absf(ini.pos.x - cx) > MARGEM_X or absf(ini.pos.y - cy) > MARGEM_Y:
 			continue
-		draw_line(pt.piv + SOMBRA, fim + SOMBRA, Color(0, 0, 0, 0.4), 4.0)
-		draw_line(pt.piv, fim, Color.BLACK, 5.0)
-		draw_line(pt.piv, fim, Color("9a6538"), 3.0)
-		draw_line(pt.piv, fim, Color("d69a5c"), 1.0)
-		draw_rect(Rect2(pt.piv - Vector2.ONE * 2.0, Vector2.ONE * 4.0), Color.BLACK)
-		draw_rect(Rect2(pt.piv - Vector2.ONE, Vector2.ONE * 2.0), Color("e8d9a0"))
-	for b in balas:
+		_preparar_draw_ator(ini)
+		if ini._draw_em_pe:
+			_em_pe.append(ini)
+		else:
+			_deitados.append(ini)
+	_preparar_draw_ator(jog)
+	if jog.vivo:
+		_em_pe.append(jog)
+	else:
+		_deitados.append(jog)
+	var sombra_chao := SOMBRA / 3.0
+	na_sombra = true
+	for it: Item in itens:
+		if absf(it.pos.x - cx) > MARGEM_X or absf(it.pos.y - cy) > MARGEM_Y:
+			continue
+		_desenhar_arma_chao(it, sombra_chao)
+	for a: Ator in _deitados:
+		_sprite(a._draw_chave, a._draw_q, a.pos + sombra_chao, a._draw_ang, a._draw_prender)
+	for a: Ator in _em_pe:
+		_sprite(a._draw_chave, a._draw_q, a.pos + SOMBRA, a._draw_ang, a._draw_prender)
+	na_sombra = false
+	for it: Item in itens:
+		if absf(it.pos.x - cx) > MARGEM_X or absf(it.pos.y - cy) > MARGEM_Y:
+			continue
+		_desenhar_arma_chao(it)
+	for a: Ator in _deitados:
+		_desenhar_ator_corpo(a)
+	for a: Ator in _em_pe:
+		_desenhar_ator_corpo(a)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+	if arte_vidro != null:
+		var desenhou_porta := false
+		for pt: Porta in portas:
+			if absf(pt.piv.x - cx) > MARGEM_X or absf(pt.piv.y - cy) > MARGEM_Y:
+				continue
+			_folha_de_vidro(pt.piv, pt.a, 0.0)
+			desenhou_porta = true
+		if desenhou_porta:
+			draw_set_transform_matrix(Transform2D.IDENTITY)
+	else:
+		for pt: Porta in portas:
+			if absf(pt.piv.x - cx) > MARGEM_X or absf(pt.piv.y - cy) > MARGEM_Y:
+				continue
+			var fim := pt.fim
+			draw_line(pt.piv + SOMBRA, fim + SOMBRA, Color(0, 0, 0, 0.4), 4.0)
+			draw_line(pt.piv, fim, Color.BLACK, 5.0)
+			draw_line(pt.piv, fim, Color("9a6538"), 3.0)
+			draw_line(pt.piv, fim, Color("d69a5c"), 1.0)
+			draw_rect(Rect2(pt.piv - Vector2.ONE * 2.0, Vector2.ONE * 4.0), Color.BLACK)
+			draw_rect(Rect2(pt.piv - Vector2.ONE, Vector2.ONE * 2.0), Color("e8d9a0"))
+	for b: Bala in balas:
+		if absf(b.pos.x - cx) > MARGEM_X or absf(b.pos.y - cy) > MARGEM_Y:
+			continue
 		var rumo: Vector2 = b.vel.normalized()
 		draw_line(b.ant - rumo * 8.0, b.pos, Color(1.0, 0.5, 0.1, 0.4), 2.5)
 		draw_line(b.ant, b.pos, Color(1.0, 0.97, 0.75), 1.0)
-	for pa in parts:
-		draw_line(pa.pos - pa.vel * 0.025 - Vector2(pa.tam, 0) * 0.5, pa.pos + Vector2(pa.tam, 0) * 0.5, pa.cor, pa.tam)
+	for pa: Part in parts:
+		if absf(pa.pos.x - cx) > MARGEM_X or absf(pa.pos.y - cy) > MARGEM_Y:
+			continue
+		var meio_t := Vector2(pa.tam * 0.5, 0.0)
+		draw_line(pa.pos - pa.vel * 0.025 - meio_t, pa.pos + meio_t, pa.cor, pa.tam)
 	if flash > 0.0 and jog.vivo:
 		var boca := jog.pos + Vector2.from_angle(jog.ang) * 15.0
 		_estrela(boca, 9.0, Color(1.0, 0.55, 0.1, 0.9))
@@ -1721,11 +2063,12 @@ func _draw() -> void:
 
 ## Clarão do cano: estrela mais comprida para a frente.
 func _estrela(centro: Vector2, raio: float, cor: Color) -> void:
-	var pontas := PackedVector2Array()
+	if _pontas_estrela.size() != 12:
+		_pontas_estrela.resize(12)
 	for k in 12:
-		var r := raio * (1.0 if k % 2 == 0 else 0.35) * (1.6 if k == 0 else 1.0)
-		pontas.append(centro + Vector2.from_angle(jog.ang + k * TAU / 12.0) * r)
-	draw_colored_polygon(pontas, cor)
+		var r := raio * (1.0 if (k & 1) == 0 else 0.35) * (1.6 if k == 0 else 1.0)
+		_pontas_estrela[k] = centro + Vector2.from_angle(jog.ang + k * TAU / 12.0) * r
+	draw_colored_polygon(_pontas_estrela, cor)
 
 
 ## Meia porta-vidro do tema (16x8), saindo de "de" no rumo "ang"; "trecho" escolhe a metade.
@@ -1735,16 +2078,15 @@ func _folha_de_vidro(de: Vector2, ang: float, trecho: float) -> void:
 	draw_texture_rect_region(arte_vidro, Rect2(0, -4, T, 8), regiao, Color(0, 0, 0, 0.4))
 	draw_set_transform(de, ang)
 	draw_texture_rect_region(arte_vidro, Rect2(0, -4, T, 8), regiao)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _desenhar_vidro(x: int, y: int) -> void:
-	var horiz := SOLIDO.contains(tile(x - 1, y)) or SOLIDO.contains(tile(x + 1, y))
+	var horiz := _eh_solido(x - 1, y) or _eh_solido(x + 1, y)
 	if arte_vidro != null:
 		if horiz:
-			_folha_de_vidro(Vector2(x * T, y * T + T / 2), 0.0, x % 2)
+			_folha_de_vidro(Vector2(x * T, y * T + T / 2), 0.0, x & 1)
 		else:
-			_folha_de_vidro(Vector2(x * T + T / 2, y * T), PI / 2, y % 2)
+			_folha_de_vidro(Vector2(x * T + T / 2, y * T), PI / 2, y & 1)
 		return
 	var r := Rect2(x * T, y * T + 5, T, 6) if horiz else Rect2(x * T + 5, y * T, 6, T)
 	var meio := Vector2(0, 1) if horiz else Vector2(1, 0)
@@ -1759,30 +2101,31 @@ func _desenhar_arma_chao(it: Item, desvio := Vector2.ZERO) -> void:
 	_sprite("armas/" + it.arma["id"], 0, it.pos + desvio, it.giro, false, ESCALA_ARMA_CHAO)
 
 
-func _desenhar_ator(a: Ator, desvio := Vector2.ZERO) -> void:
+func _preparar_draw_ator(a: Ator) -> void:
 	var pers: String = SPRITE_DE[a.tipo]
-	var pos := a.pos + desvio
 	if a.morto or (a.tipo == "jog" and not a.vivo):
 		var chave := pers + "/morte_" + a.morte
-		_sprite(chave, int(a.t_chao * _fps(chave)), pos, a.ang, true)
+		a._draw_chave = chave
+		a._draw_q = int(a.t_chao * _fps(chave))
+		a._draw_prender = true
+		a._draw_ang = a.ang
+		a._draw_em_pe = false
 		return
 	if a.caido > 0.0 or a.derrotado:
 		var chave := pers + "/caido"
-		var q := int(a.t_chao * _fps(chave))
-		if a.caido > 0.0 and a.caido < 0.3:
-			q = int(a.caido * _fps(chave))  # levantando: a queda ao contrário
-		_sprite(chave, q, pos, a.ang + PI, true)
-		if a.derrotado and not na_sombra:
-			draw_arc(a.pos, a.r + 6.0, 0, TAU, 24, Color("ffd23f"), 1.0)
+		var fps := _fps(chave)
+		a._draw_chave = chave
+		a._draw_q = int(a.caido * fps) if (a.caido > 0.0 and a.caido < 0.3) else int(a.t_chao * fps)
+		a._draw_prender = true
+		a._draw_ang = a.ang + PI
+		a._draw_em_pe = false
 		return
-	var anda := a.vel.length() > 10.0
+	a._draw_em_pe = true
+	a._draw_ang = a.ang
+	var anda := a.vel.length_squared() > 100.0
+	a._draw_anda = anda
 	var passada := PASSADA * (1.5 if a.tipo == "gigante" else 1.0)
 	var executando := a == jog and not execucao.is_empty()
-	if not na_sombra and not executando and not (usar_astra and a == jog):
-		if anda:
-			_sprite(pers + "/pernas", int(a.passo / passada * 16.0), a.pos, a.ang_pernas)
-		else:
-			_sprite(pers + "/pernas_parado", 0, a.pos, a.ang_pernas)
 	var chave := pers + "/parado_sem"
 	var quadro := 0
 	var prender := false
@@ -1797,18 +2140,38 @@ func _desenhar_ator(a: Ator, desvio := Vector2.ZERO) -> void:
 		quadro = int((a.swing_dur - a.swing) * _fps(chave))
 		prender = true
 	elif a.ataque > 0.0 and sprites.has(golpe):
-		# preparação do golpe (inimigos): quadros antes do impacto
 		chave = golpe
-		quadro = int((1.0 - a.ataque / a.ataque_dur) * (int(sprites[golpe].get("impacto", 1)) - 1))
+		quadro = int((1.0 - a.ataque / a.ataque_dur) * (int(sprites[golpe]["impacto"]) - 1))
 	elif a.swing > 0.0 and sprites.has(golpe):
 		chave = golpe
-		quadro = int(sprites[golpe].get("impacto", 1)) - 1 + int((a.swing_dur - a.swing) * _fps(golpe))
+		quadro = int(sprites[golpe]["impacto"]) - 1 + int((a.swing_dur - a.swing) * float(sprites[golpe]["fps"]))
 		prender = true
 	else:
 		chave = pers + ("/andar_" if anda else "/parado_") + (id if id != "" else "sem")
 		quadro = int(a.passo / passada * 8.0) if anda else int(tempo * _fps(chave))
-	_sprite(chave, quadro, pos, a.ang, prender)
-	if a.tipo != "jog" and not na_sombra:
+	a._draw_chave = chave
+	a._draw_q = quadro
+	a._draw_prender = prender
+
+
+func _desenhar_ator_corpo(a: Ator) -> void:
+	if not a._draw_em_pe:
+		_sprite(a._draw_chave, a._draw_q, a.pos, a._draw_ang, a._draw_prender)
+		if a.derrotado:
+			draw_set_transform_matrix(Transform2D.IDENTITY)
+			draw_arc(a.pos, a.r + 6.0, 0, TAU, 24, Color("ffd23f"), 1.0)
+		return
+	var pers: String = SPRITE_DE[a.tipo]
+	var executando := a == jog and not execucao.is_empty()
+	if not executando and not (usar_astra and a == jog):
+		if a._draw_anda:
+			var passada := PASSADA * (1.5 if a.tipo == "gigante" else 1.0)
+			_sprite(pers + "/pernas", int(a.passo / passada * 16.0), a.pos, a.ang_pernas)
+		else:
+			_sprite(pers + "/pernas_parado", 0, a.pos, a.ang_pernas)
+	_sprite(a._draw_chave, a._draw_q, a.pos, a._draw_ang, a._draw_prender)
+	if a.tipo != "jog" and (a.carga > 0.0 or a.tonto > 0.0):
+		draw_set_transform_matrix(Transform2D.IDENTITY)
 		if a.carga > 0.0:
 			draw_arc(a.pos, a.r + 4.0, 0, TAU, 20, Color(1, 0.2, 0.2, 0.8), 1.0)
 		if a.tonto > 0.0:
