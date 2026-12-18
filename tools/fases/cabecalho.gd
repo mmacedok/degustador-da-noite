@@ -8,8 +8,10 @@ extends RefCounted
 ##                    ;  asfalto        =  calçada/laje   _  madeira   "  carpete roxo   +  heliponto
 ##                    -  faixa da rua
 ## Inimigos (minúscula parado, maiúscula patrulha):
-##                    p/P pistola   s/S doze   u/U MP5K   m/M taco ou cano   g/G gado   B chefe
+##                    p/P pistola   s/S doze   u/U MP5K   m/M taco ou cano   B Polvo
 ## Armas no chão:     1 MP5K  2 pistola  3 doze  4 taco  5 cano  6 katana  7 marreta
+## "gente": [tipo, variante, centro em ladrilhos, graus] de quem não é capanga (ver gente.gd).
+## "salas": nome e meio de cada sala, para o mapa do Tab.
 ## Andar com "tema" (ver cenario.gd) tem arte própria e uma lista "objetos"; os móveis sólidos dela
 ## bloqueiam os ladrilhos que cobrem.
 

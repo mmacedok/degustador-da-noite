@@ -7,6 +7,7 @@ extends SceneTree
 const DT := 1.0 / 60.0
 const RODADAS := 30
 var falhas := 0
+var completos := 0
 
 
 func _initialize() -> void:
@@ -25,6 +26,8 @@ func _initialize() -> void:
 		seed(semente)
 		for i in Mapas.ANDARES.size():
 			_testar_andar(jogo, i, semente)
+	# erro de script interrompe o andar sem contar falha: confere se todos chegaram ao fim
+	falhas = maxi(falhas, sementes.size() * Mapas.ANDARES.size() - completos)
 	print("RESULTADO: %d rodada(s), %s" % [sementes.size(), "OK" if falhas == 0 else "%d FALHA(S)" % falhas])
 	quit(1 if falhas > 0 else 0)
 
@@ -32,7 +35,7 @@ func _initialize() -> void:
 func _testar_andar(jogo, i: int, semente: int) -> void:
 	jogo.carregar_andar(i)
 	jogo.tela = "jogo"
-	var total: int = jogo.inimigos.size()
+	var total: int = jogo.vivos_restantes()
 	var onde := "semente %d andar %d" % [semente, i + 1]
 	# saída alcançável?
 	var de := Vector2i(int(jogo.jog.pos.x / 16), int(jogo.jog.pos.y / 16))
@@ -48,7 +51,9 @@ func _testar_andar(jogo, i: int, semente: int) -> void:
 		var alvo = null
 		var melhor := 1e9
 		for e in jogo.inimigos:
-			if e.morto:
+			if not (jogo.falta(e) or e.tipo == "braco") or e.morto:
+				continue
+			if e.tipo == "polvo" and not e.derrotado and not jogo.polvo.exposto(e):
 				continue
 			var d: float = e.pos.distance_to(jogo.jog.pos)
 			if d < melhor:
@@ -61,7 +66,7 @@ func _testar_andar(jogo, i: int, semente: int) -> void:
 			ent["mira"] = alvo.pos
 			var vendo: bool = jogo.visao(jogo.jog.pos, alvo.pos)
 			if alvo.caido > 0.0 or alvo.derrotado:
-				ent["executa"] = melhor < 16.0
+				ent["executa"] = melhor < (44.0 if alvo.derrotado else 16.0)
 			elif vendo and melhor < 200.0:
 				ent["atira"] = true
 				ent["atira_ap"] = int(t * 60) % 6 == 0
@@ -90,6 +95,7 @@ func _testar_andar(jogo, i: int, semente: int) -> void:
 				ent["mov"] = Vector2.from_angle(floorf(t * 2.0) * 2.4)
 		jogo.passo(DT, ent)
 		if jogo.andar != i or jogo.tela == "resultado":
+			completos += 1
 			print("%s: OK  %d inimigos, limpo e saiu em %.1fs, %d pts" % [onde, total, t, jogo.resumo[-1]["pontos"]])
 			return
 	print("%s: NÃO TERMINOU em %.0fs, restam %d de %d, limpo=%s, robô em %s com %s" % [onde, t,

@@ -18,6 +18,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 ARTE = RAIZ / "arte/cenario/discord"
 OBJETOS = dict(re.findall(r'^\t"([\w-]+)": \{([^{}]*)\}', (RAIZ / "scripts/cenario.gd").read_text(encoding="utf8"), re.M))
 SOLIDOS = {n for n, info in OBJETOS.items() if '"solido": true' in info}
+# peças que no jogo são gente: tipo, variante e para onde a arte olha
+GENTE = {**{f"2/jogador-{k + 1}": ("lol", k, -90) for k in range(4)}, "4/diretor": ("executivo", 0, 90), "4/suborno": ("executivo", 1, 90), "3/rian": ("rian", 0, 90)}
 ARMA = {"MP5K": "1", "PISTOLA": "2", "DOZE": "3", "TACO": "4", "CANO": "5", "KATANA": "6", "MARRETA": "7"}
 CORES = ["#3a3560", "#37405a", "#4a3a58", "#2f4858", "#54344a", "#40452f", "#4a4038", "#2c4a4a"]
 INIMIGO = {"p": "P", "s": "D", "u": "M", "m": "T"}
@@ -33,7 +35,7 @@ ANDARES = [
             ("ESPERA", "ARQUIVO", 8, 19), ("ARQUIVO", "ATENDIMENTO", 19, 12), ("SAGUÃO", "ATENDIMENTO", 31, 15), ("RECLAMAÇÕES", "T.I.", 42, 19),
             ("RECLAMAÇÕES", "BANHEIRO", 49, 19), ("T.I.", "BANHEIRO", 46, 14), ("T.I.", "ATENDIMENTO", 36, 9), ("ATENDIMENTO", "ESCADA", 27, 6)],
         vidros=[("SAGUÃO", "ATENDIMENTO", 25, 15, 4), ("RUA", "SAGUÃO", 23, 32, 3), ("RUA", "SAGUÃO", 32, 32, 3), ("SAGUÃO", "ESPERA", 16, 21, 2)],
-        npcs=[(x, y) for x, y in ((21, 22), (23, 22), (25, 22), (27, 22), (27, 24), (25, 24), (23, 24), (21, 24))], npc="Cliente: entra em pânico, cai e reclama", cor_npc="#4aa3ff",
+       
         inimigos=[("p", 34, 27, 0), ("m", 33, 20, 1), ("s", 12, 24, 0), ("m", 42, 29, 0), ("p", 48, 22, 1), ("m", 15, 16, 1), ("u", 41, 15, 0), ("p", 24, 12, 0), ("m", 30, 8, 1), ("m", 45, 36, 1)],
         armas=[("PISTOLA", 12, 35), ("TACO", 44, 30), ("DOZE", 8, 17), ("KATANA", 50, 17)], inicio=(8, 35), saida=(28, 2),
         rotas=[("pela esquerda", "#ff3b8d", ["RUA", "SAGUÃO", "ESPERA", "ARQUIVO", "ATENDIMENTO", "ESCADA"]), ("pelo meio", "#ffd23f", ["RUA", "SAGUÃO", "ATENDIMENTO", "ESCADA"]), ("pela direita", "#37e6ff", ["RUA", "RECLAMAÇÕES", "T.I.", "ATENDIMENTO", "ESCADA"])]),
@@ -47,7 +49,7 @@ ANDARES = [
             ("CANAL AFK", "CABINE", 10, 22), ("CANAL MÚSICA", "DEPÓSITO", 49, 22), ("CABINE", "ESCADA", 12, 11), ("DEPÓSITO", "CAPITÃO", 47, 11),
             ("ESCADA", "NARRAÇÃO", 21, 7), ("NARRAÇÃO", "CAPITÃO", 37, 6), ("SALÃO DO LOL", "CANAL AFK", 16, 23), ("SALÃO DO LOL", "DEPÓSITO", 42, 20)],
         vidros=[("SALÃO DO LOL", "CANAL MÚSICA", 42, 24, 2), ("SALÃO DO LOL", "CABINE", 16, 20, 2)],
-        npcs=[(22, 20), (26, 19), (32, 19), (36, 20), (21, 26), (25, 27), (33, 27), (36, 26)], npc="Jogador de fone", cor_npc="#ff8a1f",
+       
         inimigos=[("p", 26, 35, 1), ("m", 12, 28, 0), ("s", 12, 14, 0), ("u", 45, 8, 0), ("p", 29, 9, 1), ("p", 24, 6, 0), ("s", 17, 8, 0), ("m", 45, 15, 0), ("p", 51, 26, 0), ("m", 14, 35, 1)],
         armas=[("TACO", 45, 37), ("PISTOLA", 46, 29), ("MP5K", 46, 13), ("KATANA", 41, 8)], inicio=(49, 36), saida=(13, 8),
         rotas=[("pela esquerda", "#ff3b8d", ["ELEVADOR", "RECEPÇÃO", "CANAL AFK", "CABINE", "ESCADA"]), ("pelo salão", "#ffd23f", ["ELEVADOR", "CANAL MÚSICA", "DEPÓSITO", "SALÃO DO LOL", "CANAL AFK", "CABINE", "ESCADA"]), ("pela direita", "#37e6ff", ["ELEVADOR", "CANAL MÚSICA", "DEPÓSITO", "CAPITÃO", "NARRAÇÃO", "ESCADA"])]),
@@ -60,7 +62,7 @@ ANDARES = [
             ("PLANTÃO", "MODERAÇÃO", 26, 23), ("ALMOXARIFADO", "MODERAÇÃO", 33, 23), ("SERVIDORES", "MODERAÇÃO", 24, 18), ("MODERAÇÃO", "REFEITÓRIO", 36, 19),
             ("MODERAÇÃO", "SALA DO RIAN", 30, 12), ("SERVIDORES", "SALA DO RIAN", 24, 7), ("SALA DO RIAN", "BANIDOS", 36, 8), ("REFEITÓRIO", "BANIDOS", 41, 12), ("REFEITÓRIO", "BANIDOS", 49, 12)],
         vidros=[("MODERAÇÃO", "REFEITÓRIO", 36, 15, 3), ("ENTRADA", "PLANTÃO", 26, 37, 2)],
-        npcs=[], npc="", cor_npc="", inimigos=[("p", 25, 30, 1), ("m", 33, 34, 0), ("m", 12, 5, 1), ("p", 7, 20, 0), ("u", 22, 12, 1), ("p", 27, 15, 1), ("s", 27, 21, 0), ("m", 44, 18, 1), ("s", 50, 19, 0), ("p", 41, 9, 0), ("m", 50, 8, 1)],
+        inimigos=[("p", 25, 30, 1), ("m", 33, 34, 0), ("m", 12, 5, 1), ("p", 7, 20, 0), ("u", 22, 12, 1), ("p", 27, 15, 1), ("s", 27, 21, 0), ("m", 44, 18, 1), ("s", 50, 19, 0), ("p", 41, 9, 0), ("m", 50, 8, 1)],
         especiais=[("RIAN", 30, 6, "#b04dff")], armas=[("PISTOLA", 31, 41), ("DOZE", 6, 6), ("TACO", 34, 30), ("MARRETA", 38, 21)], inicio=(24, 41), saida=(53, 7),
         rotas=[("pelos servidores", "#ff3b8d", ["ENTRADA", "PLANTÃO", "SERVIDORES", "SALA DO RIAN", "BANIDOS"]), ("pelo meio", "#ffd23f", ["ENTRADA", "PLANTÃO", "MODERAÇÃO", "SALA DO RIAN", "BANIDOS"]), ("pelo refeitório", "#37e6ff", ["ENTRADA", "ALMOXARIFADO", "MODERAÇÃO", "REFEITÓRIO", "BANIDOS"])]),
     dict(nome="Andar 4: Nitro", tema="nitro", titulo="ANDAR 4  NITRO", fala="EU NÃO VOU PAGAR NADA", forma="um diamante, com a mesa de reunião no centro", tam=(60, 46),
@@ -72,7 +74,7 @@ ANDARES = [
         portas=[("HALL", "GALERIA", 29, 35), ("GALERIA", "REUNIÃO", 29, 29), ("GALERIA", "SEGURANÇA", 23, 31), ("GALERIA", "ADEGA", 35, 31), ("SEGURANÇA", "SECRETARIA", 13, 28),
             ("ADEGA", "COFRE", 45, 28), ("SECRETARIA", "REUNIÃO", 17, 21), ("COFRE", "REUNIÃO", 41, 21), ("SECRETARIA", "JURÍDICO", 14, 15), ("COFRE", "MARKETING", 44, 15), ("JURÍDICO", "DONO DO NITRO", 19, 10), ("MARKETING", "DONO DO NITRO", 39, 10)],
         vidros=[("REUNIÃO", "DONO DO NITRO", 29, 13, 5), ("GALERIA", "REUNIÃO", 33, 29, 2)],
-        npcs=[(25, 19), (29, 19), (33, 19), (25, 23), (29, 23), (33, 23), (9, 22), (47, 21), (29, 4)], npc="Executivo: joga dinheiro", cor_npc="#39d66b",
+       
         inimigos=[("p", 27, 32, 1), ("s", 13, 33, 0), ("m", 20, 30, 0), ("m", 42, 30, 1), ("p", 12, 19, 0), ("u", 49, 17, 0), ("p", 45, 26, 1), ("m", 16, 13, 0), ("p", 46, 12, 1), ("u", 23, 9, 0), ("s", 35, 9, 0)],
         armas=[("PISTOLA", 33, 40), ("TACO", 37, 33), ("MP5K", 53, 22), ("KATANA", 12, 12)], inicio=(29, 41), saida=(29, 8),
         rotas=[("pela esquerda", "#ff3b8d", ["HALL", "GALERIA", "SEGURANÇA", "SECRETARIA", "JURÍDICO", "DONO DO NITRO"]), ("pela reunião", "#ffd23f", ["HALL", "GALERIA", "REUNIÃO", "COFRE", "MARKETING", "DONO DO NITRO"]), ("pela direita", "#37e6ff", ["HALL", "GALERIA", "ADEGA", "COFRE", "MARKETING", "DONO DO NITRO"])]),
@@ -81,9 +83,9 @@ ANDARES = [
             "ARENA": [("o", 30, 22, 13, 10), ("l", 30, 22, 30, 8, 4), ("l", 30, 8, 33, 3, 4), ("l", 36, 16, 46, 9, 4), ("l", 46, 9, 53, 10, 4), ("l", 38, 22, 49, 20, 4), ("l", 49, 20, 57, 25, 4),
                 ("l", 36, 28, 46, 35, 4), ("l", 46, 35, 54, 34, 4), ("l", 24, 28, 14, 35, 4), ("l", 14, 35, 6, 34, 4), ("l", 22, 22, 11, 20, 4), ("l", 11, 20, 4, 25, 4), ("l", 24, 16, 14, 9, 4), ("l", 14, 9, 7, 10, 4), ("r", 28, 30, 32, 36)],
             "ANTESSALA": [("c", 22, 38, 38, 45, 3)]},
-        portas=[("ANTESSALA", "ARENA", 29, 37)], vidros=[], npcs=[], npc="", cor_npc="",
-        inimigos=[], especiais=[("POLVO", 30, 18, "#ff4d6d")], bracos=[(30, 11), (39, 14), (44, 21), (40, 31), (30, 33), (20, 31), (16, 21), (21, 14)],
-        armas=[("PISTOLA", 33, 43), ("DOZE", 53, 10), ("KATANA", 6, 10), ("MP5K", 54, 34), ("MARRETA", 6, 34)], inicio=(25, 43), saida=(33, 3), chefe=(30, 10), rotas=[]),
+        portas=[("ANTESSALA", "ARENA", 29, 37)], vidros=[],
+        inimigos=[("p", 12, 11, 0), ("m", 48, 11, 1), ("s", 9, 33, 0), ("u", 51, 34, 0), ("m", 12, 22, 1), ("p", 48, 22, 1)], especiais=[("POLVO", 30, 18, "#ff4d6d")], bracos=[(30, 11), (39, 14), (44, 21), (40, 31), (30, 33), (20, 31), (16, 21), (21, 14)],
+        armas=[("PISTOLA", 28, 42), ("DOZE", 53, 10), ("KATANA", 6, 10), ("MP5K", 54, 34), ("MARRETA", 6, 34)], inicio=(25, 43), saida=(33, 3), chefe=(30, 15), rotas=[]),
 ]
 
 
@@ -139,6 +141,12 @@ def montar(d):
                 d[chave].append(e)
                 if letra == "D": portal.update({(e[0] + e[2] * k, e[1] + e[3] * k): {a, b} for k in range(e[4])})
                 for k in range(e[4]): g[e[0] + e[2] * k, e[1] + e[3] * k] = letra
+    d["_gente"] = [("cliente", k % 4, x, y, -90) for k, (x, y) in enumerate(d.get("clientes", []))]
+    for o in d["pecas"]:
+        if o[0] in GENTE: d["_gente"].append((*GENTE[o[0]][:2], o[1], o[2], GENTE[o[0]][2] + (o[3] if len(o) > 3 else 0)))
+    d["pecas"] = [o for o in d["pecas"] if o[0] not in GENTE]
+    for t, _, x, y, _ in d["_gente"]:
+        if g.get((int(x), int(y))) != ".": erros.append(f"{t} em {x},{y} fora do piso")
     d["_solidos"] = []
     for o in d["pecas"]:
         nome, x, y, ang = (*o, 0)[:4]
@@ -213,7 +221,7 @@ def desenhar(d):
         cs = [p for p, q in dono.items() if q == n]; b = max(y for _, y in cs)
         linha = [x for x, y in cs if y == b]
         t((min(linha) + max(linha) + 1) / 2 * C, b * C + 12, n, 15, "#fff")
-    for x, y in d["npcs"]: a(f'<circle cx="{x*C+8}" cy="{y*C+8}" r="7.5" fill="{d["cor_npc"]}" stroke="#120b22" stroke-width="2"/>')
+    for t_, _, x, y, _ in d["_gente"]: a(f'<circle cx="{x*C}" cy="{y*C}" r="7.5" fill="#4aa3ff" stroke="#120b22" stroke-width="2"/>')
     for x, y in d.get("bracos", []): a(f'<circle cx="{x*C+8}" cy="{y*C+8}" r="15" fill="#b04dff" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>'); t(x * C + 8, y * C + 13, "B", 14, "#fff")
     for k, x, y, p in d["inimigos"]: a(f'<circle cx="{x*C+8}" cy="{y*C+8}" r="9.5" fill="#e0203f" stroke="{"#fff" if p else "#120b22"}" stroke-width="2.5"/>'); t(x * C + 8, y * C + 13, INIMIGO[k], 13, "#fff")
     for n, x, y, cor in d.get("especiais", []): a(f'<circle cx="{x*C+8}" cy="{y*C+8}" r="20" fill="{cor}" stroke="#fff" stroke-width="3"/>'); t(x * C + 8, y * C + 40, n, 17, "#fff")
@@ -221,7 +229,7 @@ def desenhar(d):
     x, y = d["inicio"]; a(f'<circle cx="{x*C+8}" cy="{y*C+8}" r="11" fill="#7bd12e" stroke="#120b22" stroke-width="3"/>'); t(x * C + 8, y * C - 8, "INÍCIO", 14, "#b8ff6a")
     x, y = d["saida"]; a(f'<rect x="{x*C-3}" y="{y*C-3}" width="22" height="22" fill="none" stroke="#ffd23f" stroke-width="4"/>'); t(x * C + 8, y * C + 34, "SAÍDA", 14, "#ffd23f")
     a("</svg>"); leg = []
-    if d["npc"]: leg.append((d["cor_npc"], d["npc"]))
+    if d["_gente"]: leg.append(("#4aa3ff", "Gente que não é capanga"))
     if d.get("bracos"): leg.append(("#b04dff", "Braço do Polvo (8)"))
     leg += [(c, f"Rota {n}: {len(r)} passos") for n, c, r in d["_r"]]
     itens = "".join(f'<span><i style="background:{c}"></i>{n}</span>' for c, n in leg)
@@ -247,6 +255,11 @@ def escrever_mapas():
         o += [f'\t\t\t"{l}",' for l in linhas(d)] + ["\t\t],", '\t\t"objetos": [']
         for nome, x, y, *ang in d["_lixo"] + d["pecas"]:
             o.append(f'\t\t\t["{nome}", Vector2({x}, {y})' + (f", {ang[0]}" if ang and ang[0] else "") + "],")
+        o += ["\t\t],", '\t\t"gente": [']
+        o += [f'\t\t\t["{t}", {v}, Vector2({x}, {y}), {a}],' for t, v, x, y, a in d["_gente"]] + ["\t\t],", '\t\t"salas": [']
+        for n in d["salas"]:
+            cs = [p for p, q in d["_dono"].items() if q == n]; mx, my = (sum(c) / len(cs) for c in zip(*cs))
+            x, y = min(cs, key=lambda p: math.dist(p, (mx, my))); o.append(f'\t\t\t["{n}", Vector2({x + .5}, {y + .5})],')
         o += ["\t\t],", "\t},"]
     (RAIZ / "scripts/mapas.gd").write_text("\n".join(o + ["]", ""]), encoding="utf8", newline="\n")
 

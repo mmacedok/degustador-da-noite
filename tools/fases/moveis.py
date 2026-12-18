@@ -2,23 +2,16 @@
 
 "piso" dá a letra do piso por sala ("*" é o resto); "lixo" espalha peças soltas em volta de um ponto.
 """
-import math
-
 PAPEL, LATA, COPO, CEL, LIXO = "1/papel-amassado", "2/lata", "1/copo", "1/celular", "1/lixeira"
 SENHA, PASTA, RISCO = "1/senha-pisada", "1/pasta-documentos", "1/risco-piso"
 MESA, CADEIRA, PLANTA, SOFA = "1/mesa-servico", "1/cadeira-espera", "1/planta", "1/sofa"
 FILA, BALCAO = "1/fila-fita", "1/balcao-modulo"
 
 
-def braco(x, y):
-    """Braço do Polvo em três segmentos, saindo de um corredor com a ponta para o centro da arena."""
-    a = math.atan2(22.5 - y, 30.5 - x)
-    return [(f"5/braco-{p}", round(x - math.cos(a) * r, 2), round(y - math.sin(a) * r, 2), round(math.degrees(a)) % 360)
-            for p, r in (("base", 3.4), ("meio", 1.75), ("ponta", 0))]
-
-
 MOVEIS = {
     "portaria": dict(
+        clientes=[(21.5, 22.2), (23.2, 22.2), (25, 22.2), (26.8, 22.2), (26.6, 24.1), (24.8, 24.1), (22.8, 24.1), (21.2, 26.3), (22.4, 28.3),
+            (33, 24.6), (35.6, 24.6), (7.5, 25), (10, 28.8), (44.5, 25), (47.5, 23.5)],
         piso={"*": ",", "SAGUÃO": ".", "BANHEIRO": ".", "ESCADA": "."},
         faixas=[(1, 33, 54, 34, "="), (1, 35, 54, 38, ";"), (1, 36, 54, 36, "-")],
         pecas=[
@@ -123,11 +116,22 @@ MOVEIS = {
     "cobertura": dict(
         piso={"*": ",", "ANTESSALA": ":"},
         pecas=[
-            ("5/heliponto", 30.5, 24), *[s for b in ((30.5, 11.5), (39.5, 14.5), (44.5, 21), (40, 30.5), (31.9, 32.2), (21, 30.5), (16.5, 21), (21.5, 14.5)) for s in braco(*b)], ("5/polvo-inteiro", 30.5, 18),
-            ("5/antena", 22, 18.5), ("5/antena", 39, 18.5), ("5/antena", 22, 26), ("5/antena", 39, 26), ("5/pulpito", 30.5, 21), ("5/senha-002", 34.5, 20), ("5/imposto", 26, 28.5), ("5/imposto", 36.5, 15.5), ("4/maleta", 7, 23.6, 30), ("4/maleta", 55, 24, 200),
-            (PLANTA, 25, 40), (PLANTA, 36, 40), (SOFA, 30.5, 44.6), (MESA, 34.5, 42.5),
+            # comício: palco ao norte, heliponto no meio, plateia vazia atrás das grades
+            ("5/heliponto-grande", 30.5, 23), ("5/palco", 30.5, 15.3), ("5/bandeirinhas", 26.5, 18), ("5/bandeirinhas", 34.5, 18),
+            *[("5/caixa-som", x, y) for x, y in ((22.8, 14.5), (22.8, 16.6), (38.2, 14.5), (38.2, 16.6))],
+            ("5/urna", 25.8, 16.6), ("5/urna", 35.2, 16.6), ("5/senha-002", 30.5, 19.2),
+            ("5/holofote", 21.5, 19.5, 45), ("5/holofote", 39.5, 19.5, 135), ("5/holofote", 21.5, 28.5, 315), ("5/holofote", 39.5, 28.5, 225),
+            *[("5/grade-comicio", x, 30.2) for x in (24.5, 26.5, 34.5, 36.5)], ("5/confete", 26, 28), ("5/confete", 35.5, 27.5), ("5/confete", 30.5, 32),
+            ("5/imposto", 23.5, 25.5), ("5/imposto", 37.5, 20.5),
+            # alas: cobertura para se esconder da tinta
+            ("5/caixa-dagua", 6, 25), ("5/caixa-dagua", 55, 25), ("5/antena", 10, 22), ("5/antena", 51, 22),
+            *[("5/exaustor", x, y) for x, y in ((17, 11), (44, 11), (15, 21.5), (46, 21.5), (14, 34), (47, 34), (9, 11), (52, 11))],
+            ("5/antena", 11, 34.3), ("5/antena", 50, 34.3), ("4/maleta", 7, 22.8, 30), ("4/maleta", 54.5, 22.8, 200), ("5/antena", 33.5, 5),
+            # antessala: camarim do candidato
+            ("5/painel-campanha", 30.5, 40.2), (PLANTA, 23.6, 43), (PLANTA, 37.4, 41), (SOFA, 30.5, 44.6), (MESA, 35, 43.4), ("4/maleta", 27, 44, 80),
         ],
-        lixo=[(30, 15, ["5/decretos"] * 4), (25, 27, ["5/decretos", "5/decretos", PAPEL]), (37, 25, ["5/decretos", PAPEL]), (30, 34, ["5/decretos", PAPEL]), (10, 11, [LATA, PAPEL]), (50, 10, [LATA, PAPEL]), (50, 34, [LATA, PAPEL]), (10, 34, [PAPEL, LATA]), (30, 42, [PAPEL, LATA, COPO])]),
+        lixo=[(30, 18, ["5/decretos"] * 4), (25, 27, ["5/decretos", "5/decretos", PAPEL]), (37, 25, ["5/decretos", "5/decretos", PAPEL]), (30, 34, ["5/decretos", PAPEL, "5/confete"]), (10, 10, [LATA, PAPEL, "4/nota"]),
+            (50, 10, [LATA, PAPEL, "4/nota"]), (50, 34, [LATA, PAPEL, "4/nota"]), (10, 34, [PAPEL, LATA, "4/nota"]), (28, 43, [PAPEL, LATA, COPO, "5/decretos"])]),
 }
 for andar in MOVEIS.values():
     andar["pecas"] += andar.pop("especiais_parados", [])

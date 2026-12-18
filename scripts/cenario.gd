@@ -16,7 +16,7 @@ const TEMAS := {
 	"voz": {"parede": "2", "vidro": "2/vidro", "pisos": {",": "2/indigo"}},
 	"moderacao": {"parede": "3", "vidro": "2/vidro", "pisos": {",": "3/carpete"}},
 	"nitro": {"parede": "4", "vidro": "2/vidro", "pisos": {".": "4/marmore", ",": "4/vinho"}},
-	"cobertura": {"parede": "5", "vidro": "2/vidro", "pisos": {",": "5/laje"}},
+	"cobertura": {"parede": "5", "vidro": "2/vidro", "pisos": {",": "5/laje"}, "fora": "5/cidade"},
 }
 ## Objetos dos temas: "altura" é o comprimento da sombra (sem ela, fica rente ao chão);
 ## "solido" bloqueia a passagem (balas passam por cima); "opaco" também para bala e visão.
@@ -46,13 +46,7 @@ const OBJETOS := {
 	"telao": {"altura": 4, "solido": true},
 	"mesa": {"altura": 4, "solido": true},
 	"mesa-dupla": {"altura": 4, "solido": true},
-	"jogador-1": {"altura": 3, "solido": true},
-	"jogador-2": {"altura": 3, "solido": true},
-	"jogador-3": {"altura": 3, "solido": true},
-	"jogador-4": {"altura": 3, "solido": true},
 	"rack": {"altura": 6, "solido": true, "opaco": true},
-	"diretor": {"altura": 3, "solido": true},
-	"suborno": {"altura": 3, "solido": true},
 	"antena": {"altura": 5, "solido": true},
 	"pulpito": {"altura": 4, "solido": true},
 	"cadeira": {"altura": 3},
@@ -81,13 +75,18 @@ const OBJETOS := {
 	"voz": {},
 	"mancha": {},
 	"fedor": {},
-	"heliponto": {},
 	"imposto": {},
-	"rian": {"altura": 4, "solido": true},
-	"polvo-inteiro": {"altura": 6, "solido": true},
-	"braco-base": {"altura": 3},
-	"braco-meio": {"altura": 3},
-	"braco-ponta": {"altura": 3},
+	"heliponto-grande": {},
+	"palco": {"altura": 3},
+	"painel-campanha": {"altura": 2},
+	"bandeirinhas": {"altura": 3},
+	"confete": {},
+	"holofote": {},
+	"urna": {"altura": 3},
+	"caixa-som": {"altura": 5, "solido": true},
+	"exaustor": {"altura": 4, "solido": true},
+	"caixa-dagua": {"altura": 6, "solido": true, "opaco": true},
+	"grade-comicio": {"altura": 2, "solido": true},
 }
 
 const COR_PISO := {

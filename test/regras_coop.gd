@@ -64,7 +64,7 @@ func _chefe_revive() -> void:
 	jogo.tela = "jogo"
 	var chefe = null
 	for ini in jogo.inimigos:
-		if ini.tipo == "gigante":
+		if ini.tipo == "polvo":
 			chefe = ini
 	_conferir(chefe != null, "último andar tem chefe")
 	if chefe == null:

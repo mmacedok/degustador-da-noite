@@ -5,9 +5,9 @@ extends RefCounted
 
 const Armas := preload("res://scripts/armas.gd")
 const MORTES := ["tiro", "escopeta", "corte", "pancada"]
-const TIPOS := ["jog", "capanga", "gado", "gigante"]
+const TIPOS := ["jog", "capanga", "polvo", "braco", "rian", "cliente", "lol", "executivo"]
 const EXECUCOES := ["soco", "arma", "tiro", "final"]
-const PASSO_ATOR := 30
+const PASSO_ATOR := 32
 const PASSO_ITEM := 6
 ## O convidado volta para a posição do anfitrião quando se afasta mais que isso dela.
 const CORRIGE := 32.0
@@ -110,7 +110,7 @@ func _atores(lista: Array) -> PackedFloat32Array:
 			float(a.arremessando), a.ataque, a.ataque_dur, a.caido, float(a.derrotado), float(a.morto),
 			float(a.vivo), a.t_chao, MORTES.find(a.morte), a.carga, a.tonto, ids_arma.find(a.arma.get("id", "")),
 			a.arma.get("mun", 0), TIPOS.find(a.tipo), a.r, EXECUCOES.find(ex.get("tipo", "")), ex.get("t", 0.0),
-			ex.get("fps", 0.0), ids_arma.find(ex.get("arma", "")), float(a.assado), a.hp]
+			ex.get("fps", 0.0), ids_arma.find(ex.get("arma", "")), float(a.assado), a.hp, a.modo, a.indice]
 		for x in v:
 			f[k] = x
 			k += 1
@@ -220,6 +220,8 @@ func _ler_atores(lista: Array, f: PackedFloat32Array) -> void:
 				"anim": jogo._pers(a) + "/execucao_" + (id if id != "" else "sem")}
 		a.assado = f[b + 28] > 0.5
 		a.hp = int(f[b + 29])
+		a.modo = f[b + 30]
+		a.indice = int(f[b + 31])
 
 
 func _ler_itens(f: PackedFloat32Array) -> void:
@@ -265,17 +267,40 @@ func _efeito(ev: Array) -> void:
 		"som":
 			jogo.som.tocar(ev[1], ev[2])
 		"poca":
-			jogo.manchas.poca(ev[1], ev[2])
+			jogo.manchas.poca(ev[1], ev[2], ev[3])
 		"borrao":
-			jogo.manchas.borrao(ev[1], ev[2])
+			jogo._pintar_borrao(ev[1], ev[2], ev[3])
 		"texto":
 			jogo._texto(ev[1], ev[2], ev[3], ev[4], ev[5])
 		"sangue":
-			jogo._sangue(ev[1], ev[2], ev[3])
+			jogo._sangue(ev[1], ev[2], ev[3], ev[4])
 		"faiscas":
 			jogo._faiscas(ev[1], ev[2])
 		"vidro":
 			jogo._quebrar_vidro(ev[1])
+		"porta":
+			jogo.arrombar(ev[1])
+		"telao":
+			jogo.gente.telao_quebrado = true
+		"colete":
+			jogo.gente.cair_colete(ev[1])
+		"gota":
+			jogo.polvo.nova_gota(ev[1], ev[2])
+		"taxa":
+			jogo.polvo.nova_taxa(ev[1])
+		"jato":
+			jogo.polvo.respingar_jato(ev[1], ev[2])
+		"cega":
+			if ev[1] == jogo.eu:
+				jogo.polvo.tinta = jogo.Polvo.TINTA_DURA
+		"fala":
+			jogo.polvo.falar(ev[1], ev[2])
+		"roupa":
+			jogo.polvo.rasgar_roupa(ev[1])
+		"pedaco":
+			jogo.polvo.soltar_pedaco(ev[1])
+		"estouro":
+			jogo.polvo.estourar(ev[1])
 		"tiro":
 			var a = _ator_de(ev[1])
 			if a == null:
@@ -337,6 +362,10 @@ func passo_convidado(dt: float, e: Dictionary) -> void:
 	for it in jogo.itens:
 		if it.rede_pos != null:
 			it.pos = it.pos.lerp(it.rede_pos, suave)
+	jogo.polvo.animar(dt)
+	jogo.polvo.animar_convidado(dt)
+	jogo.gente.animar(dt)
+	jogo.mapa.descobrir()
 	jogo._balas(dt, true)
 	jogo._particulas(dt)
 	jogo.envelhecer_textos(dt)

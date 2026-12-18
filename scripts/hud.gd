@@ -26,7 +26,7 @@ const LINHAS_TITULO := [
 	"WASD ANDAR    MOUSE MIRAR    CLIQUE ATACAR / ATIRAR",
 	"BOTÃO DIREITO PEGAR OU ARREMESSAR ARMA",
 	"ESPAÇO EXECUTAR QUEM ESTÁ NO CHÃO",
-	"SHIFT OLHAR LONGE    R RECOMEÇAR    ESC PAUSA    F11 JANELA",
+	"TAB OU M MAPA    SHIFT OLHAR LONGE    R RECOMEÇAR    ESC PAUSA",
 ]
 const DIRS_MIRA := [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]
 
@@ -199,6 +199,11 @@ func _resultado() -> void:
 func _partida() -> void:
 	var xf: Transform2D = jogo.get_viewport().get_canvas_transform()
 	var coop: bool = jogo.jogadores.size() > 1
+	if jogo.mapa.aberto:
+		jogo.mapa.desenhar(self)
+		_mira()
+		return
+	_tinta()
 	if coop:
 		_nomes_coop(xf)
 	_textos_do_mundo(xf)
@@ -206,6 +211,7 @@ func _partida() -> void:
 	if coop and jogo.resgate_t > 0.0 and jogo.tela == "jogo":
 		_resgate()
 	_arma()
+	_chefe()
 	if jogo.limpo:
 		if jogo.limpo_t < 2.2:
 			_faixa(58, 26, VERMELHO, 6)
@@ -258,10 +264,10 @@ func _placar() -> void:
 	if jogo.combo > 1:
 		var bate := exp(-(jogo.tempo - _pulo_combo) * 9.0)
 		var ang := 0.04 - sin(jogo.tempo * 2.3) * 0.03 + bate * 0.08
-		_txt(Vector2(466, 52), "%dx COMBO" % jogo.combo, 28, AMARELO, DIREITA, VERMELHO, ang, 1.0 + bate * 0.25)
+		_txt(Vector2(466, 59), "%dx COMBO" % jogo.combo, 28, AMARELO, DIREITA, VERMELHO, ang, 1.0 + bate * 0.25)
 		var cheio: float = 76.0 * jogo.combo_t / jogo.COMBO_JANELA
-		draw_rect(Rect2(389, 57, 80, 6), Color.BLACK)
-		draw_rect(Rect2(467 - cheio, 59, cheio, 2), AMARELO if cheio > 25.0 else VERMELHO)
+		draw_rect(Rect2(389, 65, 80, 6), Color.BLACK)
+		draw_rect(Rect2(467 - cheio, 67, cheio, 2), AMARELO if cheio > 25.0 else VERMELHO)
 	_txt(Vector2(9, 16), Mapas.ANDARES[jogo.andar]["nome"], 19, Color.WHITE, ESQUERDA, Color("5b2a9a"))
 	_txt(Vector2(9, 31), "RESTAM %d" % jogo.vivos_restantes(), 19, AMARELO)
 	if jogo.tempo - _troca_sprite < 2.0:
@@ -282,6 +288,41 @@ func _arma() -> void:
 	var x := 15.0 + _largura(mun, 42)
 	_txt(Vector2(x, 248), inf["nome"], 19, Color.WHITE)
 	_txt(Vector2(x, 261), "/ %d" % inf["mun"], 19, LILAS)
+
+
+## Vida do Polvo: barra no comício e no fim, um tentáculo por braço no meio.
+func _chefe() -> void:
+	var c = jogo.polvo.corpo()
+	if c == null or c.morto or int(c.modo) == jogo.Polvo.DISCURSO:
+		return
+	var meio := TAM.x / 2.0
+	_txt(Vector2(meio, 247), "POLVO, O CANDIDATO DO POVO", 19, Color.WHITE, CENTRO, Color("5b2a9a"))
+	if jogo.polvo.legenda_t > 0.0 and jogo.tela == "jogo":
+		_txt(Vector2(meio, 226), jogo.polvo.legenda, 23, AMARELO, CENTRO, VERMELHO)
+	if int(c.modo) == jogo.Polvo.BRACOS:
+		var tex: Texture2D = jogo.polvo.textura("5/coto")
+		var vivos: int = jogo.polvo.bracos().size()
+		for k in 8:
+			draw_texture_rect(tex, Rect2(meio - 92 + k * 23, 252, 21, 15), false, Color.WHITE if k < vivos else Color(0.1, 0.05, 0.15, 0.8))
+		return
+	var cheio: float = float(c.hp) / (jogo.Polvo.HP_NU if int(c.modo) == jogo.Polvo.NU else jogo.Polvo.HP_COMICIO)
+	draw_rect(Rect2(meio - 92, 255, 184, 8), Color.BLACK)
+	draw_rect(Rect2(meio - 90, 257, 180.0 * clampf(cheio, 0.0, 1.0), 4), MAGENTA)
+
+
+## Tinta do Polvo na tela: grossa no começo, depois escorre e some.
+func _tinta() -> void:
+	var t: float = jogo.polvo.tinta
+	if t <= 0.0:
+		return
+	var cantos := [Vector2(-30, -24), Vector2(236, -34), Vector2(24, 96), Vector2(256, 104)]
+	for k in 4:
+		var rala := t < 1.6 + k * 0.3
+		var tex: Texture2D = jogo.polvo.textura("5/tinta-%d%s" % [k + 1, "-rala" if rala else ""])
+		var chega := clampf((jogo.Polvo.TINTA_DURA - t) * 9.0 - k, 0.0, 1.0)
+		var lado: Vector2 = tex.get_size() * 1.15 * chega
+		var p: Vector2 = cantos[k] + Vector2(0, (jogo.Polvo.TINTA_DURA - t) * 5.0) + tex.get_size() * 0.575 - lado / 2.0
+		draw_texture_rect(tex, Rect2(p, lado), false, Color(1, 1, 1, clampf(t, 0.0, 1.0)))
 
 
 func _morte() -> void:
@@ -315,7 +356,7 @@ func _resgate() -> void:
 			caido = k + 1
 	var tem_chefe := false
 	for ini in jogo.inimigos:
-		if ini.tipo == "gigante":
+		if ini.tipo == "polvo":
 			tem_chefe = true
 	var falta: float = jogo.resgate_t
 	var bate := exp(-fmod(jogo.tempo, 1.0 if falta > 10.0 else 0.5) * 8.0)

@@ -6,6 +6,12 @@ const MEIO := Color(0.39, 0.0, 0.055, 0.96)
 const FUNDO := Color(0.26, 0.0, 0.05, 0.97)
 const BRILHO := Color(0.74, 0.17, 0.2)
 const CORES_RESPINGO := [BORDA, MEIO, MEIO, FUNDO]
+## Tinta do Polvo.
+const TINTA_BORDA := Color(0.42, 0.06, 0.55, 0.97)
+const TINTA_MEIO := Color(0.25, 0.02, 0.34, 0.97)
+const TINTA_FUNDO := Color(0.1, 0.0, 0.15, 0.98)
+const TINTA_BRILHO := Color(0.85, 0.45, 1.0)
+const CORES_TINTA := [TINTA_BORDA, TINTA_MEIO, TINTA_MEIO, TINTA_FUNDO]
 
 var img: Image
 var _w := 0
@@ -84,13 +90,13 @@ func borrao(p: Vector2, raio: float, borda := MEIO, miolo := FUNDO) -> void:
 
 
 ## Leque de gotas e riscos na direção do golpe.
-func respingo(p: Vector2, dir: Vector2, gotas: int, alcance: float) -> void:
+func respingo(p: Vector2, dir: Vector2, gotas: int, alcance: float, roxo := false) -> void:
 	var pintou := false
 	for i in gotas:
 		var longe := pow(randf(), 0.7)
 		var rumo := dir.rotated(randfn(0.0, 0.32))
 		var q := p + rumo * (4.0 + longe * alcance)
-		var cor: Color = CORES_RESPINGO.pick_random()
+		var cor: Color = (CORES_TINTA if roxo else CORES_RESPINGO).pick_random()
 		if longe < 0.65 and randf() < 0.3:
 			borrao(q, randf_range(1.5, 4.2) * (1.0 - longe * 0.7), cor, cor)
 		var n := randi_range(1, 3 + int((1.0 - longe) * 8.0))
@@ -117,7 +123,7 @@ func respingo(p: Vector2, dir: Vector2, gotas: int, alcance: float) -> void:
 
 
 ## Poça que se espalha aos poucos sob um corpo.
-func poca(p: Vector2, raio: float) -> void:
+func poca(p: Vector2, raio: float, roxo := false) -> void:
 	var fx := randf() * TAU
 	var fy := randf() * TAU
 	var n_aneis := int(raio) + 1
@@ -150,7 +156,7 @@ func poca(p: Vector2, raio: float) -> void:
 				var anel: Array = aneis[int(precisa)]
 				anel.append(px0 + xx)
 				anel.append(py)
-	pocas.append({"pos": p, "r": 2.0, "max": raio, "feito": 0, "aneis": aneis})
+	pocas.append({"pos": p, "r": 2.0, "max": raio, "feito": 0, "aneis": aneis, "roxo": roxo})
 
 
 func avancar(dt: float) -> void:
@@ -169,6 +175,8 @@ func avancar(dt: float) -> void:
 		var lim_fundo := raio * 0.6
 		while feito <= alvo_r:
 			var cor := FUNDO if feito < lim_fundo else BORDA
+			if pc["roxo"]:
+				cor = TINTA_FUNDO if feito < lim_fundo else TINTA_BORDA
 			var coords: Array = aneis[feito]
 			var sz := coords.size()
 			var j := 0
@@ -187,7 +195,7 @@ func avancar(dt: float) -> void:
 				var bx := floori(pos.x + cos(ang) * r_brilho)
 				var by := floori(pos.y + sin(ang) * r_brilho)
 				if bx >= 0 and by >= 0 and bx < _w and by < _h:
-					img.set_pixel(bx, by, BRILHO)
+					img.set_pixel(bx, by, TINTA_BRILHO if pc["roxo"] else BRILHO)
 					pintou = true
 		else:
 			pocas[escreve] = pc

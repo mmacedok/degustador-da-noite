@@ -1,0 +1,523 @@
+{
+ "civil-0": {
+  "pernas": {
+   "arquivo": "civil-0/pernas.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 16,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "pernas_parado": {
+   "arquivo": "civil-0/pernas_parado.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "parado_sem": {
+   "arquivo": "civil-0/parado_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "andar_sem": {
+   "arquivo": "civil-0/andar_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 8,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "soco": {
+   "arquivo": "civil-0/soco.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 7,
+   "fps": 30,
+   "ox": 16.0,
+   "oy": 16.0,
+   "impacto": 3
+  },
+  "morte_tiro": {
+   "arquivo": "civil-0/morte_tiro.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_escopeta": {
+   "arquivo": "civil-0/morte_escopeta.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_corte": {
+   "arquivo": "civil-0/morte_corte.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_pancada": {
+   "arquivo": "civil-0/morte_pancada.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "caido": {
+   "arquivo": "civil-0/caido.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  }
+ },
+ "civil-1": {
+  "pernas": {
+   "arquivo": "civil-1/pernas.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 16,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "pernas_parado": {
+   "arquivo": "civil-1/pernas_parado.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "parado_sem": {
+   "arquivo": "civil-1/parado_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "andar_sem": {
+   "arquivo": "civil-1/andar_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 8,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "soco": {
+   "arquivo": "civil-1/soco.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 7,
+   "fps": 30,
+   "ox": 16.0,
+   "oy": 16.0,
+   "impacto": 3
+  },
+  "morte_tiro": {
+   "arquivo": "civil-1/morte_tiro.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_escopeta": {
+   "arquivo": "civil-1/morte_escopeta.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_corte": {
+   "arquivo": "civil-1/morte_corte.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_pancada": {
+   "arquivo": "civil-1/morte_pancada.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "caido": {
+   "arquivo": "civil-1/caido.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  }
+ },
+ "civil-2": {
+  "pernas": {
+   "arquivo": "civil-2/pernas.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 16,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "pernas_parado": {
+   "arquivo": "civil-2/pernas_parado.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "parado_sem": {
+   "arquivo": "civil-2/parado_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "andar_sem": {
+   "arquivo": "civil-2/andar_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 8,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "soco": {
+   "arquivo": "civil-2/soco.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 7,
+   "fps": 30,
+   "ox": 16.0,
+   "oy": 16.0,
+   "impacto": 3
+  },
+  "morte_tiro": {
+   "arquivo": "civil-2/morte_tiro.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_escopeta": {
+   "arquivo": "civil-2/morte_escopeta.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_corte": {
+   "arquivo": "civil-2/morte_corte.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_pancada": {
+   "arquivo": "civil-2/morte_pancada.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "caido": {
+   "arquivo": "civil-2/caido.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  }
+ },
+ "civil-3": {
+  "pernas": {
+   "arquivo": "civil-3/pernas.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 16,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "pernas_parado": {
+   "arquivo": "civil-3/pernas_parado.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "parado_sem": {
+   "arquivo": "civil-3/parado_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "andar_sem": {
+   "arquivo": "civil-3/andar_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 8,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "soco": {
+   "arquivo": "civil-3/soco.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 7,
+   "fps": 30,
+   "ox": 16.0,
+   "oy": 16.0,
+   "impacto": 3
+  },
+  "morte_tiro": {
+   "arquivo": "civil-3/morte_tiro.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_escopeta": {
+   "arquivo": "civil-3/morte_escopeta.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_corte": {
+   "arquivo": "civil-3/morte_corte.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_pancada": {
+   "arquivo": "civil-3/morte_pancada.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "caido": {
+   "arquivo": "civil-3/caido.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  }
+ },
+ "executivo": {
+  "pernas": {
+   "arquivo": "executivo/pernas.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 16,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "pernas_parado": {
+   "arquivo": "executivo/pernas_parado.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "parado_sem": {
+   "arquivo": "executivo/parado_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "andar_sem": {
+   "arquivo": "executivo/andar_sem.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 8,
+   "fps": 10,
+   "ox": 16.0,
+   "oy": 16.0
+  },
+  "soco": {
+   "arquivo": "executivo/soco.png",
+   "w": 32,
+   "h": 32,
+   "quadros": 7,
+   "fps": 30,
+   "ox": 16.0,
+   "oy": 16.0,
+   "impacto": 3
+  },
+  "morte_tiro": {
+   "arquivo": "executivo/morte_tiro.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_escopeta": {
+   "arquivo": "executivo/morte_escopeta.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_corte": {
+   "arquivo": "executivo/morte_corte.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "morte_pancada": {
+   "arquivo": "executivo/morte_pancada.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  },
+  "caido": {
+   "arquivo": "executivo/caido.png",
+   "w": 64,
+   "h": 64,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 32.0,
+   "oy": 32.0
+  }
+ },
+ "rian": {
+  "pernas": {
+   "arquivo": "rian/pernas.png",
+   "w": 48,
+   "h": 48,
+   "quadros": 16,
+   "fps": 10,
+   "ox": 24.0,
+   "oy": 24.0
+  },
+  "pernas_parado": {
+   "arquivo": "rian/pernas_parado.png",
+   "w": 48,
+   "h": 48,
+   "quadros": 1,
+   "fps": 10,
+   "ox": 24.0,
+   "oy": 24.0
+  },
+  "morte_tiro": {
+   "arquivo": "rian/morte_tiro.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 48.0,
+   "oy": 48.0
+  },
+  "morte_escopeta": {
+   "arquivo": "rian/morte_escopeta.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 48.0,
+   "oy": 48.0
+  },
+  "morte_corte": {
+   "arquivo": "rian/morte_corte.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 5,
+   "fps": 12,
+   "ox": 48.0,
+   "oy": 48.0
+  },
+  "morte_pancada": {
+   "arquivo": "rian/morte_pancada.png",
+   "w": 96,
+   "h": 96,
+   "quadros": 4,
+   "fps": 12,
+   "ox": 48.0,
+   "oy": 48.0
+  }
+ }
+}

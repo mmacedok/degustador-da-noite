@@ -12,6 +12,9 @@ const Manchas := preload("res://scripts/manchas.gd")
 const Coop := preload("res://scripts/coop.gd")
 const Rede := preload("res://scripts/rede.gd")
 const MenuCoop := preload("res://scripts/menu_coop.gd")
+const Polvo := preload("res://scripts/polvo.gd")
+const Gente := preload("res://scripts/gente.gd")
+const Mapa := preload("res://scripts/mapa.gd")
 const SHADER_FUNDO := preload("res://shaders/fundo.gdshader")
 const SHADER_TELA := preload("res://shaders/tela.gdshader")
 
@@ -45,6 +48,8 @@ const PASSADA := 36.0
 ## Para onde cai a sombra de quem está em pé; corpos e armas no chão usam um terço.
 const SOMBRA := Vector2(2.5, 3.5)
 const ESCALA_ARMA_CHAO := 0.65
+## Não caem com soco nem com porta.
+const PESADOS := ["polvo", "braco", "rian"]
 
 
 class Ator:
@@ -52,7 +57,9 @@ class Ator:
 	var vel := Vector2.ZERO
 	var r := 5.5
 	var ang := 0.0
-	var tipo := "capanga"   # jog, capanga, gado, gigante
+	var tipo := "capanga"   # jog, capanga, polvo, braco, rian, cliente, lol, executivo
+	var modo := 0.0         # etapa do comportamento (ver polvo.gd e gente.gd)
+	var indice := 0         # qual braço, ou qual variante de roupa
 	var arma := {}
 	var estado := "parado"  # parado, patrulha, investigar, procura, alerta
 	var reacao := 0.0
@@ -197,6 +204,10 @@ var balas: Array = []
 var parts: Array = []
 var textos: Array = []
 var astar := AStarGrid2D.new()
+var polvo: RefCounted
+var gente: RefCounted
+var mapa: RefCounted
+var telao := Rect2()     # telão do andar 2, em unidades do mundo
 
 var congela := 0.0
 var lento := 0.0
@@ -205,6 +216,8 @@ var flash := 0.0
 
 var cam: Camera2D
 var olhar_cam := Vector2.ZERO
+var puxa_cam := Vector2.ZERO
+var fora: Sprite2D       # o que se vê além do prédio (cidade lá embaixo, na cobertura)
 var chao: Sprite2D
 var manchas: Manchas
 var sombras: Sprite2D
@@ -235,6 +248,11 @@ func _ready() -> void:
 	modo_teste = "--teste" in OS.get_cmdline_user_args()
 	_ajustar_mouse()
 	_tela_cheia_de(-1, SHADER_FUNDO)
+	fora = Sprite2D.new()
+	fora.z_index = -5
+	fora.region_enabled = true
+	fora.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	add_child(fora)
 	chao = Sprite2D.new()
 	manchas = Manchas.new()
 	sombras = Sprite2D.new()
@@ -268,7 +286,11 @@ func _ready() -> void:
 	menu_coop = MenuCoop.new()
 	menu_coop.jogo = self
 	camada.add_child(menu_coop)
-	_carregar_sprites()
+	polvo = Polvo.new(self)
+	gente = Gente.new(self)
+	mapa = Mapa.new(self)
+	_carregar_sprites(PASTA_SPRITES)
+	_carregar_sprites(PASTA_CIVIS)
 	carregar_andar(0)
 
 
@@ -291,7 +313,7 @@ func _tela_cheia_de(ordem: int, shader: Shader) -> ShaderMaterial:
 ## 1 pixel de arte = 1 unidade do mundo (piso de 16). A tela mostra 480x270 unidades,
 ## desenhadas na resolução da janela (em 1080p, 4 pixels de tela por pixel de arte).
 const PASTA_SPRITES := "res://arte/sprites/claude/"
-const SPRITE_DE := {"capanga": "capanga", "gado": "gado", "gigante": "gigante"}
+const PASTA_CIVIS := "res://arte/sprites/civis/"
 var sprites := {}  # "personagem/anim" -> {tex, w, h, quadros, fps, dest, impacto?, batidas?}
 var usar_astra := false  # F2 alterna o Degustador entre a versão do Claude e a do Astra
 var _astra_carregado := false
@@ -320,14 +342,13 @@ func _nome_astra(anim: String) -> String:
 	return "taco"
 
 
-func _carregar_sprites() -> void:
-	var base := ProjectSettings.globalize_path(PASTA_SPRITES)
+func _carregar_sprites(pasta: String) -> void:
+	var base := ProjectSettings.globalize_path(pasta)
 	var texto := FileAccess.get_file_as_string(base + "sprites.json")
 	if texto == "":
 		push_error("sprites.json não encontrado em " + base)
 		return
 	var dados: Dictionary = JSON.parse_string(texto)
-	_anims_degustador.clear()
 	for pers in dados:
 		for anim in dados[pers]:
 			var info: Dictionary = dados[pers][anim]
@@ -459,7 +480,7 @@ func _preparar_andar(i: int) -> Dictionary:
 				jog_pos = centro
 			elif c == "X":
 				saida_pos = centro
-			elif "pPsSuUmMgGB".contains(c):
+			elif "pPsSuUmMB".contains(c):
 				spawns.append([true, c, centro])
 			elif Armas.DO_MAPA.has(c):
 				spawns.append([false, Armas.DO_MAPA[c], centro])
@@ -485,6 +506,8 @@ func _preparar_andar(i: int) -> Dictionary:
 	var tema: String = def.get("tema", "")
 	var objetos: Array = []
 	var vidro_tex: Texture2D = null
+	var fora_tex: Texture2D = null
+	var telao_b := Rect2()
 	w = aw
 	h = ah
 	grade = grade_b
@@ -492,6 +515,11 @@ func _preparar_andar(i: int) -> Dictionary:
 		objetos = Cenario.objetos(def["objetos"])
 		vidro_tex = ImageTexture.create_from_image(Cenario.vidro(tema))
 		_bloquear_objetos(linhas, objetos)
+		if Cenario.TEMAS[tema].has("fora"):
+			fora_tex = ImageTexture.create_from_image(Cenario.arte("pisos", Cenario.TEMAS[tema]["fora"]))
+		for o in objetos:
+			if o["nome"] == "2/telao":
+				telao_b = Rect2(o["pos"], o["arte"].get_size())
 	var sol_b := PackedByteArray()
 	var opa_b := PackedByteArray()
 	sol_b.resize(aw * ah)
@@ -528,6 +556,9 @@ func _preparar_andar(i: int) -> Dictionary:
 		"spawns": spawns,
 		"astar": grid_astar,
 		"arte_vidro": vidro_tex,
+		"fora_tex": fora_tex,
+		"telao": telao_b,
+		"gente": def["gente"],
 		"chao_tex": ImageTexture.create_from_image(imagens["chao"]),
 		"sombras_tex": ImageTexture.create_from_image(imagens["sombras"]),
 		"paredes_tex": ImageTexture.create_from_image(imagens["paredes"]),
@@ -547,6 +578,8 @@ func carregar_andar(i: int) -> void:
 		_vidros_quebrados.clear()
 	var mesmo_andar := _andar_astar == i and _cache_andares.has(i)
 	var cache: Dictionary = _cache_andares[i] if _cache_andares.has(i) else _preparar_andar(i)
+	if andar != i:
+		polvo.marco = false
 	andar = i
 	w = cache["w"]
 	h = cache["h"]
@@ -563,6 +596,8 @@ func carregar_andar(i: int) -> void:
 		_andar_astar = i
 	_vidros = (cache["vidros"] as Array[Vector2i]).duplicate()
 	saida = cache["saida"]
+	telao = cache["telao"]
+	fora.texture = cache["fora_tex"]
 	inimigos.clear()
 	itens.clear()
 	portas.clear()
@@ -602,6 +637,11 @@ func carregar_andar(i: int) -> void:
 			it.arma = Armas.nova(sp[1])
 			it.giro = randf() * TAU
 			itens.append(it)
+	for g in cache["gente"]:
+		gente.criar(g)
+	polvo.preparar()
+	gente.preparar()
+	mapa.preparar(i)
 	for pd in cache["portas"]:
 		var p := Porta.new()
 		p.piv = pd[0]
@@ -611,6 +651,7 @@ func carregar_andar(i: int) -> void:
 		portas.append(p)
 	manchas.limpar(Vector2i(w, h) * int(T))
 	olhar_cam = Vector2.ZERO
+	puxa_cam = Vector2.ZERO
 	cam.position = jog.pos
 
 
@@ -648,7 +689,7 @@ func _piso_vizinho(linhas: Array, x: int, y: int) -> String:
 	return "."
 
 
-func _criar_inimigo(c: String, centro: Vector2) -> void:
+func _criar_inimigo(c: String, centro: Vector2) -> Ator:
 	var e := Ator.new()
 	e.pos = centro
 	e.ang = snappedf(randf_range(-PI, PI), PI / 2)
@@ -660,15 +701,13 @@ func _criar_inimigo(c: String, centro: Vector2) -> void:
 		"s": e.arma = Armas.nova("doze")
 		"u": e.arma = Armas.nova("mp5k")
 		"m": e.arma = Armas.nova(["taco", "cano"].pick_random())
-		"g":
-			e.tipo = "gado"
-			e.r = 5.0
 		"b":
-			e.tipo = "gigante"
-			e.r = 10.0
-			e.hp = 16
-			e.arma = Armas.nova("marreta")
+			e.tipo = "polvo"
+			e.r = 26.0
+			e.ang = PI / 2
+			e.hp = Polvo.HP_COMICIO
 	inimigos.append(e)
+	return e
 
 
 func novo_ator() -> Ator:
@@ -677,6 +716,18 @@ func novo_ator() -> Ator:
 
 func novo_item() -> Item:
 	return Item.new()
+
+
+func nova_particula() -> Part:
+	return Part.new()
+
+
+func soltar_item(id: String, p: Vector2) -> void:
+	var it := Item.new()
+	it.pos = _sair_das_paredes(p, 6.0)
+	it.arma = Armas.nova(id)
+	it.giro = randf() * TAU
+	itens.append(it)
 
 
 ## Ponto livre ao lado de "p" (onde nasce ou revive o segundo jogador).
@@ -709,11 +760,12 @@ func _jog_perto(p: Vector2) -> Ator:
 	return melhor
 
 
-## Sprites do jogador vêm do personagem escolhido; os dos inimigos, do tipo.
+## Sprites do jogador vêm do personagem escolhido; os dos outros, do tipo.
 func _pers(a: Ator) -> String:
-	if a.tipo == "jog":
-		return Personagens.LISTA[a.personagem]["sprite"]
-	return SPRITE_DE[a.tipo]
+	match a.tipo:
+		"jog": return Personagens.LISTA[a.personagem]["sprite"]
+		"cliente", "lol": return "civil-%d" % a.indice
+	return a.tipo
 
 
 func tile(x: int, y: int) -> String:
@@ -728,6 +780,12 @@ func tile_em(p: Vector2) -> String:
 
 func _eh_solido(x: int, y: int) -> bool:
 	return x < 0 or y < 0 or x >= w or y >= h or _solido_grid[y * w + x] == 1
+
+
+func opaco_em(p: Vector2) -> bool:
+	var x := floori(p.x / T)
+	var y := floori(p.y / T)
+	return x < 0 or y < 0 or x >= w or y >= h or _opaco_grid[y * w + x] == 1
 
 
 func _eh_solido_em(p: Vector2) -> bool:
@@ -746,6 +804,11 @@ func _process(dt: float) -> void:
 		usar_astra = not usar_astra
 		if usar_astra and not _astra_carregado:
 			_carregar_astra()
+	if ent["mapa"] and tela == "jogo" and not pausado:
+		mapa.aberto = not mapa.aberto
+	elif mapa.aberto and (ent["pausa"] or tela != "jogo"):
+		mapa.aberto = false
+		ent["pausa"] = false
 	if rede_papel == "convidado":
 		coop.passo_convidado(dt, ent)
 	else:
@@ -770,6 +833,8 @@ func _process(dt: float) -> void:
 				elif (ent["reinicia"] or coop.pediu_reinicio) and not (rede_papel != "" and pausado):
 					coop.pediu_reinicio = false
 					_reiniciar()
+				elif mapa.aberto and rede_papel == "":
+					pass  # sozinho, o jogo espera enquanto você olha o mapa
 				elif not pausado:
 					passo(dt, ent, outras)
 				elif rede_papel != "":
@@ -792,6 +857,8 @@ func nova_partida() -> void:
 	mortes_total = 0
 	combo_max = 0
 	resumo.clear()
+	polvo.marco = false
+	mapa.esquecer()
 	carregar_andar(0)
 	_comecar_intro()
 
@@ -833,6 +900,7 @@ func _ler_entrada() -> void:
 		"pausa": _tecla_ap.has(KEY_ESCAPE),
 		"confirma": _tecla_ap.has(KEY_ENTER),
 		"troca_sprite": _tecla_ap.has(KEY_F2),
+		"mapa": _tecla_ap.has(KEY_TAB) or _tecla_ap.has(KEY_M),
 		"coop": _tecla_ap.has(KEY_C),
 		"sair": _tecla_ap.has(KEY_Q),
 		"qualquer": _clique_esq or _clique_dir or not _tecla_ap.is_empty(),
@@ -901,12 +969,18 @@ func passo(dt: float, e: Dictionary, outras: Array = []) -> void:
 			combo = 0
 	for k in jogadores.size():
 		_jogador(jogadores[k], dt, e if k == 0 else (outras[k - 1] if k - 1 < outras.size() else {}))
-	for ini in inimigos:
-		if ini.tipo == "gigante":
-			_ia_gigante(ini, dt)
-		else:
-			_ia(ini, dt)
+	for k in inimigos.size():  # o Polvo chama reforço no meio da volta
+		var ini: Ator = inimigos[k]
+		match ini.tipo:
+			"capanga": _ia(ini, dt)
+			"polvo": polvo.passo(ini, dt)
+			"braco": pass
+			_: gente.passo(ini, dt)
 	_separar()
+	gente.conversar(dt)
+	polvo.animar(dt)
+	gente.animar(dt)
+	mapa.descobrir()
 	var lerp_p := minf(1.0, dt * 16.0)
 	for j: Ator in jogadores:
 		j.t_chao += dt
@@ -1036,12 +1110,12 @@ func _tentar_execucao(j: Ator) -> void:
 	for ini in inimigos:
 		if ini.morto:
 			continue
-		var indefeso: bool = (ini.caido > 0.0) or (ini.tipo == "gigante" and ini.derrotado)
-		if not indefeso or ini.pos.distance_to(j.pos) > 18.0 or _sendo_executado(ini):
+		var indefeso: bool = (ini.caido > 0.0 and not gente.intocavel(ini)) or ini.derrotado
+		if not indefeso or ini.pos.distance_to(j.pos) > (46.0 if ini.derrotado else 18.0) or _sendo_executado(ini):
 			continue
 		var tipo := "soco"
 		var id := ""
-		if ini.tipo == "gigante":
+		if ini.derrotado:
 			tipo = "final"
 		elif not j.arma.is_empty():
 			var inf := Armas.info(j.arma["id"])
@@ -1080,8 +1154,8 @@ func _execucao(j: Ator, dt: float) -> void:
 		return
 	j.execucao["t"] += dt
 	var t: float = j.execucao["t"]
-	j.pos = j.pos.lerp(ini.pos - Vector2.from_angle(j.ang) * 4.0, minf(1.0, dt * 20.0))
-	if ini.tipo != "gigante":
+	j.pos = j.pos.lerp(ini.pos - Vector2.from_angle(j.ang) * (30.0 if ini.derrotado else 4.0), minf(1.0, dt * 20.0))
+	if not ini.derrotado:
 		ini.caido = maxf(ini.caido, 0.5)
 	var batidas: Array = j.execucao["batidas"]
 	var feitas: int = j.execucao["feitas"]
@@ -1101,7 +1175,7 @@ func _execucao(j: Ator, dt: float) -> void:
 			_texto(ini.pos + Vector2(randf_range(-10, 10), -14), falas[feitas], Color("ffd23f"), 0.9, 23)
 		else:
 			_som("golpe" if tipo == "arma" else "soco")
-		_sangue(ini.pos, Vector2.from_angle(randf() * TAU), 10)
+		_sangue(ini.pos, Vector2.from_angle(randf() * TAU), 10, ini.tipo == "polvo")
 	if t >= j.execucao["dur"]:
 		var arma: String = j.execucao["arma"]
 		j.execucao = {}
@@ -1126,6 +1200,7 @@ func _atirar(a: Ator) -> void:
 	if rede_papel == "anfitriao":
 		eventos.append(["tiro", coop.ref_ator(a), boca, a.ang, a.arma["id"]])
 	disparo(a, a.arma["id"], boca, a.ang)
+	gente.barulho(a.pos)
 	_balancar(a, _pers(a) + "/tiro_" + a.arma["id"])
 
 
@@ -1172,19 +1247,20 @@ func _golpe(a: Ator, punho: bool) -> void:
 	_som("swing", -6.0)
 	var acertou := ""
 	for ini in inimigos:
-		if ini.morto or ini.derrotado:
+		if ini.morto or ini.derrotado or (gente.intocavel(ini) and ini.caido > 0.0):
 			continue
-		var d: Vector2 = ini.pos - a.pos
+		var onde: Vector2 = polvo.ponto_perto(ini, a.pos)
+		var d: Vector2 = onde - a.pos
 		if d.length() > alcance + ini.r:
 			continue
 		if absf(angle_difference(a.ang, d.angle())) > arco / 2.0 and d.length() > ini.r + 3.0:
 			continue
-		if not visao(a.pos, ini.pos):
+		if not visao(a.pos, onde):
 			continue
 		var dir := d.normalized()
-		if ini.tipo == "gigante":
-			acertou = "golpe"
-			_ferir_gigante(ini, 1 if punho else 3, dir)
+		if _acertar(ini, 1 if punho else 3, dir, "golpe", a.arma.get("id", ""), onde):
+			acertou = "soco" if punho else "golpe"
+			_som(acertou)
 		elif punho:
 			if ini.caido > 0.0:
 				continue
@@ -1199,6 +1275,9 @@ func _golpe(a: Ator, punho: bool) -> void:
 			_matar(ini, dir, "golpe", a.arma["id"])
 		if punho:
 			break
+	if telao.has_area() and not gente.telao_quebrado and telao.grow(alcance * 0.7).has_point(a.pos + Vector2.from_angle(a.ang) * 6.0):
+		gente.quebrar_telao()
+		acertou = "golpe"
 	if not punho:
 		for j: Ator in jogadores:
 			if j == a or not j.vivo:
@@ -1213,6 +1292,23 @@ func _golpe(a: Ator, punho: bool) -> void:
 		var pesado: bool = not punho and a.arma["id"] == "marreta"
 		congela = maxf(congela, HITSTOP[acertou])
 		tremor = maxf(tremor, 6.0 if pesado else (2.0 if punho else 3.0))
+
+
+## Quem não morre num golpe só tem regra própria; false = morre como qualquer capanga.
+func _acertar(ini: Ator, dano: int, dir: Vector2, causa: String, arma: String, onde: Vector2, letal := false) -> bool:
+	match ini.tipo:
+		"polvo", "braco":
+			polvo.ferir(ini, dano, dir, onde, letal)
+		"rian":
+			if arma == "" and causa == "golpe":
+				_texto(ini.pos + Vector2(0, -26), "NEM SENTIU", Color.WHITE, 0.6, 19)
+			else:
+				gente.ferir_rian(ini, dir, causa, arma)
+		"cliente", "executivo":
+			gente.cair(ini, dir)
+		_:
+			return false
+	return true
 
 
 ## Qual corpo fica no chão: depende da arma que matou (bala de doze, outra bala, lâmina ou pancada).
@@ -1236,7 +1332,7 @@ func _matar(ini: Ator, dir: Vector2, causa: String, arma: String) -> void:
 	ini.vel = dir * (140.0 if causa == "bala" else 90.0)
 	ini.ang = dir.angle()
 	_soltar_arma(ini, dir)
-	_sangue(ini.pos, dir, 22 if causa != "bala" else 16)
+	_sangue(ini.pos, dir, 22 if causa != "bala" else 16, ini.tipo == "polvo")
 	_som("splat", -2.0)
 	var base := 300
 	var rot := ""
@@ -1253,16 +1349,22 @@ func _matar(ini: Ator, dir: Vector2, causa: String, arma: String) -> void:
 			base = 500
 			congela = maxf(congela, HITSTOP["arremesso"])
 			tremor = maxf(tremor, 2.5)
-	if ini.tipo == "gigante":
-		base = 3000
-		rot = "GIGANTE"
+	if ini.tipo == "polvo":
+		base = 5000
+		rot = "POLVO"
+		polvo.morreu(ini)
+	elif ini.tipo == "rian":
+		base = 1500
+		rot = "RIAN BANIDO"
 	_pontuar(base, ini.pos, true, rot)
 	_texto(ini.pos + Vector2(0, -15), ["POW!", "BLAM!", "TUM!", "CRACK!", "SPLAT!"].pick_random(), Color("ff5a3c"), 0.5, 28)
 
 
 func _derrubar(ini: Ator, dir: Vector2, forca: float) -> void:
-	if ini.morto or ini.tipo == "gigante":
+	if ini.morto or ini.tipo in PESADOS:
 		return
+	if ini.tipo == "lol":
+		ini.modo = 1.0
 	ini.caido = 2.6
 	ini.t_chao = 0.0
 	ini.vel = dir * forca
@@ -1273,7 +1375,7 @@ func _derrubar(ini: Ator, dir: Vector2, forca: float) -> void:
 
 
 func _soltar_arma(ini: Ator, dir: Vector2) -> void:
-	if ini.arma.is_empty() or ini.tipo == "gigante":
+	if ini.arma.is_empty():
 		return
 	var it := Item.new()
 	it.pos = ini.pos
@@ -1286,27 +1388,6 @@ func _soltar_arma(ini: Ator, dir: Vector2) -> void:
 	it.giro = randf() * TAU
 	itens.append(it)
 	ini.arma = {}
-
-
-func _ferir_gigante(g: Ator, dano: int, dir: Vector2) -> void:
-	if g.derrotado or g.morto:
-		return
-	if g.tonto > 0.0:
-		dano *= 2
-	g.hp -= dano
-	_sangue(g.pos, dir, 6)
-	tremor = maxf(tremor, 1.5)
-	g.estado = "alerta"
-	g.ultimo = _jog_perto(g.pos).pos
-	if g.hp <= 0:
-		g.derrotado = true
-		g.t_chao = 0.0
-		g.investida = 0.0
-		g.carga = 0.0
-		g.ataque = 0.0
-		g.tonto = 0.0
-		_texto(g.pos + Vector2(0, -18), "TÁ TONTO! [ESPAÇO]", Color("ffd23f"), 3.0, 23)
-		_som("slam")
 
 
 func _matar_jogador(j: Ator, dir: Vector2, causa: String, arma: String) -> void:
@@ -1347,7 +1428,7 @@ func _pontuar(base: int, onde: Vector2, abate: bool, rotulo := "") -> void:
 func _ruido(onde: Vector2, raio: float) -> void:
 	var r2 := raio * raio
 	for ini: Ator in inimigos:
-		if ini.morto or ini.caido > 0.0 or ini.estado == "alerta":
+		if ini.tipo != "capanga" or ini.morto or ini.caido > 0.0 or ini.estado == "alerta":
 			continue
 		if ini.pos.distance_squared_to(onde) < r2:
 			ini.estado = "investigar"
@@ -1409,7 +1490,7 @@ func _ia(ini: Ator, dt: float) -> void:
 	if ve:
 		ini.alvo = visto
 		if ini.estado != "alerta":
-			ini.reacao = randf_range(0.2, 0.28) if ini.tipo == "gado" else randf_range(0.45, 0.65)
+			ini.reacao = randf_range(0.2, 0.28) if ini.tipo == "lol" else randf_range(0.45, 0.65)
 			_texto(ini.pos + Vector2(0, -12), "!", Color("ff3c3c"), 0.5, 23)
 			_som("alerta", -10.0)
 		elif ini.perdeu > 0.5:
@@ -1486,8 +1567,8 @@ func _combate(ini: Ator, ve: bool, dt: float) -> void:
 			ini.procura_t = 2.0
 		return
 	var vel := 108.0
-	if ini.tipo == "gado":
-		vel = 140.0
+	if ini.tipo == "lol":
+		vel = 122.0
 	elif ini.arma.is_empty():
 		vel = 100.0
 	var alcance := ini.r + presa.r + 10.0
@@ -1497,7 +1578,7 @@ func _combate(ini: Ator, ve: bool, dt: float) -> void:
 		_virar(ini, d.angle(), 6.0, dt)
 		if ini.ataque <= 0.0:
 			var id: String = ini.arma.get("id", "")
-			_balancar(ini, SPRITE_DE[ini.tipo] + ("/golpe_" + id if id != "" else "/soco"))
+			_balancar(ini, _pers(ini) + ("/golpe_" + id if id != "" else "/soco"))
 			ini.cd = 0.5
 			_som("swing", -6.0)
 			if dist < alcance + 4.0 and absf(angle_difference(ini.ang, d.angle())) < 1.3 and visao(ini.pos, presa.pos):
@@ -1505,88 +1586,13 @@ func _combate(ini: Ator, ve: bool, dt: float) -> void:
 				_matar_jogador(presa, d.normalized(), "golpe", id)
 		return
 	if ve and dist < alcance and ini.cd <= 0.0:
-		ini.ataque = 0.12 if ini.tipo == "gado" else 0.17
+		ini.ataque = 0.2 if ini.tipo == "lol" else 0.17
 		ini.ataque_dur = ini.ataque
 		return
 	var alvo := presa.pos if ve else ini.ultimo
 	if _andar_ate(ini, alvo, vel, dt) and not ve and ini.perdeu > 1.5:
 		ini.estado = "procura"
 		ini.procura_t = 2.0
-
-
-func _ia_gigante(g: Ator, dt: float) -> void:
-	g.swing = maxf(0.0, g.swing - dt)
-	if g.morto:
-		_deslizar_corpo(g, dt)
-		return
-	if g.derrotado:
-		g.vel = Vector2.ZERO
-		return
-	g.cd -= dt
-	g.cd_inv -= dt
-	var visto := _quem_ve(g)
-	var ve := visto != null
-	if ve:
-		g.alvo = visto
-	var presa := _alvo_de(g)
-	var d := presa.pos - g.pos
-	var dist := d.length()
-	if ve:
-		if g.estado != "alerta":
-			_texto(g.pos + Vector2(0, -20), "HMPH...", Color("c9a0ff"), 1.2, 23)
-		g.estado = "alerta"
-		g.ultimo = visto.pos
-	if g.estado != "alerta":
-		return
-	if g.tonto > 0.0:
-		g.tonto -= dt
-		return
-	if g.investida > 0.0:
-		g.investida -= dt
-		var ant := g.pos
-		g.pos = _mover(g.pos, g.dir_inv * 300.0 * dt, g.r)
-		if g.pos.distance_to(ant) < 300.0 * dt * 0.5:
-			g.investida = 0.0
-			g.tonto = 1.8
-			tremor = 7.0
-			_som("slam")
-			_texto(g.pos + Vector2(0, -18), "TONK!", Color("ffd23f"), 1.0, 33)
-		for j: Ator in jogadores:
-			if j.pos.distance_to(g.pos) < g.r + j.r + 2.0:
-				_matar_jogador(j, g.dir_inv, "golpe", "")
-		return
-	if g.carga > 0.0:
-		g.carga -= dt
-		_virar(g, d.angle(), 3.0, dt)
-		if g.carga <= 0.0:
-			g.investida = 0.9
-			g.dir_inv = Vector2.from_angle(g.ang)
-		return
-	if g.ataque > 0.0:
-		g.ataque -= dt
-		if g.ataque <= 0.0:
-			_balancar(g, "gigante/golpe_marreta")
-			g.cd = 1.0
-			tremor = 5.0
-			_som("slam", -2.0)
-			for j: Ator in jogadores:
-				var dj := j.pos - g.pos
-				if dj.length() < 42.0 and absf(angle_difference(g.ang, dj.angle())) < 1.4:
-					_matar_jogador(j, dj.normalized(), "golpe", "marreta")
-		return
-	_virar(g, d.angle(), 4.0, dt)
-	if dist < 36.0 and g.cd <= 0.0:
-		g.ataque = 0.5
-		g.ataque_dur = 0.5
-	elif ve and dist < 220.0 and dist > 60.0 and g.cd_inv <= 0.0:
-		g.carga = 0.7
-		g.cd_inv = 3.2
-		_texto(g.pos + Vector2(0, -20), "HMPH!", Color("c9a0ff"), 0.7, 23)
-	else:
-		_andar_ate(g, g.ultimo, 62.0, dt)
-		var ant := g.pos
-		g.pos = _mover(g.pos, g.vel * dt, g.r)
-		g.passo += (g.pos - ant).length()
 
 
 func _deslizar_corpo(ini: Ator, dt: float) -> void:
@@ -1686,7 +1692,7 @@ func _item_perto(onde: Vector2, raio: float):
 func _separar() -> void:
 	_vivos_sep.clear()
 	for ini: Ator in inimigos:
-		if not ini.morto and ini.caido <= 0.0:
+		if not ini.morto and ini.caido <= 0.0 and not (ini.tipo in ["polvo", "braco"]):
 			_vivos_sep.append(ini)
 	var nv := _vivos_sep.size()
 	for i in nv:
@@ -1807,11 +1813,14 @@ func _portas(dt: float) -> void:
 		if absf(pt.w) * pt.tam > 80.0:  # velocidade da ponta da folha
 			var fim := pt.fim
 			for ini: Ator in inimigos:
-				if ini.morto or ini.caido > 0.0 or ini.tipo == "gigante":
+				if ini.morto or ini.caido > 0.0 or ini.tipo in PESADOS:
 					continue
 				var q := Geometry2D.get_closest_point_to_segment(ini.pos, pt.piv, fim)
 				var lim_i := ini.r + 2.0
 				if ini.pos.distance_squared_to(q) < lim_i * lim_i:
+					if gente.intocavel(ini):
+						gente.cair(ini, (fim - ant_fim).normalized())
+						continue
 					_derrubar(ini, (fim - ant_fim).normalized(), 200.0)
 					_som("porta")
 					_som("soco")
@@ -1835,6 +1844,8 @@ func _itens(dt: float) -> void:
 			continue
 		var ant: Vector2 = it.pos
 		it.pos += it.vel * dt
+		if it.voando and not gente.telao_quebrado and telao.has_point(it.pos):
+			gente.quebrar_telao()
 		if _eh_solido_em(it.pos):
 			it.pos = ant
 			if _eh_solido_em(Vector2(ant.x + it.vel.x * dt, ant.y)):
@@ -1852,13 +1863,14 @@ func _itens(dt: float) -> void:
 				it.voando = false
 			else:
 				for ini: Ator in inimigos:
-					if ini.morto or ini == it.dono:
+					if ini.morto or ini == it.dono or (gente.intocavel(ini) and ini.caido > 0.0):
 						continue
 					var lim := ini.r + 3.0
-					if ini.pos.distance_squared_to(it.pos) < lim * lim:
+					var onde: Vector2 = polvo.ponto_perto(ini, it.pos)
+					if onde.distance_squared_to(it.pos) < lim * lim:
 						var dir: Vector2 = it.vel.normalized()
-						if ini.tipo == "gigante":
-							_ferir_gigante(ini, 2, dir)
+						if _acertar(ini, 2, dir, "arremesso", it.arma["id"], onde):
+							_som("soco")
 						elif Armas.info(it.arma["id"]).get("corta", false):
 							_matar(ini, dir, "arremesso", it.arma["id"])
 						elif ini.caido <= 0.0:
@@ -1928,20 +1940,20 @@ func _balas(dt: float, cosmetico := false) -> void:
 				b.morta = true
 				break
 			if b.dono == "j":
+				if not cosmetico and not gente.telao_quebrado and telao.has_point(b.pos):
+					gente.quebrar_telao()
+					b.morta = true
+					break
 				var acertou := false
 				for ini: Ator in inimigos:
-					if ini.morto or (ini.derrotado and not b.letal):
+					if ini.morto or (ini.derrotado and not b.letal) or (gente.intocavel(ini) and ini.caido > 0.0):
 						continue
 					var lim := ini.r + 1.0
-					if ini.pos.distance_squared_to(b.pos) < lim * lim:
-						if cosmetico:
-							pass
-						elif ini.tipo != "gigante":
-							_matar(ini, b.vel.normalized(), "bala", b.arma)
-						elif b.letal:
-							_abater_chefe(ini, b)
-						else:
-							_ferir_gigante(ini, 1, b.vel.normalized())
+					var onde: Vector2 = polvo.ponto_perto(ini, b.pos)
+					if onde.distance_squared_to(b.pos) < lim * lim:
+						var rumo := b.vel.normalized()
+						if not cosmetico and not _acertar(ini, 1, rumo, "bala", b.arma, b.pos, b.letal):
+							_matar(ini, rumo, "bala", b.arma)
 						acertou = true
 						break
 				if acertou:
@@ -1954,15 +1966,6 @@ func _balas(dt: float, cosmetico := false) -> void:
 			w_b += 1
 	if w_b < balas.size():
 		balas.resize(w_b)
-
-
-func _abater_chefe(chefe: Ator, b: Bala) -> void:
-	_matar(chefe, b.vel.normalized(), "bala", b.arma)
-	congela = HITSTOP["batida_final"]
-	tremor = 7.0
-	_som("slam")
-	_texto(chefe.pos + Vector2(0, -22), "UMA BALA SÓ!", Color("ffd23f"), 1.6, 42)
-	_faiscas(chefe.pos, 24)
 
 
 func _quebrar_vidro(p: Vector2) -> void:
@@ -1990,19 +1993,20 @@ func _quebrar_vidro(p: Vector2) -> void:
 		parts.append(pa)
 
 
-func _sangue(p: Vector2, dir: Vector2, n: int) -> void:
-	_fx(["sangue", p, dir, n])
+## roxo: tinta do Polvo em vez de sangue.
+func _sangue(p: Vector2, dir: Vector2, n: int, roxo := false) -> void:
+	_fx(["sangue", p, dir, n, roxo])
 	for i in n:
 		var pa := Part.new()
 		pa.pos = p
 		pa.vel = dir.rotated(randf_range(-0.7, 0.7)) * randf_range(30, 200)
-		pa.cor = Color(randf_range(0.45, 0.7), 0.02, 0.05)
+		pa.cor = Color(randf_range(0.25, 0.6), 0.04, 0.7) if roxo else Color(randf_range(0.45, 0.7), 0.02, 0.05)
 		pa.vida = randf_range(0.15, 0.45)
 		pa.tam = randf_range(1.0, 2.0)
 		pa.gruda = true
 		parts.append(pa)
-	manchas.borrao(p, randf_range(4.0, 6.0))
-	manchas.respingo(p, dir, n * 2, 52.0)
+	_pintar_borrao(p, randf_range(4.0, 6.0), roxo)
+	manchas.respingo(p, dir, n * 2, 52.0, roxo)
 
 
 func _faiscas(p: Vector2, n: int) -> void:
@@ -2050,14 +2054,39 @@ func _som(nome: String, vol := 0.0) -> void:
 	_fx(["som", nome, vol])
 
 
-func _poca(p: Vector2, raio: float) -> void:
-	manchas.poca(p, raio)
-	_fx(["poca", p, raio])
+func _poca(p: Vector2, raio: float, roxo := false) -> void:
+	manchas.poca(p, raio, roxo)
+	_fx(["poca", p, raio, roxo])
 
 
-func _borrao(p: Vector2, raio: float) -> void:
-	manchas.borrao(p, raio)
-	_fx(["borrao", p, raio])
+func _borrao(p: Vector2, raio: float, roxo := false) -> void:
+	_pintar_borrao(p, raio, roxo)
+	_fx(["borrao", p, raio, roxo])
+
+
+func _pintar_borrao(p: Vector2, raio: float, roxo: bool) -> void:
+	if roxo:
+		manchas.borrao(p, raio, Manchas.TINTA_MEIO, Manchas.TINTA_FUNDO)
+	else:
+		manchas.borrao(p, raio)
+
+
+## RIAN passa por cima da porta: a folha vira lasca.
+func arrombar(k: int) -> void:
+	var pt: Porta = portas[k]
+	for i in 26:
+		var pa := Part.new()
+		pa.pos = pt.piv.lerp(pt.fim, randf())
+		pa.vel = Vector2.from_angle(randf() * TAU) * randf_range(60, 320)
+		pa.cor = Color(["b5622a", "7a3a1a", "f0a458"].pick_random())
+		pa.vida = randf_range(0.3, 0.7)
+		pa.tam = randf_range(1.5, 3.0)
+		pa.gruda = true
+		parts.append(pa)
+	portas.remove_at(k)
+	tremor = maxf(tremor, 5.0)
+	_som("slam")
+	_fx(["porta", k])
 
 
 func _texto(p: Vector2, txt: String, cor: Color, vida: float, tam: int) -> void:
@@ -2115,7 +2144,7 @@ func _regras_coop(dt: float) -> void:
 
 func _chefe_morto() -> bool:
 	for ini: Ator in inimigos:
-		if ini.tipo == "gigante":
+		if ini.tipo == "polvo":
 			return ini.morto
 	return false
 
@@ -2161,10 +2190,15 @@ func sair_do_coop() -> void:
 
 # ---------------------------------------------------------------- andar
 
+## Ainda precisa cair para o andar ficar limpo? (os braços contam junto com o Polvo)
+func falta(ini: Ator) -> bool:
+	return not ini.morto and ini.tipo != "braco" and gente.conta(ini)
+
+
 func vivos_restantes() -> int:
 	var n := 0
 	for ini in inimigos:
-		if not ini.morto:
+		if falta(ini):
 			n += 1
 	return n
 
@@ -2192,13 +2226,13 @@ func _concluir_andar() -> void:
 
 func nota() -> String:
 	var p := pontos_total
-	if p >= 60000:
+	if p >= 90000:
 		return "S"
-	if p >= 45000:
+	if p >= 70000:
 		return "A"
-	if p >= 32000:
+	if p >= 50000:
 		return "B"
-	if p >= 20000:
+	if p >= 30000:
 		return "C"
 	return "D"
 
@@ -2253,7 +2287,17 @@ func _atualizar_camera(dt: float) -> void:
 	var fator := 0.42 if olhar else 0.12
 	var desvio := ((mira - foco.pos) * fator).limit_length(160.0 if olhar else 56.0)
 	olhar_cam = olhar_cam.lerp(desvio, 1.0 - exp(-dt * 18.0))
-	cam.position = foco.pos + olhar_cam
+	# na luta, a câmera cede um pouco para o chefe caber na tela
+	var chefe: Ator = polvo.corpo()
+	var puxa := Vector2.ZERO
+	if chefe != null and not chefe.morto and chefe.modo > 0.0:
+		puxa = ((chefe.pos - foco.pos) * 0.55).limit_length(95.0)
+	puxa_cam = puxa_cam.lerp(puxa, 1.0 - exp(-dt * 3.0))
+	cam.position = foco.pos + olhar_cam + puxa_cam
+	if fora.texture != null:
+		# a cidade fica longe: anda menos que o prédio
+		fora.position = cam.position
+		fora.region_rect = Rect2((cam.position * 0.35).round() - Vector2(320, 200), Vector2(640, 400))
 	var lateral := foco.vel.x / VEL_JOG
 	cam.rotation = lerpf(cam.rotation, sin(tempo * 0.55) * 0.025 + lateral * 0.012, 1.0 - exp(-dt * 3.0))
 	cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * tremor
@@ -2287,9 +2331,13 @@ func _draw() -> void:
 			var lado := 8.0 + pulso * 3.0 + k * 4.0
 			draw_set_transform(saida, tempo * (1.5 - k * 2.6))
 			draw_rect(Rect2(-lado, -lado, lado * 2.0, lado * 2.0), Color(1.0, 0.82, 0.25, 0.75 - k * 0.35), false, 1.5)
+	gente.desenhar_chao()
+	polvo.desenhar()
 	_deitados.clear()
 	_em_pe.clear()
 	for ini: Ator in inimigos:
+		if ini.tipo in ["polvo", "braco"]:
+			continue
 		if absf(ini.pos.x - cx) > MARGEM_X or absf(ini.pos.y - cy) > MARGEM_Y:
 			continue
 		_preparar_draw_ator(ini)
@@ -2312,7 +2360,8 @@ func _draw() -> void:
 	for a: Ator in _deitados:
 		_sprite(a._draw_chave, a._draw_q, a.pos + sombra_chao, a._draw_ang, a._draw_prender)
 	for a: Ator in _em_pe:
-		_sprite(a._draw_chave, a._draw_q, a.pos + SOMBRA, a._draw_ang, a._draw_prender)
+		if not gente.desenhar(a, true):
+			_sprite(a._draw_chave, a._draw_q, a.pos + SOMBRA, a._draw_ang, a._draw_prender)
 	na_sombra = false
 	for it: Item in itens:
 		if absf(it.pos.x - cx) > MARGEM_X or absf(it.pos.y - cy) > MARGEM_Y:
@@ -2321,7 +2370,8 @@ func _draw() -> void:
 	for a: Ator in _deitados:
 		_desenhar_ator_corpo(a)
 	for a: Ator in _em_pe:
-		_desenhar_ator_corpo(a)
+		if not gente.desenhar(a, false):
+			_desenhar_ator_corpo(a)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 	for pt: Porta in portas:
 		if absf(pt.piv.x - cx) <= MARGEM_X and absf(pt.piv.y - cy) <= MARGEM_Y:
@@ -2428,7 +2478,7 @@ func _preparar_draw_ator(a: Ator) -> void:
 		a._draw_ang = a.ang
 		a._draw_em_pe = false
 		return
-	if a.caido > 0.0 or a.derrotado:
+	if a.caido > 0.0:
 		var chave := pers + "/caido"
 		var fps := _fps(chave)
 		a._draw_chave = chave
@@ -2441,7 +2491,6 @@ func _preparar_draw_ator(a: Ator) -> void:
 	a._draw_ang = a.ang
 	var anda := a.vel.length_squared() > 100.0
 	a._draw_anda = anda
-	var passada := PASSADA * (1.5 if a.tipo == "gigante" else 1.0)
 	var executando := not a.execucao.is_empty()
 	var chave := pers + "/parado_sem"
 	var quadro := 0
@@ -2465,7 +2514,7 @@ func _preparar_draw_ator(a: Ator) -> void:
 		prender = true
 	else:
 		chave = pers + ("/andar_" if anda else "/parado_") + (id if id != "" else "sem")
-		quadro = int(a.passo / passada * 8.0) if anda else int(tempo * _fps(chave))
+		quadro = int(a.passo / PASSADA * 8.0) if anda else int(tempo * _fps(chave))
 	a._draw_chave = chave
 	a._draw_q = quadro
 	a._draw_prender = prender
@@ -2474,24 +2523,12 @@ func _preparar_draw_ator(a: Ator) -> void:
 func _desenhar_ator_corpo(a: Ator) -> void:
 	if not a._draw_em_pe:
 		_sprite(a._draw_chave, a._draw_q, a.pos, a._draw_ang, a._draw_prender)
-		if a.derrotado:
-			draw_set_transform_matrix(Transform2D.IDENTITY)
-			draw_arc(a.pos, a.r + 6.0, 0, TAU, 24, Color("ffd23f"), 1.0)
 		return
 	var pers := _pers(a)
 	var executando := not a.execucao.is_empty()
 	if not executando and not (usar_astra and pers == "degustador"):
 		if a._draw_anda:
-			var passada := PASSADA * (1.5 if a.tipo == "gigante" else 1.0)
-			_sprite(pers + "/pernas", int(a.passo / passada * 16.0), a.pos, a.ang_pernas)
+			_sprite(pers + "/pernas", int(a.passo / PASSADA * 16.0), a.pos, a.ang_pernas)
 		else:
 			_sprite(pers + "/pernas_parado", 0, a.pos, a.ang_pernas)
 	_sprite(a._draw_chave, a._draw_q, a.pos, a._draw_ang, a._draw_prender)
-	if a.tipo != "jog" and (a.carga > 0.0 or a.tonto > 0.0):
-		draw_set_transform_matrix(Transform2D.IDENTITY)
-		if a.carga > 0.0:
-			draw_arc(a.pos, a.r + 4.0, 0, TAU, 20, Color(1, 0.2, 0.2, 0.8), 1.0)
-		if a.tonto > 0.0:
-			for k in 3:
-				var ang := tempo * 5.0 + k * TAU / 3.0
-				draw_rect(Rect2(a.pos + Vector2.from_angle(ang) * (a.r + 4.0) - Vector2.ONE * 1.5, Vector2.ONE * 3.0), Color("ffd23f"))
