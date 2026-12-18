@@ -149,9 +149,6 @@ func _draw() -> void:
 			_resultado()
 		_:
 			_partida()
-			return
-	if jogo.tela == "titulo":
-		_mira()
 
 
 func _titulo() -> void:
@@ -201,8 +198,13 @@ func _resultado() -> void:
 
 func _partida() -> void:
 	var xf: Transform2D = jogo.get_viewport().get_canvas_transform()
+	var coop: bool = jogo.jogadores.size() > 1
+	if coop:
+		_nomes_coop(xf)
 	_textos_do_mundo(xf)
 	_placar()
+	if coop and jogo.resgate_t > 0.0 and jogo.tela == "jogo":
+		_resgate()
 	_arma()
 	if jogo.limpo:
 		if jogo.limpo_t < 2.2:
@@ -218,7 +220,11 @@ func _partida() -> void:
 		draw_rect(Rect2(Vector2.ZERO, TAM), Color(NOITE, 0.72))
 		_faixa(128, 54, Color("2a0f4a"))
 		_txt(Vector2(TAM.x / 2.0, 143), "PAUSA", 56, AMARELO, CENTRO, VERMELHO, -0.042)
-		_txt(Vector2(TAM.x / 2.0, 188), "F11 JANELA / TELA CHEIA    ALT+F4 SAIR", 19, Color.WHITE, CENTRO)
+		if jogo.rede_papel != "":
+			_txt(Vector2(TAM.x / 2.0, 172), "O JOGO CONTINUA PARA O AMIGO", 19, LILAS, CENTRO)
+			_txt(Vector2(TAM.x / 2.0, 188), "ESC VOLTAR    Q SAIR DA SALA", 19, Color.WHITE, CENTRO)
+		else:
+			_txt(Vector2(TAM.x / 2.0, 188), "F11 JANELA / TELA CHEIA    ALT+F4 SAIR", 19, Color.WHITE, CENTRO)
 	_mira()
 
 
@@ -287,7 +293,36 @@ func _morte() -> void:
 	_faixa(130, 40, Color(NOITE, 0.92))
 	var tremor := Vector2(sin(jogo.tempo * 47.0), cos(jogo.tempo * 53.0)) * bate * 4.0
 	_txt(Vector2(TAM.x / 2.0, 140) + tremor, frase_morte, 37, Color.WHITE, CENTRO, VERMELHO, -0.042, 1.0 + bate * 0.3)
-	_txt(Vector2(TAM.x / 2.0, 178), "[R] TENTAR DE NOVO", 23, AMARELO, CENTRO, MAGENTA)
+	var dica := "RECOMEÇANDO..." if jogo.jogadores.size() > 1 else "[R] TENTAR DE NOVO"
+	_txt(Vector2(TAM.x / 2.0, 178), dica, 23, AMARELO, CENTRO, MAGENTA)
+
+
+## Coop: P1 e P2 em cima de cada personagem.
+func _nomes_coop(xf: Transform2D) -> void:
+	for k in jogo.jogadores.size():
+		var j = jogo.jogadores[k]
+		var cor := AMARELO if k == 0 else CIANO
+		if not j.vivo:
+			cor = Color(cor, 0.5)
+		_txt(xf * j.pos + Vector2(0, -15), "P%d" % (k + 1), 14, cor, CENTRO)
+
+
+## Coop: quanto tempo o vivo ainda tem para salvar o parceiro.
+func _resgate() -> void:
+	var caido := 1
+	for k in jogo.jogadores.size():
+		if not jogo.jogadores[k].vivo:
+			caido = k + 1
+	var tem_chefe := false
+	for ini in jogo.inimigos:
+		if ini.tipo == "gigante":
+			tem_chefe = true
+	var falta: float = jogo.resgate_t
+	var bate := exp(-fmod(jogo.tempo, 1.0 if falta > 10.0 else 0.5) * 8.0)
+	var cor := VERMELHO if falta < 10.0 else Color.WHITE
+	_txt(Vector2(TAM.x / 2.0, 46), "%d" % ceili(falta), 42, cor, CENTRO, NOITE, 0.0, 1.0 + bate * 0.15)
+	var pedido := "MATE O CHEFE" if tem_chefe else "CHEGUE NA SAÍDA"
+	_txt(Vector2(TAM.x / 2.0, 62), "P%d CAIU! %s PARA ELE VOLTAR" % [caido, pedido], 19, AMARELO, CENTRO)
 
 
 func _seta_saida(xf: Transform2D) -> void:
@@ -310,11 +345,16 @@ func _seta_saida(xf: Transform2D) -> void:
 
 
 func _mira() -> void:
-	var m := get_viewport().get_mouse_position()
+	desenhar_mira(self)
+
+
+## Mira no lugar do mouse; a tela de coop usa a mesma por cima dos botões.
+func desenhar_mira(alvo: CanvasItem) -> void:
+	var m := alvo.get_viewport().get_mouse_position()
 	var c := AMARELO if fmod(jogo.tempo * 3.0, 1.0) < 0.5 else Color.WHITE
 	for d: Vector2 in DIRS_MIRA:
 		var braco := Rect2(m + d * 5.0, Vector2.ZERO).expand(m + d * 8.0).grow(0.75)
-		draw_rect(braco.grow(0.75), Color.BLACK)
-		draw_rect(braco, c)
-	draw_rect(Rect2(m - Vector2.ONE, Vector2.ONE * 2.0), Color.BLACK)
-	draw_rect(Rect2(m - Vector2.ONE * 0.5, Vector2.ONE), c)
+		alvo.draw_rect(braco.grow(0.75), Color.BLACK)
+		alvo.draw_rect(braco, c)
+	alvo.draw_rect(Rect2(m - Vector2.ONE, Vector2.ONE * 2.0), Color.BLACK)
+	alvo.draw_rect(Rect2(m - Vector2.ONE * 0.5, Vector2.ONE), c)
