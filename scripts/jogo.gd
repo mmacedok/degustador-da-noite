@@ -650,20 +650,6 @@ func _eh_solido_em(p: Vector2) -> bool:
 	return x < 0 or y < 0 or x >= w or y >= h or _solido_grid[y * w + x] == 1
 
 
-func _montar_astar() -> void:
-	astar = AStarGrid2D.new()
-	astar.region = Rect2i(0, 0, w, h)
-	astar.cell_size = Vector2(T, T)
-	astar.offset = Vector2(T / 2, T / 2)
-	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	astar.update()
-	for y in h:
-		var row := y * w
-		for x in w:
-			if _solido_grid[row + x] == 1:
-				astar.set_point_solid(Vector2i(x, y), true)
-
-
 # ---------------------------------------------------------------- laço
 
 func _process(dt: float) -> void:
@@ -1584,10 +1570,6 @@ func _sair_das_paredes(p: Vector2, r: float) -> Vector2:
 		if not moveu:
 			break
 	return p
-
-
-func porta_fim(pt: Porta) -> Vector2:
-	return pt.fim
 
 
 func _empurrar_portas(a: Ator, dt: float) -> void:

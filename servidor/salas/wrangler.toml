@@ -1,0 +1,17 @@
+# Sinalização do coop online: cria salas com código curto e repassa a conversa WebRTC.
+name = "degustador-salas"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "SALAS"
+class_name = "Sala"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sala"]
+
+# TURN de reserva (opcional): crie uma chave TURN no painel da Cloudflare (Realtime > TURN) e rode
+#   wrangler secret put TURN_ID
+#   wrangler secret put TURN_TOKEN
+# Sem esses segredos o Worker entrega só servidores STUN.
