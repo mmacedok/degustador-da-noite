@@ -19,6 +19,16 @@ const CENTRO := 0.5
 const DIREITA := 1.0
 const CONTORNO := [Vector2(-1, -1), Vector2(0, -1), Vector2(1, -1), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 1),
 	Vector2(0, 1), Vector2(1, 1)]
+const CONTORNO_RELEVO := [Vector2(-1, -1), Vector2(0, -1), Vector2(1, -1), Vector2(-1, 0), Vector2(1, 0),
+	Vector2(-1, 1), Vector2(0, 1), Vector2(2, 1), Vector2(3, 1), Vector2(1, 2), Vector2(3, 2),
+	Vector2(1, 3), Vector2(2, 3), Vector2(3, 3)]
+const LINHAS_TITULO := [
+	"WASD ANDAR    MOUSE MIRAR    CLIQUE ATACAR / ATIRAR",
+	"BOTÃO DIREITO PEGAR OU ARREMESSAR ARMA",
+	"ESPAÇO EXECUTAR QUEM ESTÁ NO CHÃO",
+	"SHIFT OLHAR LONGE    R RECOMEÇAR    ESC PAUSA    F11 JANELA",
+]
+const DIRS_MIRA := [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]
 
 var jogo
 var fonte := FontFile.new()
@@ -30,6 +40,10 @@ var _pulo_pontos := -9.0
 var _pulo_combo := -9.0
 var _troca_sprite := -9.0
 var _morreu_em := -9.0
+var _cache_linhas := {}  # "tam:texto" -> [TextLine, largura, ascent]
+var _poly_faixa := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+var _ci: RID
+var _oversampling := 0.0
 
 
 func _ready() -> void:
@@ -37,49 +51,92 @@ func _ready() -> void:
 	fonte.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 	fonte.hinting = TextServer.HINTING_NONE
 	fonte.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	_ci = get_canvas_item()
+
+
+func _linha(s: String, tam: int) -> Array:
+	var chave := str(tam) + ":" + s
+	var entrada = _cache_linhas.get(chave)
+	if entrada != null:
+		return entrada
+	if _cache_linhas.size() >= 256:
+		_cache_linhas.clear()
+	var tl := TextLine.new()
+	tl.add_string(s, fonte, tam)
+	entrada = [tl, tl.get_line_width(), tl.get_line_ascent()]
+	_cache_linhas[chave] = entrada
+	return entrada
 
 
 func _largura(s: String, tam: int) -> float:
-	return fonte.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
+	return _linha(s, tam)[1]
 
 
 ## Texto com contorno em blocos; com "relevo", ganha uma segunda cor deslocada para baixo.
 func _txt(p: Vector2, s: String, tam: int, cor: Color, alinha := ESQUERDA, relevo := Color.TRANSPARENT,
 		ang := 0.0, escala := 1.0) -> void:
+	var entrada := _linha(s, tam)
+	var tl: TextLine = entrada[0]
 	var u := tam * PIXEL
-	var o := Vector2(-_largura(s, tam) * alinha, 0)
+	var o := Vector2(-float(entrada[1]) * alinha, -float(entrada[2]))
 	var preto := Color(0, 0, 0, cor.a)
-	draw_set_transform(p, ang, Vector2.ONE * escala)
+	var usa_xf := ang != 0.0 or escala != 1.0
+	if usa_xf:
+		draw_set_transform(p, ang, Vector2.ONE * escala)
+	else:
+		o += p
+	var ci := _ci
+	var os := _oversampling
 	var fundura := 2 if relevo.a > 0.0 else 0
-	for d in CONTORNO:
-		if fundura > 0:
-			draw_string(fonte, o + d * u + Vector2.ONE * u * fundura, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, preto)
-		draw_string(fonte, o + d * u, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, preto)
-	for k in range(fundura, 0, -1):
-		draw_string(fonte, o + Vector2.ONE * u * k, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, Color(relevo, cor.a))
-	draw_string(fonte, o, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, cor)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
+	if fundura > 0 and cor.a >= 1.0:
+		for d: Vector2 in CONTORNO_RELEVO:
+			tl.draw(ci, o + d * u, preto, os)
+	else:
+		var desl := Vector2(u * fundura, u * fundura)
+		for d: Vector2 in CONTORNO:
+			var du := d * u
+			if fundura > 0:
+				tl.draw(ci, o + du + desl, preto, os)
+			tl.draw(ci, o + du, preto, os)
+	if fundura > 0:
+		var cor_r := Color(relevo, cor.a)
+		for k in range(fundura, 0, -1):
+			var ku := u * k
+			tl.draw(ci, o + Vector2(ku, ku), cor_r, os)
+	tl.draw(ci, o, cor, os)
+	if usa_xf:
+		draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 ## Título que ondula letra a letra.
 func _ondulado(p: Vector2, s: String, tam: int, cor: Color, relevo: Color) -> void:
 	var x := p.x - _largura(s, tam) / 2.0
+	var t3: float = jogo.tempo * 3.0
 	for i in s.length():
-		var onda := sin(jogo.tempo * 3.0 - i * 0.5)
-		_txt(Vector2(x, p.y + onda * 2.0), s[i], tam, cor, ESQUERDA, relevo, onda * 0.04)
-		x += _largura(s[i], tam)
+		var ch := s[i]
+		var onda := sin(t3 - i * 0.5)
+		_txt(Vector2(x, p.y + onda * 2.0), ch, tam, cor, ESQUERDA, relevo, onda * 0.04)
+		x += _largura(ch, tam)
 
 
 ## Faixa inclinada que atravessa a tela.
 func _faixa(y: float, altura: float, cor: Color, queda := 10.0) -> void:
 	var meio := altura / 2.0
-	for borda in [[meio + 3.0, Color.BLACK], [meio, cor]]:
-		var m: float = borda[0]
-		draw_colored_polygon(PackedVector2Array([Vector2(-4, y + queda - m), Vector2(TAM.x + 4, y - queda - m),
-			Vector2(TAM.x + 4, y - queda + m), Vector2(-4, y + queda + m)]), borda[1])
+	var m := meio + 3.0
+	_poly_faixa[0] = Vector2(-4.0, y + queda - m)
+	_poly_faixa[1] = Vector2(TAM.x + 4.0, y - queda - m)
+	_poly_faixa[2] = Vector2(TAM.x + 4.0, y - queda + m)
+	_poly_faixa[3] = Vector2(-4.0, y + queda + m)
+	draw_colored_polygon(_poly_faixa, Color.BLACK)
+	_poly_faixa[0] = Vector2(-4.0, y + queda - meio)
+	_poly_faixa[1] = Vector2(TAM.x + 4.0, y - queda - meio)
+	_poly_faixa[2] = Vector2(TAM.x + 4.0, y - queda + meio)
+	_poly_faixa[3] = Vector2(-4.0, y + queda + meio)
+	draw_colored_polygon(_poly_faixa, cor)
 
 
 func _draw() -> void:
+	_oversampling = get_viewport().get_oversampling()
 	if jogo.usar_astra != _astra_visto:
 		_astra_visto = jogo.usar_astra
 		_troca_sprite = jogo.tempo
@@ -92,9 +149,6 @@ func _draw() -> void:
 			_resultado()
 		_:
 			_partida()
-			return
-	if jogo.tela == "titulo":
-		_mira()
 
 
 func _titulo() -> void:
@@ -106,14 +160,8 @@ func _titulo() -> void:
 	_ondulado(Vector2(meio, 62), "DEGUSTADOR", 56, AMARELO, VERMELHO)
 	_ondulado(Vector2(meio, 98), "DA NOITE", 42, CIANO, MAGENTA)
 	_txt(Vector2(meio, 148), "PRÉDIO DO DISCORD", 23, Color.WHITE, CENTRO, MAGENTA)
-	var linhas := [
-		"WASD ANDAR    MOUSE MIRAR    CLIQUE ATACAR / ATIRAR",
-		"BOTÃO DIREITO PEGAR OU ARREMESSAR ARMA",
-		"ESPAÇO EXECUTAR QUEM ESTÁ NO CHÃO",
-		"SHIFT OLHAR LONGE    R RECOMEÇAR    ESC PAUSA    F11 JANELA",
-	]
-	for i in linhas.size():
-		_txt(Vector2(meio, 171 + i * 14), linhas[i], 14, LILAS, CENTRO)
+	for i in LINHAS_TITULO.size():
+		_txt(Vector2(meio, 171 + i * 14), LINHAS_TITULO[i], 14, LILAS, CENTRO)
 	if fmod(jogo.tempo, 1.0) < 0.7:
 		_txt(Vector2(meio, 246), "CLIQUE PARA COMEÇAR", 28, AMARELO, CENTRO, VERMELHO)
 
@@ -150,8 +198,13 @@ func _resultado() -> void:
 
 func _partida() -> void:
 	var xf: Transform2D = jogo.get_viewport().get_canvas_transform()
+	var coop: bool = jogo.jogadores.size() > 1
+	if coop:
+		_nomes_coop(xf)
 	_textos_do_mundo(xf)
 	_placar()
+	if coop and jogo.resgate_t > 0.0 and jogo.tela == "jogo":
+		_resgate()
 	_arma()
 	if jogo.limpo:
 		if jogo.limpo_t < 2.2:
@@ -167,7 +220,11 @@ func _partida() -> void:
 		draw_rect(Rect2(Vector2.ZERO, TAM), Color(NOITE, 0.72))
 		_faixa(128, 54, Color("2a0f4a"))
 		_txt(Vector2(TAM.x / 2.0, 143), "PAUSA", 56, AMARELO, CENTRO, VERMELHO, -0.042)
-		_txt(Vector2(TAM.x / 2.0, 188), "F11 JANELA / TELA CHEIA    ALT+F4 SAIR", 19, Color.WHITE, CENTRO)
+		if jogo.rede_papel != "":
+			_txt(Vector2(TAM.x / 2.0, 172), "O JOGO CONTINUA PARA O AMIGO", 19, LILAS, CENTRO)
+			_txt(Vector2(TAM.x / 2.0, 188), "ESC VOLTAR    Q SAIR DA SALA", 19, Color.WHITE, CENTRO)
+		else:
+			_txt(Vector2(TAM.x / 2.0, 188), "F11 JANELA / TELA CHEIA    ALT+F4 SAIR", 19, Color.WHITE, CENTRO)
 	_mira()
 
 
@@ -236,7 +293,36 @@ func _morte() -> void:
 	_faixa(130, 40, Color(NOITE, 0.92))
 	var tremor := Vector2(sin(jogo.tempo * 47.0), cos(jogo.tempo * 53.0)) * bate * 4.0
 	_txt(Vector2(TAM.x / 2.0, 140) + tremor, frase_morte, 37, Color.WHITE, CENTRO, VERMELHO, -0.042, 1.0 + bate * 0.3)
-	_txt(Vector2(TAM.x / 2.0, 178), "[R] TENTAR DE NOVO", 23, AMARELO, CENTRO, MAGENTA)
+	var dica := "RECOMEÇANDO..." if jogo.jogadores.size() > 1 else "[R] TENTAR DE NOVO"
+	_txt(Vector2(TAM.x / 2.0, 178), dica, 23, AMARELO, CENTRO, MAGENTA)
+
+
+## Coop: P1 e P2 em cima de cada personagem.
+func _nomes_coop(xf: Transform2D) -> void:
+	for k in jogo.jogadores.size():
+		var j = jogo.jogadores[k]
+		var cor := AMARELO if k == 0 else CIANO
+		if not j.vivo:
+			cor = Color(cor, 0.5)
+		_txt(xf * j.pos + Vector2(0, -15), "P%d" % (k + 1), 14, cor, CENTRO)
+
+
+## Coop: quanto tempo o vivo ainda tem para salvar o parceiro.
+func _resgate() -> void:
+	var caido := 1
+	for k in jogo.jogadores.size():
+		if not jogo.jogadores[k].vivo:
+			caido = k + 1
+	var tem_chefe := false
+	for ini in jogo.inimigos:
+		if ini.tipo == "gigante":
+			tem_chefe = true
+	var falta: float = jogo.resgate_t
+	var bate := exp(-fmod(jogo.tempo, 1.0 if falta > 10.0 else 0.5) * 8.0)
+	var cor := VERMELHO if falta < 10.0 else Color.WHITE
+	_txt(Vector2(TAM.x / 2.0, 46), "%d" % ceili(falta), 42, cor, CENTRO, NOITE, 0.0, 1.0 + bate * 0.15)
+	var pedido := "MATE O CHEFE" if tem_chefe else "CHEGUE NA SAÍDA"
+	_txt(Vector2(TAM.x / 2.0, 62), "P%d CAIU! %s PARA ELE VOLTAR" % [caido, pedido], 19, AMARELO, CENTRO)
 
 
 func _seta_saida(xf: Transform2D) -> void:
@@ -259,11 +345,16 @@ func _seta_saida(xf: Transform2D) -> void:
 
 
 func _mira() -> void:
-	var m := get_viewport().get_mouse_position()
+	desenhar_mira(self)
+
+
+## Mira no lugar do mouse; a tela de coop usa a mesma por cima dos botões.
+func desenhar_mira(alvo: CanvasItem) -> void:
+	var m := alvo.get_viewport().get_mouse_position()
 	var c := AMARELO if fmod(jogo.tempo * 3.0, 1.0) < 0.5 else Color.WHITE
-	for d in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
+	for d: Vector2 in DIRS_MIRA:
 		var braco := Rect2(m + d * 5.0, Vector2.ZERO).expand(m + d * 8.0).grow(0.75)
-		draw_rect(braco.grow(0.75), Color.BLACK)
-		draw_rect(braco, c)
-	draw_rect(Rect2(m - Vector2.ONE, Vector2.ONE * 2.0), Color.BLACK)
-	draw_rect(Rect2(m - Vector2.ONE * 0.5, Vector2.ONE), c)
+		alvo.draw_rect(braco.grow(0.75), Color.BLACK)
+		alvo.draw_rect(braco, c)
+	alvo.draw_rect(Rect2(m - Vector2.ONE, Vector2.ONE * 2.0), Color.BLACK)
+	alvo.draw_rect(Rect2(m - Vector2.ONE * 0.5, Vector2.ONE), c)

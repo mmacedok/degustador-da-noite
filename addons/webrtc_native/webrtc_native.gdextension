@@ -1,0 +1,15 @@
+; webrtc-native 1.2.2-stable (github.com/godotengine/webrtc-native), só Windows e Linux de 64 bits.
+; A versão "release" da biblioteca serve também ao editor e às exportações de depuração.
+[configuration]
+
+entry_symbol = "webrtc_extension_init"
+compatibility_minimum = 4.3
+
+exclude_tags = ["web", "no-webrtc"]
+
+[libraries]
+
+linux.debug.x86_64 = "lib/libwebrtc_native.linux.template_release.x86_64.so"
+linux.release.x86_64 = "lib/libwebrtc_native.linux.template_release.x86_64.so"
+windows.debug.x86_64 = "lib/libwebrtc_native.windows.template_release.x86_64.dll"
+windows.release.x86_64 = "lib/libwebrtc_native.windows.template_release.x86_64.dll"
