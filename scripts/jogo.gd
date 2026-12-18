@@ -489,8 +489,8 @@ func _preparar_andar(i: int) -> Dictionary:
 	h = ah
 	grade = grade_b
 	if tema != "":
-		objetos = Cenario.objetos(tema, def["objetos"])
-		vidro_tex = ImageTexture.create_from_image(Cenario.arte(tema, "paredes/porta-vidro"))
+		objetos = Cenario.objetos(def["objetos"])
+		vidro_tex = ImageTexture.create_from_image(Cenario.vidro(tema))
 		_bloquear_objetos(linhas, objetos)
 	var sol_b := PackedByteArray()
 	var opa_b := PackedByteArray()
@@ -633,7 +633,7 @@ func _bloquear_objetos(linhas: Array, objetos: Array) -> void:
 				var c := linha[x] if x < linha.length() else "#"
 				if not PISOS.contains(c):
 					push_error("%s cobre '%s' no ladrilho %d,%d" % [o["nome"], c, x, y])
-				grade[row + x] = "O"
+				grade[row + x] = "R" if o["opaco"] else "O"
 
 
 func _piso_vizinho(linhas: Array, x: int, y: int) -> String:
@@ -2388,11 +2388,13 @@ func _desenhar_folha(pt: Porta) -> void:
 
 ## Meia porta-vidro do tema (16x8), saindo de "de" no rumo "ang"; "trecho" escolhe a metade.
 func _folha_de_vidro(de: Vector2, ang: float, trecho: float) -> void:
-	var regiao := Rect2(trecho * T, 0, T, 8)
+	var alt := float(arte_vidro.get_height())
+	var regiao := Rect2(trecho * T, 0, T, alt)
+	var destino := Rect2(0, -alt / 2.0, T, alt)
 	draw_set_transform(de + SOMBRA, ang)
-	draw_texture_rect_region(arte_vidro, Rect2(0, -4, T, 8), regiao, Color(0, 0, 0, 0.4))
+	draw_texture_rect_region(arte_vidro, destino, regiao, Color(0, 0, 0, 0.4))
 	draw_set_transform(de, ang)
-	draw_texture_rect_region(arte_vidro, Rect2(0, -4, T, 8), regiao)
+	draw_texture_rect_region(arte_vidro, destino, regiao)
 
 
 func _desenhar_vidro(x: int, y: int) -> void:

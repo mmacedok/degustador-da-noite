@@ -7,15 +7,19 @@ const MARGEM := 16
 const SOLIDOS := "#TRK"
 
 ## Cenários com arte própria; andar sem "tema" em mapas.gd é desenhado por código.
+## Toda arte é "andar/nome": qualquer andar pode usar peça de outro.
 ## "pisos" diz qual PNG cobre cada letra de piso, repetido em coordenadas do mundo.
+const PASTA := "res://arte/cenario/discord/andar%s/%s/%s.png"
+const PISOS_COMUNS := {".": "1/granilite", ",": "1/carpete", ":": "3/grade", "=": "1/calcada", ";": "1/asfalto", "-": "1/faixa"}
 const TEMAS := {
-	"portaria": {
-		"pasta": "res://arte/cenario/discord/andar1/",
-		"pisos": {",": "carpete", ".": "granilite", "=": "calcada", ";": "asfalto", "-": "faixa"},
-	},
+	"portaria": {"parede": "1", "vidro": "1/porta-vidro", "pisos": {}},
+	"voz": {"parede": "2", "vidro": "2/vidro", "pisos": {",": "2/indigo"}},
+	"moderacao": {"parede": "3", "vidro": "2/vidro", "pisos": {",": "3/carpete"}},
+	"nitro": {"parede": "4", "vidro": "2/vidro", "pisos": {".": "4/marmore", ",": "4/vinho"}},
+	"cobertura": {"parede": "5", "vidro": "2/vidro", "pisos": {",": "5/laje"}},
 }
 ## Objetos dos temas: "altura" é o comprimento da sombra (sem ela, fica rente ao chão);
-## "solido" bloqueia a passagem (balas passam por cima).
+## "solido" bloqueia a passagem (balas passam por cima); "opaco" também para bala e visão.
 const OBJETOS := {
 	"onix-hatch-preto": {"altura": 5, "solido": true},
 	"planta": {"altura": 5, "solido": true},
@@ -39,6 +43,51 @@ const OBJETOS := {
 	"senha-pisada": {},
 	"risco-piso": {},
 	"capacho": {},
+	"telao": {"altura": 4, "solido": true},
+	"mesa": {"altura": 4, "solido": true},
+	"mesa-dupla": {"altura": 4, "solido": true},
+	"jogador-1": {"altura": 3, "solido": true},
+	"jogador-2": {"altura": 3, "solido": true},
+	"jogador-3": {"altura": 3, "solido": true},
+	"jogador-4": {"altura": 3, "solido": true},
+	"rack": {"altura": 6, "solido": true, "opaco": true},
+	"diretor": {"altura": 3, "solido": true},
+	"suborno": {"altura": 3, "solido": true},
+	"antena": {"altura": 5, "solido": true},
+	"pulpito": {"altura": 4, "solido": true},
+	"cadeira": {"altura": 3},
+	"poltrona": {"altura": 3},
+	"maleta": {"altura": 2},
+	"lol": {"altura": 2},
+	"ban": {"altura": 2},
+	"nitro": {"altura": 2},
+	"pagar": {"altura": 2},
+	"senha-002": {"altura": 2},
+	"xingamento": {"altura": 2},
+	"oferta": {"altura": 2},
+	"lixo": {"altura": 2},
+	"pizza": {"altura": 1},
+	"lata": {"altura": 1},
+	"colete": {"altura": 1},
+	"teclado": {"altura": 1},
+	"contrato": {"altura": 1},
+	"grafico": {"altura": 1},
+	"jarra": {"altura": 2},
+	"nota": {"altura": 1},
+	"recibos": {"altura": 1},
+	"etiqueta": {"altura": 1},
+	"decretos": {"altura": 1},
+	"cabos": {},
+	"voz": {},
+	"mancha": {},
+	"fedor": {},
+	"heliponto": {},
+	"imposto": {},
+	"rian": {"altura": 4, "solido": true},
+	"polvo-inteiro": {"altura": 6, "solido": true},
+	"braco-base": {"altura": 3},
+	"braco-meio": {"altura": 3},
+	"braco-ponta": {"altura": 3},
 }
 
 const COR_PISO := {
@@ -68,10 +117,11 @@ static func assar(w: int, h: int, grade: Array[String], piso: Array[String], tem
 	var artes := {}
 	var trilhos: Array[Image] = []  # parede do tema: trecho deitado e trecho em pé
 	if tema != "":
-		var pisos: Dictionary = TEMAS[tema]["pisos"]
+		var pisos: Dictionary = PISOS_COMUNS.merged(TEMAS[tema]["pisos"], true)
 		for tipo in pisos:
-			artes[tipo] = arte(tema, "pisos/" + pisos[tipo])
-		trilhos = [arte(tema, "paredes/parede-h"), arte(tema, "paredes/parede-v")]
+			artes[tipo] = arte("pisos", pisos[tipo])
+		var lado: String = TEMAS[tema]["parede"]
+		trilhos = [arte("paredes", lado + "/parede-h"), arte("paredes", lado + ("/parede-v" if lado == "1" else "/parede-h-v"))]
 	var cheias := PackedByteArray()  # paredes visíveis (o miolo de blocos maciços fica vazio e mostra o fundo)
 	cheias.resize(w * h)
 	for y in h:
@@ -89,6 +139,8 @@ static func assar(w: int, h: int, grade: Array[String], piso: Array[String], tem
 				if cheias[row + x] == 1:
 					if trilhos.is_empty():
 						_parede(paredes, w, h, cheias, x, y)
+					elif trilhos[0].get_height() == T:
+						_parede_grossa(paredes, trilhos, w, h, cheias, x, y)
 					else:
 						_parede_tema(paredes, trilhos, fundo_parede, w, h, cheias, x, y)
 				continue
@@ -102,11 +154,16 @@ static func assar(w: int, h: int, grade: Array[String], piso: Array[String], tem
 	return {"chao": chao, "paredes": paredes, "sombras": _sombras(w, h, grade, cheias, objetos)}
 
 
-static func arte(tema: String, nome: String) -> Image:
-	var chave := tema + "/" + nome
+static func vidro(tema: String) -> Image:
+	return arte("paredes", TEMAS[tema]["vidro"])
+
+
+## Uma peça: tipo é "pisos", "paredes" ou "objetos"; nome é "andar/nome".
+static func arte(tipo: String, nome: String) -> Image:
+	var chave := tipo + "/" + nome
 	if _cache_arte.has(chave):
 		return _cache_arte[chave]
-	var img := Image.load_from_file(ProjectSettings.globalize_path(TEMAS[tema]["pasta"] + nome + ".png"))
+	var img := Image.load_from_file(ProjectSettings.globalize_path(PASTA % [nome.get_slice("/", 0), tipo, nome.get_slice("/", 1)]))
 	if img.get_format() != Image.FORMAT_RGBA8:
 		img.convert(Image.FORMAT_RGBA8)
 	_cache_arte[chave] = img
@@ -114,25 +171,25 @@ static func arte(tema: String, nome: String) -> Image:
 
 
 ## Lista de [nome, centro em ladrilhos, ângulo em graus] de um andar, pronta para colidir e desenhar.
-static func objetos(tema: String, lista: Array) -> Array:
+static func objetos(lista: Array) -> Array:
 	var prontos: Array = []
 	for item in lista:
 		var nome: String = item[0]
 		var graus: float = item[2] if item.size() > 2 else 0.0
 		var img: Image
 		if is_zero_approx(graus):
-			img = arte(tema, "objetos/" + nome)
+			img = arte("objetos", nome)
 		else:
-			var gchave := tema + "/" + nome + ":" + str(graus)
+			var gchave := nome + ":" + str(graus)
 			if _cache_girado.has(gchave):
 				img = _cache_girado[gchave]
 			else:
-				img = _girar(arte(tema, "objetos/" + nome), graus)
+				img = _girar(arte("objetos", nome), graus)
 				_cache_girado[gchave] = img
 		var pos := Vector2i((Vector2(item[1]) * T - Vector2(img.get_size()) / 2.0).round())
-		var info: Dictionary = OBJETOS[nome]
+		var info: Dictionary = OBJETOS[nome.get_slice("/", 1)]
 		prontos.append({"nome": nome, "arte": img, "pos": pos, "altura": info.get("altura", 0),
-			"solido": info.get("solido", false)})
+			"solido": info.get("solido", false), "opaco": info.get("opaco", false)})
 	return prontos
 
 
@@ -199,6 +256,31 @@ static func _miolo(w: int, h: int, grade: Array[String], x: int, y: int) -> bool
 
 static func _tem_cheia(w: int, h: int, cheias: PackedByteArray, x: int, y: int) -> bool:
 	return x >= 0 and y >= 0 and x < w and y < h and cheias[y * w + x] == 1
+
+
+## Parede do tema com arte da largura do ladrilho (16 px), em meia-esquadria nos cantos.
+static func _parede_grossa(img: Image, trilhos: Array[Image], w: int, h: int, cheias: PackedByteArray, x: int, y: int) -> void:
+	var n := not _tem_cheia(w, h, cheias, x, y - 1)
+	var s := not _tem_cheia(w, h, cheias, x, y + 1)
+	var o := not _tem_cheia(w, h, cheias, x - 1, y)
+	var l := not _tem_cheia(w, h, cheias, x + 1, y)
+	var deitado := trilhos[0]
+	var em_pe := trilhos[1]
+	var origem := Vector2i(x, y) * T
+	var sx := origem.x % deitado.get_width()
+	var sy := origem.y % em_pe.get_height()
+	if not (o or l):
+		img.blit_rect(deitado, Rect2i(sx, 0, T, T), origem)
+		return
+	if not (n or s):
+		img.blit_rect(em_pe, Rect2i(0, sy, T, T), origem)
+		return
+	for py in T:
+		var dh := mini(py if n else T, T - 1 - py if s else T)
+		for px in T:
+			var dv := mini(px if o else T, T - 1 - px if l else T)
+			img.set_pixel(origem.x + px, origem.y + py,
+				deitado.get_pixel(sx + px, py) if dh <= dv else em_pe.get_pixel(px, sy + py))
 
 
 ## Parede do tema: um trilho de 8 px em cada lado exposto, em meia-esquadria nos cantos.
