@@ -216,7 +216,6 @@ var flash := 0.0
 
 var cam: Camera2D
 var olhar_cam := Vector2.ZERO
-var puxa_cam := Vector2.ZERO
 var fora: Sprite2D       # o que se vê além do prédio (cidade lá embaixo, na cobertura)
 var chao: Sprite2D
 var manchas: Manchas
@@ -244,6 +243,9 @@ var _tecla_ap := {}
 
 
 func _ready() -> void:
+	var pck_arte := OS.get_executable_path().get_base_dir().path_join("arte.pck")
+	if FileAccess.file_exists(pck_arte):
+		ProjectSettings.load_resource_pack(pck_arte)
 	randomize()
 	modo_teste = "--teste" in OS.get_cmdline_user_args()
 	_ajustar_mouse()
@@ -291,7 +293,15 @@ func _ready() -> void:
 	mapa = Mapa.new(self)
 	_carregar_sprites(PASTA_SPRITES)
 	_carregar_sprites(PASTA_CIVIS)
-	carregar_andar(0)
+	var andar_ini := -1
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--andar="):
+			andar_ini = clampi(int(arg.substr(8)) - 1, 0, Mapas.ANDARES.size() - 1)
+	if andar_ini >= 0:
+		carregar_andar(andar_ini)
+		_comecar_intro()
+	else:
+		carregar_andar(0)
 
 
 ## Retângulo do tamanho da tela, desenhado por um shader, na camada pedida.
@@ -342,17 +352,26 @@ func _nome_astra(anim: String) -> String:
 	return "taco"
 
 
+func _carregar_img(caminho: String) -> Image:
+	var img := Image.new()
+	var bytes := FileAccess.get_file_as_bytes(caminho)
+	if not bytes.is_empty():
+		img.load_png_from_buffer(bytes)
+	else:
+		push_error("Imagem não encontrada: " + caminho)
+	return img
+
+
 func _carregar_sprites(pasta: String) -> void:
-	var base := ProjectSettings.globalize_path(pasta)
-	var texto := FileAccess.get_file_as_string(base + "sprites.json")
+	var texto := FileAccess.get_file_as_string(pasta + "sprites.json")
 	if texto == "":
-		push_error("sprites.json não encontrado em " + base)
+		push_error("sprites.json não encontrado em " + pasta)
 		return
 	var dados: Dictionary = JSON.parse_string(texto)
 	for pers in dados:
 		for anim in dados[pers]:
 			var info: Dictionary = dados[pers][anim]
-			var img := Image.load_from_file(base + info["arquivo"])
+			var img := _carregar_img(pasta + info["arquivo"])
 			var sw := float(info["w"])
 			var sh := float(info["h"])
 			var ox := float(info["ox"])
@@ -378,7 +397,7 @@ func _carregar_astra() -> void:
 	if _astra_carregado:
 		return
 	_astra_carregado = true
-	var astra_base := ProjectSettings.globalize_path("res://arte/sprites/degustador/")
+	var astra_base := "res://arte/sprites/degustador/"
 	var astra_txt := FileAccess.get_file_as_string(astra_base + "degustador.json")
 	if astra_txt == "":
 		return
@@ -391,7 +410,7 @@ func _carregar_astra() -> void:
 		var arq: String = info["file"]
 		var tex: ImageTexture = tex_cache.get(arq)
 		if tex == null:
-			tex = ImageTexture.create_from_image(Image.load_from_file(astra_base + arq))
+			tex = ImageTexture.create_from_image(_carregar_img(astra_base + arq))
 			tex_cache[arq] = tex
 		var sw := float(info["frame_size"][0])
 		var sh := float(info["frame_size"][1])
@@ -651,7 +670,6 @@ func carregar_andar(i: int) -> void:
 		portas.append(p)
 	manchas.limpar(Vector2i(w, h) * int(T))
 	olhar_cam = Vector2.ZERO
-	puxa_cam = Vector2.ZERO
 	cam.position = jog.pos
 
 
@@ -2287,13 +2305,7 @@ func _atualizar_camera(dt: float) -> void:
 	var fator := 0.42 if olhar else 0.12
 	var desvio := ((mira - foco.pos) * fator).limit_length(160.0 if olhar else 56.0)
 	olhar_cam = olhar_cam.lerp(desvio, 1.0 - exp(-dt * 18.0))
-	# na luta, a câmera cede um pouco para o chefe caber na tela
-	var chefe: Ator = polvo.corpo()
-	var puxa := Vector2.ZERO
-	if chefe != null and not chefe.morto and chefe.modo > 0.0:
-		puxa = ((chefe.pos - foco.pos) * 0.55).limit_length(95.0)
-	puxa_cam = puxa_cam.lerp(puxa, 1.0 - exp(-dt * 3.0))
-	cam.position = foco.pos + olhar_cam + puxa_cam
+	cam.position = foco.pos + olhar_cam
 	if fora.texture != null:
 		# a cidade fica longe: anda menos que o prédio
 		fora.position = cam.position

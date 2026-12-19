@@ -162,7 +162,13 @@ static func arte(tipo: String, nome: String) -> Image:
 	var chave := tipo + "/" + nome
 	if _cache_arte.has(chave):
 		return _cache_arte[chave]
-	var img := Image.load_from_file(ProjectSettings.globalize_path(PASTA % [nome.get_slice("/", 0), tipo, nome.get_slice("/", 1)]))
+	var caminho := PASTA % [nome.get_slice("/", 0), tipo, nome.get_slice("/", 1)]
+	var img := Image.new()
+	var bytes := FileAccess.get_file_as_bytes(caminho)
+	if not bytes.is_empty():
+		img.load_png_from_buffer(bytes)
+	else:
+		push_error("Imagem não encontrada: " + caminho)
 	if img.get_format() != Image.FORMAT_RGBA8:
 		img.convert(Image.FORMAT_RGBA8)
 	_cache_arte[chave] = img
